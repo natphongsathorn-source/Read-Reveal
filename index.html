@@ -408,52 +408,51 @@
     ข้อความแจ้งเตือน
   </div>
 
-  <!-- AI Custom Story Generator Modal -->
-  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+  <!-- Local AI Story Lab -->
+  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span>🪄 ให้ AI แต่งบทความเรื่องใหม่</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">พิมพ์หัวข้อเรื่องลึกลับ ประวัติศาสตร์ หรือวิทยาศาสตร์ที่คุณอยากอ่านเป็นภาษาอังกฤษ</p>
-        </div>
-        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">✕</button>
+        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">AI Story Lab</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">LOCAL AI</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สร้างเรื่องภาษาอังกฤษด้วยโมเดลที่ทำงานบนอุปกรณ์ของคุณ ไม่ต้องใช้ Gemini API Key</p></div>
+        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
-
-      <div class="space-y-2">
-        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">หัวข้อเรื่อง (พิมพ์ภาษาไทยหรืออังกฤษก็ได้):</label>
-        <input id="aiTopicInput" type="text" placeholder="เช่น ปริศนาเรือผีสิง Mary Celeste หรือ ทำไมปลาหมึกถึงมี 3 หัวใจ..." class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500" />
-      </div>
-
-      <!-- Quick Topic Ideas -->
-      <div class="space-y-1.5">
-        <span class="text-[11px] font-semibold text-slate-400">ไอเดียยอดฮิต (คลิกเพื่อเลือก):</span>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The mystery of the Mary Celeste ghost ship">🚢 เรือร้าง Mary Celeste</button>
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="Why octopuses have three hearts and blue blood">🐙 ความลับของหมึกยักษ์</button>
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The unsolved disappearance of D.B. Cooper">🪂 จอมโจรปล้นเครื่องบิน D.B. Cooper</button>
+      <section class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Local AI Engine</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ดาวน์โหลดโมเดลครั้งแรก แล้ว Browser จะเก็บไฟล์ไว้ในเครื่อง</p></div>
+          <span id="localAiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่พร้อม</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+          <select id="localAiModelSelect" class="min-w-0 w-full px-3 py-2.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC" selected>Qwen 2.5 · 3B (แนะนำ / ประมาณ 2.5 GB VRAM)</option>
+            <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 · 7B (คุณภาพสูง / ประมาณ 5.1 GB VRAM)</option>
+            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 1.5B (เครื่องสเปกเริ่มต้น)</option>
+          </select>
+          <button id="loadLocalAiBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition">ดาวน์โหลด / เปิดโมเดล</button>
         </div>
+        <div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400"><span id="localAiProgressText">ยังไม่ได้ดาวน์โหลดโมเดล</span><span id="localAiProgressPercent">0%</span></div>
+          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="localAiProgressBar" class="h-full w-0 bg-emerald-500 rounded-full transition-all"></div></div></div>
+        <p id="localAiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">ต้องใช้ Browser ที่รองรับ WebGPU เช่น Chrome หรือ Edge รุ่นปัจจุบัน การดาวน์โหลดครั้งแรกอาจใช้เวลาหลายนาที</p>
+      </section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
+          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Mystery" selected>Mystery</option><option value="Horror">Horror</option><option value="Science Fiction">Science Fiction</option><option value="Historical Fiction">Historical Fiction</option><option value="Psychological Thriller">Psychological Thriller</option><option value="Adventure">Adventure</option><option value="Fantasy">Fantasy</option><option value="Slice of Life">Slice of Life</option>
+          </select></div>
+        <div class="space-y-1.5"><label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">02 / English Level</label>
+          <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option>
+          </select></div>
+        <div class="space-y-1.5 sm:col-span-2"><label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">03 / Story Length</label>
+          <select id="aiLengthSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Short">Short · 250–300 words</option><option value="Medium" selected>Medium · 500–600 words</option><option value="Long">Long · 800–900 words</option>
+          </select></div>
+        <div class="space-y-1.5 sm:col-span-2"><label for="aiTopicInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">04 / Story Idea <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
+          <textarea id="aiTopicInput" rows="3" placeholder="A mysterious letter found in an abandoned library." class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500">A mysterious letter found in an abandoned library.</textarea></div>
       </div>
-
-      <!-- Optional Gemini API Key Setting -->
-      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 p-3 text-xs">
-        <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 select-none">
-          ⚙️ ตั้งค่า Gemini API Key (ไม่บังคับ — มีคลังเรื่องสร้างอัตโนมัติในตัวแล้ว)
-        </summary>
-        <div class="mt-2.5 space-y-1.5">
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">หากต้องการให้ AI แต่งเรื่องสดใหม่ตามหัวข้ออิสระนอกระบบ สามารถใส่ Google Gemini API Key ฟรีของคุณได้ที่นี่:</p>
-          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
-        </div>
-      </details>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
-        <button id="generateAiStoryBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center gap-2 transition">
-          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-          <span id="aiGenBtnText">สร้างบทความเลย ✨</span>
-        </button>
+        <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
+          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Local AI ✨</span></button>
       </div>
+      <p class="text-[10px] text-center text-slate-400">AI ประมวลผลใน Browser · ไม่มี Gemini API · Story จะบันทึกแยกตามบัญชี Firebase ของคุณ</p>
     </div>
   </div>
 
@@ -1044,8 +1043,17 @@
     // AI Modal elements
     const aiModalOverlay = document.getElementById('aiModalOverlay');
     const aiTopicInput = document.getElementById('aiTopicInput');
-    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
     const generateAiStoryBtn = document.getElementById('generateAiStoryBtn');
+    const localAiModelSelect = document.getElementById('localAiModelSelect');
+    const loadLocalAiBtn = document.getElementById('loadLocalAiBtn');
+    const localAiStatusBadge = document.getElementById('localAiStatusBadge');
+    const localAiProgressText = document.getElementById('localAiProgressText');
+    const localAiProgressPercent = document.getElementById('localAiProgressPercent');
+    const localAiProgressBar = document.getElementById('localAiProgressBar');
+    const localAiHelpText = document.getElementById('localAiHelpText');
+    const aiGenreSelect = document.getElementById('aiGenreSelect');
+    const aiLevelSelect = document.getElementById('aiLevelSelect');
+    const aiLengthSelect = document.getElementById('aiLengthSelect');
     const aiGenSpinner = document.getElementById('aiGenSpinner');
     const aiGenBtnText = document.getElementById('aiGenBtnText');
 
@@ -1248,39 +1256,109 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    async function callGeminiJSON(promptText, responseSchema) {
-      const userKey = geminiApiKeyInput ? geminiApiKeyInput.value.trim() : "";
-      const apiKey = userKey || "";
-      if (!apiKey) {
-        throw new Error('NO_API_KEY');
-      }
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: responseSchema
-        }
-      };
+    async function callGeminiJSON() {
+      // Word lookup uses the public dictionary fallback when no external AI service is configured.
+      throw new Error('NO_EXTERNAL_AI_CONFIGURED');
+    }
 
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const result = await response.json();
-          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) throw new Error('Empty response');
-          return JSON.parse(rawText);
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise(res => setTimeout(res, delays[attempt]));
+    // =========================================================================
+    // 4B. LOCAL AI ENGINE (WebLLM / WebGPU)
+    // =========================================================================
+    let localAiEngine = null;
+    let localAiEngineModelId = null;
+    let localAiLoading = false;
+
+    function setLocalAiProgress(message, percent) {
+      const value = Math.max(0, Math.min(100, Math.round(percent || 0)));
+      localAiProgressText.textContent = message;
+      localAiProgressPercent.textContent = value + '%';
+      localAiProgressBar.style.width = value + '%';
+    }
+
+    async function loadLocalAiModel() {
+      if (localAiLoading) return;
+      const modelId = localAiModelSelect.value;
+      if (localAiEngine && localAiEngineModelId === modelId) {
+        showToast('Local AI พร้อมใช้งานแล้วครับ');
+        return;
+      }
+      if (!navigator.gpu) {
+        localAiStatusBadge.textContent = 'ไม่รองรับ WebGPU';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
+        localAiHelpText.textContent = 'Browser นี้ยังไม่รองรับ WebGPU กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน';
+        showToast('อุปกรณ์หรือ Browser นี้ยังไม่รองรับ WebGPU');
+        return;
+      }
+      localAiLoading = true;
+      loadLocalAiBtn.disabled = true;
+      loadLocalAiBtn.textContent = 'กำลังเตรียมโมเดล...';
+      localAiStatusBadge.textContent = 'กำลังโหลด';
+      localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold';
+      setLocalAiProgress('กำลังตรวจสอบ GPU และดาวน์โหลดไฟล์โมเดล...', 1);
+      try {
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('ไม่พบ WebGPU adapter');
+        const webllm = await import('https://esm.run/@mlc-ai/web-llm');
+        if (localAiEngine && typeof localAiEngine.unload === 'function') await localAiEngine.unload();
+        localAiEngine = await webllm.CreateMLCEngine(modelId, {
+          initProgressCallback: (report) => {
+            const progress = typeof report.progress === 'number' ? report.progress * 100 : 0;
+            setLocalAiProgress(report.text || 'กำลังโหลดโมเดล...', progress);
+          }
+        });
+        localAiEngineModelId = modelId;
+        localAiStatusBadge.textContent = 'พร้อมใช้งาน';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-bold';
+        setLocalAiProgress('โมเดลพร้อมแล้ว ใช้งานได้โดยไม่ต้องดาวน์โหลดซ้ำบน Browser นี้', 100);
+        localAiHelpText.textContent = 'โมเดลทำงานในเครื่องของคุณ ข้อความ Story จะไม่ถูกส่งไปยัง Gemini หรือ AI API ภายนอก';
+        showToast('Local AI พร้อมสร้าง Story แล้ว');
+      } catch (error) {
+        console.error('Local AI model load error:', error);
+        localAiEngine = null;
+        localAiEngineModelId = null;
+        localAiStatusBadge.textContent = 'โหลดไม่สำเร็จ';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
+        setLocalAiProgress('โหลดโมเดลไม่สำเร็จ', 0);
+        localAiHelpText.textContent = 'ลองใช้ Chrome หรือ Edge รุ่นล่าสุด ปิดแท็บที่ใช้ GPU มาก แล้วลองอีกครั้ง: ' + (error?.message || 'Unknown error');
+        showToast('โหลด Local AI ไม่สำเร็จ กรุณาตรวจสอบ WebGPU');
+      } finally {
+        localAiLoading = false;
+        loadLocalAiBtn.disabled = false;
+        loadLocalAiBtn.textContent = 'ดาวน์โหลด / เปิดโมเดล';
+      }
+    }
+
+    function extractJsonObject(rawText) {
+      const fence = String.fromCharCode(96).repeat(3);
+      let cleaned = String(rawText || '').trim();
+      if (cleaned.startsWith(fence)) {
+        const firstNewline = cleaned.indexOf('\n');
+        const lastFence = cleaned.lastIndexOf(fence);
+        if (firstNewline >= 0 && lastFence > firstNewline) {
+          cleaned = cleaned.slice(firstNewline + 1, lastFence).trim();
         }
       }
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('โมเดลไม่ได้ส่ง JSON ที่ถูกต้อง');
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+
+    async function generateLocalStory(promptText, maxTokens) {
+      if (!localAiEngine) throw new Error('กรุณาดาวน์โหลด Local AI Model ก่อนสร้าง Story');
+      const response = await localAiEngine.chat.completions.create({
+        messages: [
+          { role: 'system', content: 'You are an expert English-learning fiction writer and CEFR language teacher. Follow the requested level precisely. Return only valid JSON. Never include markdown fences or text outside JSON.' },
+          { role: 'user', content: promptText }
+        ],
+        temperature: 0.8,
+        top_p: 0.9,
+        max_tokens: maxTokens,
+        response_format: { type: 'json_object' }
+      });
+      const raw = response?.choices?.[0]?.message?.content;
+      if (!raw) throw new Error('โมเดลไม่ส่งเนื้อหากลับมา');
+      return extractJsonObject(raw);
     }
 
     // =========================================================================
@@ -1818,145 +1896,62 @@ Return JSON with:
     // =========================================================================
     async function generateCustomAiArticle() {
       const topic = aiTopicInput.value.trim();
-      if (!topic) {
-        showToast('กรุณาพิมพ์หัวข้อเรื่องที่ต้องการก่อนนะครับ');
-        return;
-      }
-
+      const genre = aiGenreSelect.value;
+      const level = aiLevelSelect.value;
+      const length = aiLengthSelect.value;
+      if (!localAiEngine) { showToast('กรุณาดาวน์โหลด / เปิด Local AI Model ก่อนครับ'); return; }
+      if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
+      const lengthGuide = {
+        Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
+        Medium: { words: '500-600', paragraphs: '5-7', tokens: 3000 },
+        Long: { words: '800-900', paragraphs: '7-9', tokens: 3500 }
+      }[length];
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
-      aiGenBtnText.textContent = 'กำลังสร้างบทความ...';
-
+      aiGenBtnText.textContent = 'Local AI กำลังเขียนเรื่อง...';
       try {
-        const prompt = `Write an engaging, intriguing, factual short English reading article (4 paragraphs, B1-B2 intermediate level, around 180-230 words total) about: "${topic}".
-Also provide:
-1. A short Thai tab label with an emoji (e.g. "🛸 ปริศนาจานบิน").
-2. A Thai category label.
-3. A captivating 1-sentence Thai subtitle summarizing the intrigue.
-4. A list of 10-12 key B1-B2 vocabulary words from the article with their IPA phonetic, part of speech, concise Thai translation, and a helpful 1-sentence Thai explanation.
-5. 3 multiple-choice comprehension questions in English (3 options each) with answerIndex (0-2) and a friendly explanation in Thai.`;
-
-        const schema = {
-          type: "OBJECT",
-          properties: {
-            tabLabel: { type: "STRING" },
-            category: { type: "STRING" },
-            title: { type: "STRING" },
-            thaiSubtitle: { type: "STRING" },
-            paragraphs: {
-              type: "ARRAY",
-              items: { type: "STRING" }
-            },
-            vocabList: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  word: { type: "STRING" },
-                  phonetic: { type: "STRING" },
-                  pos: { type: "STRING" },
-                  meaning: { type: "STRING" },
-                  explanation: { type: "STRING" }
-                },
-                required: ["word", "phonetic", "pos", "meaning", "explanation"]
-              }
-            },
-            quiz: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  question: { type: "STRING" },
-                  options: { type: "ARRAY", items: { type: "STRING" } },
-                  answerIndex: { type: "INTEGER" },
-                  explanationThai: { type: "STRING" }
-                },
-                required: ["question", "options", "answerIndex", "explanationThai"]
-              }
-            }
-          },
-          required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
-        };
-
-        const generated = await callGeminiJSON(prompt, schema);
-
-        // Transform vocabList array into lookup dictionary object
+        const prompt = [
+          'Create an original, engaging English ' + genre + ' story for an English learner.',
+          'CEFR level: ' + level + '. Story length: ' + length + ' (' + lengthGuide.words + ' words, ' + lengthGuide.paragraphs + ' paragraphs).',
+          'Story idea: ' + (topic || 'Invent a surprising original premise suitable for the genre.'),
+          'A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary and readable varied sentences. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary and sophisticated style. C2: precise idiomatic literary language.',
+          'Write a complete story with a coherent plot and satisfying ending. Do not mention CEFR or learning instructions inside the story.',
+          'Return one valid JSON object with keys: tabLabel (short Thai label with emoji), category (Thai genre label), title (English title), thaiSubtitle (one intriguing Thai sentence), paragraphs (array of story paragraphs), vocabList (8-10 objects with word, phonetic IPA, pos, meaning in Thai, explanation in Thai), quiz (3 objects with question in English, options array of exactly 3 strings, answerIndex 0-2, explanationThai).',
+          'Vocabulary must appear in the story and match CEFR ' + level + '. Return only valid JSON.'
+        ].join('\n');
+        const generated = await generateLocalStory(prompt, lengthGuide.tokens);
+        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณากดสร้างอีกครั้ง');
         const vocabDict = {};
-        (generated.vocabList || []).forEach(v => {
-          vocabDict[v.word.toLowerCase()] = {
-            phonetic: v.phonetic,
-            pos: v.pos,
-            meaning: v.meaning,
-            explanation: v.explanation
-          };
+        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach((v) => {
+          if (!v || !v.word) return;
+          vocabDict[String(v.word).toLowerCase()] = { phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || '' };
         });
-
+        const safeTitle = generated.title || 'A New Story';
         const newArticle = {
-          id: 'story-' + Date.now(),
-          storageType: 'generated',
-          tabLabel: generated.tabLabel,
-          category: generated.category,
-          level: 'ระดับ B1–B2 (AI)',
-          title: generated.title,
-          thaiSubtitle: generated.thaiSubtitle,
-          paragraphs: generated.paragraphs,
-          vocab: vocabDict,
-          quiz: generated.quiz,
-          createdAt: Date.now()
+          id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          storageType: 'generated', tabLabel: generated.tabLabel || ('📖 ' + safeTitle.slice(0, 24)),
+          category: generated.category || genre, level: 'ระดับ ' + level + ' (Local AI)',
+          title: safeTitle, thaiSubtitle: generated.thaiSubtitle || '',
+          paragraphs: generated.paragraphs.map(p => String(p)), vocab: vocabDict,
+          quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
+          genre: genre, cefrLevel: level, storyLength: length, storyIdea: topic,
+          aiModel: localAiEngineModelId, createdAt: Date.now()
         };
-
+        const storySaved = await saveGeneratedStoryToCloud(newArticle);
         generatedStories.unshift(newArticle);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = newArticle.id;
-        const storySaved = await saveGeneratedStoryToCloud(newArticle);
-        resetInspector();
-        renderArticleTabs();
-        renderCurrentArticle();
-
+        resetInspector(); renderArticleTabs(); renderCurrentArticle();
         aiModalOverlay.classList.add('hidden');
-        aiTopicInput.value = '';
-        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
+        showToast(storySaved ? 'สร้าง Story ด้วย Local AI และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (err) {
-        // Built-in smart fallback generator when offline or no API key is configured
-        const lowerTopic = topic.toLowerCase();
-        let matched = BUILTIN_AI_STORIES.find(s => s.keywords.some(k => lowerTopic.includes(k)));
-        if (!matched) {
-          const unused = BUILTIN_AI_STORIES.filter(s => !articles.some(a => a.title === s.title));
-          const pool = unused.length > 0 ? unused : BUILTIN_AI_STORIES;
-          matched = pool[Math.floor(Math.random() * pool.length)];
-        }
-
-        const fallbackArticle = {
-          id: 'story-' + Date.now(),
-          storageType: 'generated',
-          tabLabel: matched.tabLabel,
-          category: matched.category,
-          level: 'ระดับ B1–B2',
-          title: matched.title,
-          thaiSubtitle: matched.thaiSubtitle,
-          paragraphs: matched.paragraphs,
-          vocab: matched.vocab,
-          quiz: matched.quiz,
-          createdAt: Date.now()
-        };
-
-        generatedStories.unshift(fallbackArticle);
-        customArticles = [...generatedStories, ...userCustomArticles];
-        articles = [...customArticles, ...INITIAL_ARTICLES];
-        currentArticleId = fallbackArticle.id;
-        const storySaved = await saveGeneratedStoryToCloud(fallbackArticle);
-        resetInspector();
-        renderArticleTabs();
-        renderCurrentArticle();
-
-        aiModalOverlay.classList.add('hidden');
-        aiTopicInput.value = '';
-        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
+        console.error('Local AI story generation error:', err);
+        showToast(err && err.message ? err.message : 'สร้าง Story ไม่สำเร็จ กรุณาลองอีกครั้ง');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
-        aiGenBtnText.textContent = 'สร้างบทความเลย ✨';
+        aiGenBtnText.textContent = 'สร้าง Story ด้วย Local AI ✨';
       }
     }
 
