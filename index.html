@@ -125,6 +125,79 @@
     #guestAccessNotice { display:none; }
     body.guest-mode #guestAccessNotice { display:block; }
     body.guest-mode #learningDashboard { display:none !important; }
+
+    /* Read & Reveal — Apple-inspired visual refresh (presentation only) */
+    :root {
+      --rr-ink: #1d1d1f;
+      --rr-muted: #6e6e73;
+      --rr-line: rgba(29,29,31,.09);
+      --rr-blue: #06c;
+      --rr-surface: #fff;
+      --rr-canvas: #f5f5f7;
+      --rr-radius: 28px;
+      --rr-shadow: 0 12px 40px rgba(0,0,0,.045);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Noto Sans Thai", sans-serif !important; background:var(--rr-canvas) !important; color:var(--rr-ink); letter-spacing:-.012em; }
+    body.dark { background:#000 !important; color:#f5f5f7; }
+    header.sticky { background:rgba(250,250,252,.82) !important; border:0 !important; border-bottom:1px solid var(--rr-line) !important; box-shadow:none !important; backdrop-filter:saturate(180%) blur(22px) !important; -webkit-backdrop-filter:saturate(180%) blur(22px) !important; }
+    .dark header.sticky { background:rgba(22,22,23,.82) !important; border-bottom-color:rgba(255,255,255,.1) !important; }
+    header.sticky > div { max-width:1240px !important; min-height:68px !important; padding-top:12px !important; padding-bottom:12px !important; gap:16px !important; }
+    header h1 { font-size:18px !important; font-weight:650 !important; letter-spacing:-.035em !important; }
+    header .w-9.h-9 { width:36px !important; height:36px !important; border-radius:12px !important; background:#1d1d1f !important; box-shadow:none !important; }
+    header button, main button { transition:transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease !important; }
+    header button:not(:disabled):active, main button:not(:disabled):active { transform:scale(.97); }
+    header button { border-radius:999px !important; box-shadow:none !important; }
+    main { max-width:1240px !important; padding-top:40px !important; padding-bottom:80px !important; }
+    #guestAccessNotice { border:0 !important; border-radius:24px !important; background:#e8f2ff !important; color:#1d1d1f !important; padding:22px 26px !important; box-shadow:none !important; }
+    .dark #guestAccessNotice { background:#172337 !important; color:#eaf2ff !important; }
+    #guestAccessNotice strong { font-size:16px !important; letter-spacing:-.02em; }
+    #guestAccessNotice p { font-size:13px !important; color:#51545a !important; }
+    .dark #guestAccessNotice p { color:#c4d0e2 !important; }
+    #articleTabs { gap:10px !important; padding:5px 2px 14px !important; }
+    #articleTabs button { border-radius:999px !important; padding:10px 17px !important; font-size:13px !important; background:#e8e8ed !important; border:1px solid transparent !important; color:#424245 !important; box-shadow:none !important; }
+    #articleTabs button[aria-selected="true"], #articleTabs button.active { background:#1d1d1f !important; color:white !important; }
+    .dark #articleTabs button { background:#242426 !important; color:#f5f5f7 !important; }
+    .dark #articleTabs button[aria-selected="true"], .dark #articleTabs button.active { background:#f5f5f7 !important; color:#1d1d1f !important; }
+    #learningDashboard, #readerCard, #quizSection, #wordInspectorCard { border:1px solid var(--rr-line) !important; border-radius:var(--rr-radius) !important; box-shadow:var(--rr-shadow) !important; }
+    #learningDashboard, #readerCard, #quizSection, #wordInspectorCard { background:#fff !important; }
+    .dark #learningDashboard, .dark #readerCard, .dark #quizSection, .dark #wordInspectorCard { background:#161617 !important; border-color:rgba(255,255,255,.1) !important; box-shadow:0 12px 40px rgba(0,0,0,.22) !important; }
+    #readerCard { padding:clamp(24px,4vw,58px) !important; }
+    #readerCard h1, #readerCard h2, #readerCard h3 { letter-spacing:-.045em !important; }
+    #articleContent { font-family: "Lora", Georgia, serif !important; font-size:clamp(18px,1.45vw,21px) !important; line-height:2 !important; color:#333336 !important; max-width:760px; margin-inline:auto; }
+    .dark #articleContent { color:#e5e5e7 !important; }
+    .word-token { border-radius:5px !important; }
+    .word-token:hover { background:rgba(0,102,204,.10) !important; }
+    .word-token.active-word { background:#06c !important; }
+    .highlight-mode .key-vocab { color:#06c !important; background:linear-gradient(transparent 68%,rgba(0,102,204,.14) 68%) !important; border-bottom:1px solid rgba(0,102,204,.4) !important; }
+    .dark .highlight-mode .key-vocab { color:#78b8ff !important; }
+    main .rounded-3xl { border-radius:26px !important; }
+    main .shadow-sm, main .shadow-md { box-shadow:var(--rr-shadow) !important; }
+    main button { font-weight:600; }
+    main button[class*="bg-amber-500"], main button[class*="bg-indigo-600"], main button[class*="bg-blue-600"] { background:#06c !important; color:white !important; border-color:#06c !important; border-radius:999px !important; }
+    main button[class*="border-amber"], main button[class*="border-indigo"] { border-color:rgba(0,102,204,.18) !important; }
+    #guestInspectorCta { border:1px solid rgba(0,102,204,.16) !important; border-radius:20px !important; background:#f0f6ff !important; }
+    .dark #guestInspectorCta { background:#172337 !important; }
+    #guestSignupOverlay, #welcomeGuideOverlay, #aiModalOverlay { background:rgba(0,0,0,.56) !important; backdrop-filter:blur(18px) saturate(140%) !important; }
+    #guestSignupOverlay > div, #welcomeGuideOverlay > div, #aiModalOverlay > div { border:1px solid rgba(255,255,255,.18) !important; border-radius:30px !important; box-shadow:0 30px 100px rgba(0,0,0,.25) !important; }
+    #welcomeGuideOverlay > div > div:first-child { background:linear-gradient(135deg,#111 0%,#25252a 100%) !important; }
+    #vocabDrawer { border-radius:28px 0 0 28px !important; box-shadow:-20px 0 70px rgba(0,0,0,.12) !important; }
+    input, select, textarea { border-radius:14px !important; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid rgba(0,102,204,.35) !important; outline-offset:3px !important; }
+    ::selection { background:rgba(0,102,204,.18); }
+    @media (min-width:1024px) {
+      main > section:first-of-type { margin-bottom:30px !important; }
+      #readerCard { min-height:620px; }
+    }
+    @media (max-width:639px) {
+      header.sticky > div { padding-inline:16px !important; }
+      main { padding:22px 16px 56px !important; }
+      #guestAccessNotice { padding:18px !important; }
+      #readerCard { padding:22px 18px !important; border-radius:22px !important; }
+      #articleContent { font-size:18px !important; line-height:1.9 !important; }
+      #vocabDrawer { border-radius:22px 22px 0 0 !important; }
+    }
+
   </style>
 </head>
 <body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
