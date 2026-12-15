@@ -106,7 +106,7 @@
     body.guest-mode #articleTabs,
     body.guest-mode #openAiModalBtn,
     body.guest-mode #wordInspectorCard,
-    body.guest-mode .lg\\:col-span-4,
+    body.guest-mode main aside,
     body.guest-mode #quizScoreBadge,
     body.guest-mode #deleteCustomArticleBtn,
     body.guest-mode #readFullArticleBtn,
@@ -117,7 +117,7 @@
     body.guest-mode #fontIncreaseBtn,
     body.guest-mode #mobileFontDec,
     body.guest-mode #mobileFontInc,
-    body.guest-mode #quizContainer { display:none !important; }
+    body.guest-mode #quizContainer,\n    body.guest-mode main .lg\\:col-span-8 > section { display:none !important; }
     body.guest-mode .word-token { cursor:text; pointer-events:none; }
     #guestAccessNotice { display:none; }
     body.guest-mode #guestAccessNotice { display:block; }
@@ -786,7 +786,9 @@
           await loadGeminiProjectId();
           subscribeUserCloudData();
         }
-
+      } catch (e) {
+        console.error('Cloud storage init fallback:', e);
+        setGuestMode(true);
       }
     }
 
@@ -859,11 +861,14 @@
         provider => provider.providerId === 'google.com'
       );
 
-      label.textContent = isGoogleSignedIn ? 'เข้าสู่ระบบแล้ว' : 'เข้าสู่ระบบด้วย Google';
-      button.title = isGoogleSignedIn
-        ? 'บัญชี Google นี้กำลังใช้งานอยู่'
-        : 'เข้าสู่ระบบด้วย Google เพื่อบันทึกและซิงก์คลังศัพท์ข้ามอุปกรณ์';
-      button.disabled = isGoogleSignedIn || googleSignInInProgress;
+      const hasGeminiPermission = Boolean(geminiAccessToken);
+      label.textContent = googleSignInInProgress
+        ? 'กำลังเชื่อมต่อ...'
+        : (hasGeminiPermission ? 'เชื่อมต่อ Gemini แล้ว' : 'เข้าสู่ระบบและเชื่อม Gemini');
+      button.title = hasGeminiPermission
+        ? 'บัญชี Google และ Gemini เชื่อมต่อแล้ว'
+        : 'เข้าสู่ระบบด้วย Google และอนุญาตให้ Read & Reveal ใช้ Gemini';
+      button.disabled = hasGeminiPermission || googleSignInInProgress;
       button.classList.toggle('opacity-70', button.disabled);
       button.classList.toggle('cursor-not-allowed', button.disabled);
       if (spinner) spinner.classList.toggle('hidden', !googleSignInInProgress);
