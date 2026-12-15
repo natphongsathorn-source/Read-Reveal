@@ -120,10 +120,10 @@
           <span id="savedVocabCount" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold rounded-full bg-amber-500 text-white">0</span>
         </button>
 
-        <!-- Google Account Linking -->
-        <button id="googleLoginBtn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm whitespace-nowrap" title="เชื่อมบัญชี Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์">
+        <!-- Google Account Sign In -->
+        <button id="googleLoginBtn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm whitespace-nowrap" title="เข้าสู่ระบบด้วย Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์">
           <span>G</span>
-          <span id="googleLoginText" class="hidden sm:inline">เชื่อม Google</span>
+          <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบ</span>
         </button>
 
         <!-- Dark Mode Toggle -->
@@ -440,7 +440,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, linkWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
@@ -768,10 +768,10 @@
         provider => provider.providerId === 'google.com'
       );
 
-      label.textContent = isGoogleLinked ? '✓ Google' : 'เชื่อม Google';
+      label.textContent = isGoogleLinked ? '✓ Google' : 'เข้าสู่ระบบ';
       button.title = isGoogleLinked
-        ? 'บัญชี Google เชื่อมต่อแล้ว'
-        : 'เชื่อมบัญชี Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์';
+        ? 'เข้าสู่ระบบด้วย Google แล้ว'
+        : 'เข้าสู่ระบบด้วย Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์';
       button.disabled = isGoogleLinked;
       button.classList.toggle('opacity-60', isGoogleLinked);
       button.classList.toggle('cursor-not-allowed', isGoogleLinked);
@@ -784,12 +784,12 @@
       }
 
       currentUser = auth.currentUser;
-      const alreadyLinked = currentUser.providerData.some(
+      const alreadyGoogleSignedIn = currentUser.providerData.some(
         provider => provider.providerId === 'google.com'
       );
-      if (alreadyLinked) {
+      if (alreadyGoogleSignedIn) {
         updateGoogleButtonState();
-        showToast('บัญชี Google เชื่อมต่ออยู่แล้ว');
+        showToast('เข้าสู่ระบบ Google อยู่แล้ว');
         return;
       }
 
@@ -797,22 +797,24 @@
       if (button) button.disabled = true;
 
       try {
+        // Sign in to the existing Google Firebase account rather than
+        // trying to link a credential that already belongs to another UID.
         const provider = new GoogleAuthProvider();
-        const result = await linkWithPopup(currentUser, provider);
-        currentUser = result.user;
-        updateGoogleButtonState();
-        showToast('เชื่อมบัญชี Google สำเร็จ! คลังศัพท์เดิมยังอยู่ครบ');
+        await signInWithPopup(auth, provider);
+
+        // Reload to initialize Firestore listeners with the Google user's UID.
+        showToast('เข้าสู่ระบบ Google สำเร็จ กำลังโหลดคลังข้อมูล...');
+        window.location.reload();
       } catch (error) {
-        console.error('Google account linking error:', error);
-        if (error.code === 'auth/credential-already-in-use' ||
-            error.code === 'auth/account-exists-with-different-credential') {
-          showToast('บัญชี Google นี้ถูกใช้กับบัญชีอื่นแล้ว ยังไม่ได้รวมข้อมูล');
-        } else if (error.code === 'auth/popup-closed-by-user') {
-          showToast('ปิดหน้าต่าง Google ก่อนเชื่อมบัญชีเสร็จ');
+        console.error('Google sign-in error:', error);
+        if (error.code === 'auth/popup-closed-by-user') {
+          showToast('ปิดหน้าต่าง Google ก่อนเข้าสู่ระบบเสร็จ');
+        } else if (error.code === 'auth/popup-blocked') {
+          showToast('เบราว์เซอร์บล็อกหน้าต่างเข้าสู่ระบบ กรุณาอนุญาต Pop-up');
         } else {
-          showToast('เชื่อม Google ไม่สำเร็จ กรุณาลองอีกครั้ง');
+          showToast('เข้าสู่ระบบ Google ไม่สำเร็จ กรุณาลองอีกครั้ง');
         }
-        updateGoogleButtonState();
+        if (button) button.disabled = false;
       }
     }
 
@@ -2013,7 +2015,7 @@ Also provide:
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
 
-    // Google account linking keeps the current anonymous UID and its Firestore data.
+    // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
 
     // Boot App
