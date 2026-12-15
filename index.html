@@ -1909,14 +1909,14 @@ Also provide:
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = newArticle.id;
-        await saveGeneratedStoryToCloud(newArticle);
+        const storySaved = await saveGeneratedStoryToCloud(newArticle);
         resetInspector();
         renderArticleTabs();
         renderCurrentArticle();
 
         aiModalOverlay.classList.add('hidden');
         aiTopicInput.value = '';
-        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
       } catch (err) {
         // Built-in smart fallback generator when offline or no API key is configured
         const lowerTopic = topic.toLowerCase();
@@ -1945,14 +1945,14 @@ Also provide:
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = fallbackArticle.id;
-        await saveGeneratedStoryToCloud(fallbackArticle);
+        const storySaved = await saveGeneratedStoryToCloud(fallbackArticle);
         resetInspector();
         renderArticleTabs();
         renderCurrentArticle();
 
         aiModalOverlay.classList.add('hidden');
         aiTopicInput.value = '';
-        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
