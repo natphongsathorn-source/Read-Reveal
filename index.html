@@ -498,6 +498,7 @@
         </div>
         <p class="text-[10px] text-slate-500 dark:text-slate-400">เปอร์เซ็นต์เป็นค่าประมาณระหว่างรอ ไม่ใช่ความคืบหน้าจริงจาก Gemini</p>
       </div>
+      <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
@@ -1311,14 +1312,16 @@
       const model = getGenerativeModel(getAI(auth.app, { backend: new GoogleAIBackend() }), {
         model: "gemini-3.8-flash",
         generationConfig: {
-          temperature: 0.35,
           maxOutputTokens,
           responseMimeType: "application/json",
           ...(schema ? { responseSchema: schema } : {})
         }
-      });
+      }, { timeout: 90000 });
       const result = await model.generateContent(prompt);
       const rawText = result.response.text();
+      if (!rawText || !rawText.trim()) {
+        throw new Error("Gemini ส่งคำตอบกลับมาเป็นค่าว่าง กรุณาลองใหม่อีกครั้ง");
+      }
       return extractJsonObject(rawText);
     }
 
@@ -1882,6 +1885,9 @@ Return JSON with:
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
       const customPrompt = (aiCustomPrompt?.value || '').trim().slice(0, 800);
+      const aiGenerationError = document.getElementById('aiGenerationError');
+      aiGenerationError.classList.add('hidden');
+      aiGenerationError.textContent = '';
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
       aiGenBtnText.textContent = 'กำลังสร้าง Story...';
@@ -1959,8 +1965,24 @@ Return JSON with:
         showToast(saved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (error) {
         console.error('Gemini story generation error:', error);
-        const message = error?.message || 'สร้าง Story ไม่สำเร็จ';
-        showToast(message.includes('functions/') ? 'ระบบสร้าง Story ขัดข้องชั่วคราว กรุณาลองใหม่' : message);
+        const code = String(error?.code || '');
+        const rawMessage = String(error?.message || error || 'Unknown error');
+        let message = 'สร้าง Story ไม่สำเร็จ กรุณาลองใหม่';
+        if (/timeout|timed out/i.test(rawMessage)) {
+          message = 'Gemini ใช้เวลาตอบกลับเกิน 90 วินาที ระบบยุติการรอแล้ว กรุณาลองใหม่ด้วยความยาว Short';
+        } else if (/quota|resource.exhausted|429/i.test(code + ' ' + rawMessage)) {
+          message = 'Gemini ใช้งานเกินโควตาชั่วคราว กรุณารอสักครู่แล้วลองใหม่';
+        } else if (/app.?check|attestation|recaptcha|403|unauthenticated|permission/i.test(code + ' ' + rawMessage)) {
+          message = 'การยืนยัน App Check หรือสิทธิ์ Firebase ไม่ผ่าน กรุณาตรวจสอบ App Check และการเข้าสู่ระบบ';
+        } else if (/api.?key|api key|billing|400|404|not found/i.test(code + ' ' + rawMessage)) {
+          message = 'การตั้งค่า Gemini/Firebase มีปัญหา กรุณาตรวจสอบการเปิดใช้ Gemini Developer API ใน Firebase AI Logic';
+        } else if (/JSON|Unexpected token|position/i.test(rawMessage)) {
+          message = 'Gemini ส่งข้อมูลกลับมาไม่ครบรูปแบบ กรุณาลองใหม่ด้วยความยาว Short';
+        }
+        const detail = (code ? '[' + code + '] ' : '') + rawMessage;
+        aiGenerationError.textContent = message + '\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 500);
+        aiGenerationError.classList.remove('hidden');
+        showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในหน้าต่างสร้าง Story');
       } finally {
         clearInterval(progressTimer);
         generateAiStoryBtn.disabled = false;
