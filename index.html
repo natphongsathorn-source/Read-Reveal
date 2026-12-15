@@ -198,6 +198,88 @@
       #vocabDrawer { border-radius:22px 22px 0 0 !important; }
     }
 
+
+    /* Motion + glass depth layer */
+    :root {
+      --rr-glass: rgba(255,255,255,.62);
+      --rr-glass-border: rgba(255,255,255,.72);
+      --rr-float-shadow: 0 18px 48px rgba(20,30,55,.09), 0 2px 8px rgba(20,30,55,.035);
+    }
+    body.dark {
+      --rr-glass: rgba(35,35,38,.62);
+      --rr-glass-border: rgba(255,255,255,.10);
+      --rr-float-shadow: 0 18px 52px rgba(0,0,0,.34);
+    }
+    header.sticky { background:rgba(248,248,250,.68) !important; border-bottom-color:rgba(255,255,255,.7) !important; box-shadow:0 8px 30px rgba(20,30,55,.035) !important; }
+    .dark header.sticky { background:rgba(18,18,20,.68) !important; border-bottom-color:rgba(255,255,255,.09) !important; }
+    header.sticky > div { position:relative; }
+    header button, #articleTabs button, #learningDashboard button, #wordInspectorCard button {
+      transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease, background .28s ease, border-color .28s ease, color .2s ease !important;
+      will-change: transform;
+    }
+    header button:not(:disabled):hover, #learningDashboard button:not(:disabled):hover, #wordInspectorCard button:not(:disabled):hover {
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(20,30,55,.10) !important;
+    }
+    #articleTabs button { backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); }
+    #articleTabs button:not(.active):not([aria-selected="true"]) {
+      background:rgba(255,255,255,.56) !important;
+      border-color:rgba(255,255,255,.78) !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 3px 12px rgba(20,30,55,.035) !important;
+    }
+    .dark #articleTabs button:not(.active):not([aria-selected="true"]) {
+      background:rgba(255,255,255,.075) !important;
+      border-color:rgba(255,255,255,.08) !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+    #articleTabs button:hover { transform:translateY(-3px) scale(1.015); box-shadow:0 10px 24px rgba(20,30,55,.11) !important; }
+    #articleTabs button.active, #articleTabs button[aria-selected="true"] { box-shadow:0 7px 18px rgba(0,102,204,.22) !important; }
+    #learningDashboard, #readerCard, #quizSection, #wordInspectorCard {
+      box-shadow:var(--rr-float-shadow) !important;
+      transition:transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease, border-color .3s ease !important;
+    }
+    #learningDashboard:hover, #quizSection:hover { transform:translateY(-3px); box-shadow:0 24px 60px rgba(20,30,55,.11) !important; }
+    #readerCard { position:relative; overflow:hidden; }
+    #readerCard:before {
+      content:""; position:absolute; inset:0 0 auto; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent); pointer-events:none;
+    }
+    #guestAccessNotice, #guestInspectorCta {
+      backdrop-filter:blur(20px) saturate(155%);
+      -webkit-backdrop-filter:blur(20px) saturate(155%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 12px 30px rgba(20,30,55,.055) !important;
+    }
+    #vocabDrawer { backdrop-filter:blur(26px) saturate(155%); -webkit-backdrop-filter:blur(26px) saturate(155%); }
+    #guestSignupOverlay > div, #welcomeGuideOverlay > div, #aiModalOverlay > div {
+      animation:rr-modal-in .42s cubic-bezier(.16,1,.3,1) both;
+      background:rgba(255,255,255,.91) !important;
+      backdrop-filter:blur(28px) saturate(160%);
+      -webkit-backdrop-filter:blur(28px) saturate(160%);
+    }
+    .dark #guestSignupOverlay > div, .dark #welcomeGuideOverlay > div, .dark #aiModalOverlay > div { background:rgba(28,28,30,.92) !important; }
+    #vocabDrawer:not(.translate-x-full) { animation:rr-drawer-in .38s cubic-bezier(.2,.8,.2,1) both; }
+    #wordInspectorCard:not(.hidden) { animation:rr-rise-in .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rr-modal-in { from { opacity:0; transform:translateY(18px) scale(.975); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes rr-drawer-in { from { transform:translateX(28px); opacity:.75; } to { transform:translateX(0); opacity:1; } }
+    @keyframes rr-rise-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion: no-preference) {
+      #readerCard { animation:rr-rise-in .7s cubic-bezier(.16,1,.3,1) both; }
+      #learningDashboard { animation:rr-rise-in .55s .08s cubic-bezier(.16,1,.3,1) both; }
+      #articleTabs button { animation:rr-rise-in .45s both; }
+      #articleTabs button:nth-child(2) { animation-delay:.035s; }
+      #articleTabs button:nth-child(3) { animation-delay:.07s; }
+      #articleTabs button:nth-child(4) { animation-delay:.105s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+    @media (max-width:639px) {
+      #articleTabs { overflow-x:auto; flex-wrap:nowrap; padding:6px 2px 16px !important; scrollbar-width:none; }
+      #articleTabs::-webkit-scrollbar { display:none; }
+      #articleTabs button { flex:0 0 auto; }
+      #learningDashboard:hover, #quizSection:hover { transform:none; }
+    }
+
   </style>
 </head>
 <body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
