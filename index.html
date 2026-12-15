@@ -121,9 +121,15 @@
         </button>
 
         <!-- Google Account Sign In -->
-        <button id="googleLoginBtn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm whitespace-nowrap" title="เข้าสู่ระบบด้วย Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์">
-          <span>G</span>
-          <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบ</span>
+        <button id="googleLoginBtn" type="button" class="group flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-md dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วย Google เพื่อบันทึกและซิงก์คลังศัพท์ข้ามอุปกรณ์">
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="w-5 h-5 shrink-0">
+            <path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
+            <path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.2A20 20 0 0 0 24 44Z"/>
+            <path fill="#4CAF50" d="M12.8 27.7a12 12 0 0 1 0-7.4v-5.2H5.9a20 20 0 0 0 0 17.8l6.9-5.2Z"/>
+            <path fill="#1976D2" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 15.1l6.9 5.2c1.6-4.7 6-8.2 11.2-8.2Z"/>
+          </svg>
+          <span id="googleLoginText">เข้าสู่ระบบด้วย Google</span>
+          <span id="googleLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
         </button>
 
         <!-- Dark Mode Toggle -->
@@ -440,7 +446,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
@@ -704,17 +710,34 @@
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
 
-        // Reuse an existing session. In particular, do not replace a Google-linked
-        // account with a new anonymous user on every page load.
-        if (!auth.currentUser) {
+        // Keep the Firebase session in this browser across refreshes and restarts.
+        await setPersistence(auth, browserLocalPersistence);
+
+        // Wait until Firebase restores its persisted session before deciding
+        // whether an anonymous session is needed. Checking currentUser too early
+        // can create a second anonymous user and race with the Google session.
+        let unsubscribeAuth = () => {};
+        const restoredUser = await new Promise((resolve) => {
+          unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+            unsubscribeAuth();
+            resolve(user);
+          }, (error) => {
+            console.error('Auth state restore error:', error);
+            unsubscribeAuth();
+            resolve(null);
+          });
+        });
+
+        currentUser = restoredUser || auth.currentUser;
+        if (!currentUser) {
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
           } else {
             await signInAnonymously(auth);
           }
+          currentUser = auth.currentUser;
         }
-        currentUser = auth.currentUser;
-        if (!currentUser) return;
+        if (!currentUser) throw new Error('Firebase authentication did not return a user.');
         updateGoogleButtonState();
 
         // Subscribe to user's private custom AI articles
@@ -759,51 +782,58 @@
       }
     }
 
+    let googleSignInInProgress = false;
+
     function updateGoogleButtonState() {
       const button = document.getElementById('googleLoginBtn');
       const label = document.getElementById('googleLoginText');
+      const spinner = document.getElementById('googleLoginSpinner');
       if (!button || !label) return;
 
-      const isGoogleLinked = !!currentUser?.providerData?.some(
+      const isGoogleSignedIn = !!currentUser?.providerData?.some(
         provider => provider.providerId === 'google.com'
       );
 
-      label.textContent = isGoogleLinked ? '✓ Google' : 'เข้าสู่ระบบ';
-      button.title = isGoogleLinked
-        ? 'เข้าสู่ระบบด้วย Google แล้ว'
-        : 'เข้าสู่ระบบด้วย Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์';
-      button.disabled = isGoogleLinked;
-      button.classList.toggle('opacity-60', isGoogleLinked);
-      button.classList.toggle('cursor-not-allowed', isGoogleLinked);
+      label.textContent = isGoogleSignedIn ? 'เข้าสู่ระบบแล้ว' : 'เข้าสู่ระบบด้วย Google';
+      button.title = isGoogleSignedIn
+        ? 'บัญชี Google นี้กำลังใช้งานอยู่'
+        : 'เข้าสู่ระบบด้วย Google เพื่อบันทึกและซิงก์คลังศัพท์ข้ามอุปกรณ์';
+      button.disabled = isGoogleSignedIn || googleSignInInProgress;
+      button.classList.toggle('opacity-70', button.disabled);
+      button.classList.toggle('cursor-not-allowed', button.disabled);
+      if (spinner) spinner.classList.toggle('hidden', !googleSignInInProgress);
     }
 
     async function linkGoogleAccount() {
-      if (!auth?.currentUser) {
-        showToast('ระบบบัญชียังเริ่มต้นไม่เสร็จ กรุณาลองใหม่');
+      if (googleSignInInProgress) return;
+
+      if (!auth) {
+        showToast('ระบบบัญชียังเริ่มต้นไม่เสร็จ กรุณารอสักครู่แล้วลองใหม่');
         return;
       }
 
-      currentUser = auth.currentUser;
-      const alreadyGoogleSignedIn = currentUser.providerData.some(
+      currentUser = auth.currentUser || currentUser;
+      const alreadyGoogleSignedIn = currentUser?.providerData?.some(
         provider => provider.providerId === 'google.com'
       );
       if (alreadyGoogleSignedIn) {
         updateGoogleButtonState();
-        showToast('เข้าสู่ระบบ Google อยู่แล้ว');
+        showToast('บัญชี Google นี้เข้าสู่ระบบอยู่แล้ว');
         return;
       }
 
-      const button = document.getElementById('googleLoginBtn');
-      if (button) button.disabled = true;
+      googleSignInInProgress = true;
+      updateGoogleButtonState();
 
       try {
-        // Sign in to the existing Google Firebase account rather than
-        // trying to link a credential that already belongs to another UID.
         const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        currentUser = result.user;
+        updateGoogleButtonState();
 
-        // Reload to initialize Firestore listeners with the Google user's UID.
-        showToast('เข้าสู่ระบบ Google สำเร็จ กำลังโหลดคลังข้อมูล...');
+        // Auth state and Firestore listeners now use the Google account UID.
+        showToast('เข้าสู่ระบบ Google สำเร็จ กำลังซิงก์คลังข้อมูล...');
         window.location.reload();
       } catch (error) {
         console.error('Google sign-in error:', error);
@@ -811,10 +841,16 @@
           showToast('ปิดหน้าต่าง Google ก่อนเข้าสู่ระบบเสร็จ');
         } else if (error.code === 'auth/popup-blocked') {
           showToast('เบราว์เซอร์บล็อกหน้าต่างเข้าสู่ระบบ กรุณาอนุญาต Pop-up');
+        } else if (error.code === 'auth/unauthorized-domain') {
+          showToast('โดเมนเว็บไซต์ยังไม่ได้รับอนุญาตใน Firebase Authentication');
+        } else if (error.code === 'auth/network-request-failed') {
+          showToast('การเชื่อมต่อขัดข้อง กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
         } else {
-          showToast('เข้าสู่ระบบ Google ไม่สำเร็จ กรุณาลองอีกครั้ง');
+          showToast('เข้าสู่ระบบไม่สำเร็จ: ' + (error.code || 'กรุณาลองอีกครั้ง'));
         }
-        if (button) button.disabled = false;
+      } finally {
+        googleSignInInProgress = false;
+        updateGoogleButtonState();
       }
     }
 
