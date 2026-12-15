@@ -1309,41 +1309,59 @@
       if (!aiModel) throw new Error('AI_NOT_CONFIGURED');
       if (!appCheckReady) throw new Error('APP_CHECK_NOT_CONFIGURED');
 
-      const model = getGenerativeModel(getAI(auth.app, { backend: new GoogleAIBackend() }), {
-        model: "gemini-3.8-flash",
-        generationConfig: {
-          maxOutputTokens,
-          responseMimeType: "application/json",
-          ...(schema ? { responseSchema: schema } : {})
-        }
-      }, { timeout: 180000 });
-      // Retry transient Gemini overload/rate-limit responses with short exponential backoff.
-      // Only the generation request is retried; saving to Firestore remains a single operation.
-      const retryDelaysMs = [2000, 5000];
-      let result;
-      for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+      const ai = getAI(auth.app, { backend: new GoogleAIBackend() });
+      const modelFallbacks = [
+        { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash" },
+        { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite" },
+        { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite" }
+      ];
+      const failures = [];
+
+      for (let index = 0; index < modelFallbacks.length; index++) {
+        const candidate = modelFallbacks[index];
+        const model = getGenerativeModel(ai, {
+          model: candidate.id,
+          generationConfig: {
+            maxOutputTokens,
+            responseMimeType: "application/json",
+            ...(schema ? { responseSchema: schema } : {})
+          }
+        }, { timeout: 180000 });
+
         try {
-          result = await model.generateContent(prompt);
-          break;
+          const progressLabel = document.getElementById('aiProgressLabel');
+          if (progressLabel && index > 0) {
+            progressLabel.textContent = 'โควตาโมเดลหลักเต็ม กำลังสลับไปใช้ ' + candidate.label + ' อัตโนมัติ...';
+          }
+          const result = await model.generateContent(prompt);
+          const rawText = result.response.text();
+          if (!rawText || !rawText.trim()) {
+            throw new Error(candidate.id + ': Gemini ส่งคำตอบกลับมาเป็นค่าว่าง');
+          }
+          if (progressLabel && index > 0) {
+            progressLabel.textContent = 'สร้างคำตอบสำเร็จด้วย ' + candidate.label;
+          }
+          return extractJsonObject(rawText);
         } catch (error) {
           const errorText = String(error?.code || '') + ' ' + String(error?.message || error || '');
-          const isTemporaryOverload = /GEMINI_DEVELOPER_OVERLOADED|overloaded|\b429\b|resource.exhausted/i.test(errorText);
-          if (!isTemporaryOverload || attempt >= retryDelaysMs.length) throw error;
+          const canFallback = /GEMINI_DEVELOPER_OVERLOADED|overloaded|\b429\b|resource.exhausted|quota|rate.?limit|\b503\b|unavailable/i.test(errorText);
+          failures.push(candidate.id + ': ' + errorText.slice(0, 260));
 
-          const waitMs = retryDelaysMs[attempt];
-          const progressLabel = document.getElementById('aiProgressLabel');
-          if (progressLabel) {
-            progressLabel.textContent = 'Gemini กำลังมีผู้ใช้งานหนาแน่น กำลังลองใหม่อัตโนมัติ (' + (attempt + 2) + '/3)...';
+          // Only move to another model for capacity/quota/service availability errors.
+          // Auth, App Check, malformed requests, and JSON errors should remain visible.
+          if (!canFallback) throw error;
+          if (index < modelFallbacks.length - 1) {
+            const progressLabel = document.getElementById('aiProgressLabel');
+            if (progressLabel) {
+              progressLabel.textContent = candidate.label + ' ใช้โควตาเต็มหรือไม่พร้อมใช้งาน กำลังลองโมเดลสำรอง (' + (index + 2) + '/' + modelFallbacks.length + ')...';
+            }
           }
-          await new Promise(resolve => setTimeout(resolve, waitMs));
         }
       }
 
-      const rawText = result.response.text();
-      if (!rawText || !rawText.trim()) {
-        throw new Error("Gemini ส่งคำตอบกลับมาเป็นค่าว่าง กรุณาลองใหม่อีกครั้ง");
-      }
-      return extractJsonObject(rawText);
+      const exhausted = new Error('ALL_GEMINI_MODELS_EXHAUSTED: ' + failures.join(' || '));
+      exhausted.code = 'ALL_GEMINI_MODELS_EXHAUSTED';
+      throw exhausted;
     }
 
     // =========================================================================
