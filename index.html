@@ -481,7 +481,22 @@
             <option value="Short">สั้น · 250–300 คำ</option><option value="Medium" selected>กลาง · 500–600 คำ</option><option value="Long">ยาว · 800–900 คำ</option>
           </select>
         </div>
+        <div class="space-y-1.5 sm:col-span-2">
+          <label for="aiCustomPrompt" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ไอเดียหรือ Prompt เพิ่มเติม <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
+          <textarea id="aiCustomPrompt" rows="3" maxlength="800" placeholder="เช่น A student discovers a hidden room beneath an old library. Make the atmosphere mysterious, with an unexpected twist..." class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
+          <p class="text-[10px] text-slate-400">บอกตัวละคร ฉาก เหตุการณ์ หรือบรรยากาศที่อยากได้ สูงสุด 800 ตัวอักษร</p>
+        </div>
         <input id="aiTopicInput" type="hidden" value="" />
+      </div>
+      <div id="aiGenerationProgress" class="hidden rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-4 space-y-2" role="status" aria-live="polite">
+        <div class="flex items-center justify-between gap-3">
+          <span id="aiProgressLabel" class="text-xs font-semibold text-indigo-900 dark:text-indigo-200">กำลังเตรียมสร้างเรื่อง...</span>
+          <span id="aiProgressPercent" class="text-xs font-bold tabular-nums text-indigo-700 dark:text-indigo-300">5%</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-indigo-100 dark:bg-slate-800">
+          <div id="aiProgressBar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500 ease-out" style="width:5%"></div>
+        </div>
+        <p class="text-[10px] text-slate-500 dark:text-slate-400">เปอร์เซ็นต์เป็นค่าประมาณระหว่างรอ ไม่ใช่ความคืบหน้าจริงจาก Gemini</p>
       </div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
@@ -1081,6 +1096,11 @@
     const aiGenreSelect = document.getElementById('aiGenreSelect');
     const aiLevelSelect = document.getElementById('aiLevelSelect');
     const aiLengthSelect = document.getElementById('aiLengthSelect');
+    const aiCustomPrompt = document.getElementById('aiCustomPrompt');
+    const aiGenerationProgress = document.getElementById('aiGenerationProgress');
+    const aiProgressLabel = document.getElementById('aiProgressLabel');
+    const aiProgressPercent = document.getElementById('aiProgressPercent');
+    const aiProgressBar = document.getElementById('aiProgressBar');
     const aiGenSpinner = document.getElementById('aiGenSpinner');
     const aiGenBtnText = document.getElementById('aiGenBtnText');
 
@@ -1861,9 +1881,26 @@ Return JSON with:
       const genre = aiGenreSelect.value;
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
+      const customPrompt = (aiCustomPrompt?.value || '').trim().slice(0, 800);
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
-      aiGenBtnText.textContent = 'Gemini กำลังเขียนเรื่อง...';
+      aiGenBtnText.textContent = 'กำลังสร้าง Story...';
+      aiGenerationProgress.classList.remove('hidden');
+      let estimatedProgress = 5;
+      const updateProgress = (value, label) => {
+        estimatedProgress = Math.max(estimatedProgress, Math.min(95, value));
+        aiProgressBar.style.width = estimatedProgress + '%';
+        aiProgressPercent.textContent = estimatedProgress + '%';
+        aiProgressLabel.textContent = label;
+      };
+      updateProgress(8, 'กำลังเตรียมพล็อตเรื่อง...');
+      const progressTimer = setInterval(() => {
+        if (estimatedProgress < 88) {
+          const next = Math.min(88, estimatedProgress + (estimatedProgress < 35 ? 3 : estimatedProgress < 65 ? 2 : 1));
+          const label = next < 25 ? 'กำลังวางโครงเรื่อง...' : next < 55 ? 'Gemini กำลังเขียนเนื้อเรื่อง...' : next < 78 ? 'กำลังจัดทำคำศัพท์...' : 'กำลังเตรียมแบบทดสอบ...';
+          updateProgress(next, label);
+        }
+      }, 900);
       try {
         const wordGuide = { Short: "250-300", Medium: "500-600", Long: "800-900" };
         const paragraphGuide = { Short: "3-4", Medium: "5-7", Long: "7-9" };
@@ -1871,13 +1908,14 @@ Return JSON with:
           "You are an expert English-learning fiction writer and CEFR language teacher. Return valid JSON only.",
           "Create an original, engaging English " + genre + " story for an English learner.",
           "CEFR level: " + level + ". Story length: " + length + " (" + wordGuide[length] + " words, " + paragraphGuide[length] + " paragraphs).",
-          "Invent a surprising original premise suitable for the genre. Do not ask the learner for a story idea.",
+          customPrompt ? "Learner's optional creative brief: " + customPrompt + ". Use it as story guidance while preserving the selected genre, CEFR level, length, JSON structure, and learning goals." : "Invent a surprising original premise suitable for the genre. Do not ask the learner for a story idea.",
           "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
           "Write a complete story with a coherent plot and satisfying ending.",
           "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
           "Vocabulary must appear in the story and match CEFR " + level + "."
         ].join("\n");
         const generated = await callGeminiJSON(prompt, null, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
+        updateProgress(93, 'สร้างเรื่องเสร็จแล้ว กำลังบันทึกลงคลังส่วนตัว...');
         if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
           throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
         }
@@ -1903,12 +1941,13 @@ Return JSON with:
           genre,
           cefrLevel: level,
           storyLength: length,
-          storyIdea: '',
+          storyIdea: customPrompt,
           aiProvider: 'gemini-backend',
           createdAt: Date.now()
         };
 
         const saved = await saveGeneratedStoryToCloud(story);
+        updateProgress(100, 'เรียบร้อย! กำลังเปิด Story ของคุณ...');
         generatedStories.unshift(story);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
@@ -1923,9 +1962,12 @@ Return JSON with:
         const message = error?.message || 'สร้าง Story ไม่สำเร็จ';
         showToast(message.includes('functions/') ? 'ระบบสร้าง Story ขัดข้องชั่วคราว กรุณาลองใหม่' : message);
       } finally {
+        clearInterval(progressTimer);
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
         aiGenBtnText.textContent = 'สร้าง Story ด้วย Gemini ✨';
+        if (aiGenerationProgress) aiGenerationProgress.classList.add('hidden');
+        updateProgress(5, 'กำลังเตรียมสร้างเรื่อง...');
       }
     }
 
