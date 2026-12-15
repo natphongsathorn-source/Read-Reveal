@@ -1876,7 +1876,7 @@ Return JSON with:
           "Write a complete story with a coherent plot and satisfying ending.",
           "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
           "Vocabulary must appear in the story and match CEFR " + level + "."
-        ].join("\\n");
+        ].join("\n");
         const generated = await callGeminiJSON(prompt, null, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
         if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
           throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
