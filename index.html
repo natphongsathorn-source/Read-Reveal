@@ -1959,10 +1959,54 @@ Return JSON with:
           "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
           "Vocabulary must appear in the story and match CEFR " + level + "."
         ].join("\n");
-        const generated = await callGeminiJSON(prompt, null, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
-        updateProgress(93, 'สร้างเรื่องเสร็จแล้ว กำลังบันทึกลงคลังส่วนตัว...');
-        if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
-          throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
+        const storySchema = {
+          type: "OBJECT",
+          properties: {
+            tabLabel: { type: "STRING" },
+            category: { type: "STRING" },
+            title: { type: "STRING" },
+            thaiSubtitle: { type: "STRING" },
+            paragraphs: { type: "ARRAY", items: { type: "STRING" } },
+            vocabList: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  word: { type: "STRING" },
+                  phonetic: { type: "STRING" },
+                  pos: { type: "STRING" },
+                  meaning: { type: "STRING" },
+                  explanation: { type: "STRING" }
+                },
+                required: ["word", "phonetic", "pos", "meaning", "explanation"]
+              }
+            },
+            quiz: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answerIndex: { type: "INTEGER" },
+                  explanationThai: { type: "STRING" }
+                },
+                required: ["question", "options", "answerIndex", "explanationThai"]
+              }
+            }
+          },
+          required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
+        };
+        const generated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
+        updateProgress(93, 'ตรวจสอบโครงสร้าง Story ก่อนบันทึก...');
+        if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2 ||
+            !Array.isArray(generated.vocabList) || generated.vocabList.length < 5 ||
+            !Array.isArray(generated.quiz) || generated.quiz.length !== 3 ||
+            generated.quiz.some(q => !q || typeof q.question !== 'string' ||
+              !Array.isArray(q.options) || q.options.length !== 3 ||
+              !Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex > 2 ||
+              typeof q.explanationThai !== 'string')) {
+          throw new Error('Story ที่ Gemini ส่งกลับมามีโครงสร้างไม่ครบ (ย่อหน้า/คำศัพท์/แบบทดสอบ) ระบบยังไม่บันทึกข้อมูล กรุณาลองใหม่');
         }
 
         const vocabDict = {};
