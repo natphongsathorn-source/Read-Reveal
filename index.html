@@ -186,7 +186,7 @@
         </h2>
         <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
           <span>🪄</span>
-          <span>ให้ AI แต่งบทความเรื่องใหม่ตามใจคุณ</span>
+          <span>สร้างเรื่องใหม่ด้วย AI</span>
         </button>
       </div>
 
@@ -429,18 +429,18 @@
     ข้อความแจ้งเตือน
   </div>
 
-  <!-- Local AI Story Lab -->
+  <!-- One-click AI Story Generator -->
   <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
-        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">AI Story Lab</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">LOCAL AI</span></div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สร้างเรื่องภาษาอังกฤษด้วยโมเดลที่ทำงานบนอุปกรณ์ของคุณ ไม่ต้องใช้ Gemini API Key</p></div>
+        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">กำลังสร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
         <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
       <section class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Local AI Engine</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ดาวน์โหลดโมเดลครั้งแรก แล้ว Browser จะเก็บไฟล์ไว้ในเครื่อง</p></div>
+        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">กำลังเตรียม AI</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ครั้งแรกอาจใช้เวลาดาวน์โหลดโมเดล หลังจากนั้นจะเปิดใช้งานได้เร็วขึ้น</p></div>
           <span id="localAiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่พร้อม</span></div>
-        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+        <div class="hidden grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
           <select id="localAiModelSelect" class="min-w-0 w-full px-3 py-2.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
             <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC" selected>Qwen 2.5 · 3B (แนะนำ / ประมาณ 2.5 GB VRAM)</option>
             <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 · 7B (คุณภาพสูง / ประมาณ 5.1 GB VRAM)</option>
@@ -452,7 +452,7 @@
           <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="localAiProgressBar" class="h-full w-0 bg-emerald-500 rounded-full transition-all"></div></div></div>
         <p id="localAiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">ต้องใช้ Browser ที่รองรับ WebGPU เช่น Chrome หรือ Edge รุ่นปัจจุบัน การดาวน์โหลดครั้งแรกอาจใช้เวลาหลายนาที</p>
       </section>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
           <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <option value="Mystery" selected>Mystery</option><option value="Horror">Horror</option><option value="Science Fiction">Science Fiction</option><option value="Historical Fiction">Historical Fiction</option><option value="Psychological Thriller">Psychological Thriller</option><option value="Adventure">Adventure</option><option value="Fantasy">Fantasy</option><option value="Slice of Life">Slice of Life</option>
@@ -473,7 +473,7 @@
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
           <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Local AI ✨</span></button>
       </div>
-      <p class="text-[10px] text-center text-slate-400">AI ประมวลผลใน Browser · ไม่มี Gemini API · Story จะบันทึกแยกตามบัญชี Firebase ของคุณ</p>
+      <p class="text-[10px] text-center text-slate-400">ไม่ต้องตั้งค่าอะไรเพิ่มเติม · เรื่องที่สร้างจะถูกบันทึกในคลังส่วนตัวของคุณ</p>
     </div>
   </div>
 
@@ -1920,7 +1920,12 @@ Return JSON with:
       const genre = aiGenreSelect.value;
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
-      if (!localAiEngine) { showToast('กรุณาดาวน์โหลด / เปิด Local AI Model ก่อนครับ'); return; }
+      if (!localAiEngine) {
+        aiModalOverlay.classList.remove('hidden');
+        aiGenBtnText.textContent = 'กำลังเตรียม AI...';
+        await loadLocalAiModel();
+        if (!localAiEngine) throw new Error('เตรียม AI ไม่สำเร็จ กรุณาลองกดสร้างเรื่องอีกครั้ง');
+      }
       if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
       const lengthGuide = {
         Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
@@ -2168,7 +2173,10 @@ Return JSON with:
     renderClearButtonState();
 
     // AI Modal open/close & presets
-    document.getElementById('openAiModalBtn').onclick = () => aiModalOverlay.classList.remove('hidden');
+    document.getElementById('openAiModalBtn').onclick = () => {
+      aiModalOverlay.classList.remove('hidden');
+      generateCustomAiArticle();
+    };
     document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
     document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
     document.querySelectorAll('.ai-preset-btn').forEach(btn => {
