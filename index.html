@@ -102,7 +102,7 @@
       border-radius: 9999px;
     }
 
-    body.guest-mode header .w-full > :not(#googleLoginBtn) { display:none !important; }
+    body.guest-mode header .w-full > :not(#googleLoginBtn):not(#openWelcomeGuideBtn) { display:none !important; }
     body.guest-mode #articleTabs,
     body.guest-mode #openAiModalBtn,
     body.guest-mode #wordInspectorCard,
@@ -160,6 +160,11 @@
           <span aria-hidden="true">🔖</span>
           <span>คลังศัพท์</span>
           <span id="savedVocabCount" class="ml-0.5 min-w-5 text-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">0</span>
+        </button>
+
+        <!-- Welcome guide: available to guests and signed-in learners -->
+        <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน">
+          <span aria-hidden="true">ⓘ</span><span>คู่มือ</span>
         </button>
 
         <!-- Google Account Sign In -->
@@ -523,6 +528,84 @@
           <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
       </div>
       <p class="text-[10px] text-center text-slate-400">ต้องเข้าสู่ระบบด้วย Google ก่อนใช้งาน · Story จะถูกบันทึกในคลังส่วนตัวของคุณ</p>
+    </div>
+  </div>
+
+  <!-- First-visit Welcome Guide -->
+  <div id="welcomeGuideOverlay" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[90] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="welcomeGuideTitle">
+    <div class="w-full max-w-3xl my-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="relative p-6 sm:p-8 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 text-white overflow-hidden">
+        <div class="absolute -right-10 -top-16 w-56 h-56 rounded-full border border-white/10"></div>
+        <div class="absolute -right-2 -top-8 w-40 h-40 rounded-full border border-white/10"></div>
+        <div class="relative flex items-start justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-[0.16em] uppercase">A BETTER WAY TO READ</div>
+            <h2 id="welcomeGuideTitle" class="mt-4 text-2xl sm:text-3xl font-bold leading-tight">อ่านภาษาอังกฤษให้เข้าใจ<br class="hidden sm:block"/> แล้วจดจำได้จริง</h2>
+            <p class="mt-3 max-w-xl text-sm text-indigo-100 leading-relaxed">Read & Reveal คือพื้นที่ฝึกอ่านภาษาอังกฤษแบบ Interactive ที่เปลี่ยนทุกบทอ่านให้เป็นโอกาสเรียนรู้คำศัพท์ ฝึกความเข้าใจ และติดตามพัฒนาการของตัวเอง</p>
+          </div>
+          <button id="closeWelcomeGuideBtn" type="button" class="shrink-0 p-2 rounded-xl text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="ปิดคำแนะนำ">✕</button>
+        </div>
+        <div class="relative mt-6 flex flex-wrap gap-2 text-[10px] font-semibold text-indigo-100">
+          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">READ · อ่าน</span>
+          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">REVEAL · ค้นพบ</span>
+          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">REMEMBER · จดจำ</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6 max-h-[62vh] overflow-y-auto">
+        <section>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">ใน Read & Reveal ทำอะไรได้บ้าง?</h3>
+            <span class="text-[10px] text-slate-400">YOUR LEARNING TOOLKIT</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex gap-3 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
+              <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 flex items-center justify-center text-lg">📖</div>
+              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Interactive Reading</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">แตะคำภาษาอังกฤษในบทอ่านเพื่อดูคำแปล คำอ่าน และความหมายตามบริบท พร้อมฟังเสียงออกเสียง</p></div>
+            </div>
+            <div class="flex gap-3 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40">
+              <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center text-lg">🔖</div>
+              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Personal Vocabulary Bank</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">บันทึกคำศัพท์ที่สนใจ ค้นหาภายหลัง และรวบรวมเป็นคลังคำศัพท์ส่วนตัวที่ซิงก์กับบัญชี Google</p></div>
+            </div>
+            <div class="flex gap-3 p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900/40">
+              <div class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center text-lg">🧠</div>
+              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Smart Review</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทบทวนคำศัพท์ตามรอบเวลา เลือกระดับความยากง่าย เพื่อช่วยให้กลับมาจำคำที่เคยเรียนได้</p></div>
+            </div>
+            <div class="flex gap-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
+              <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center text-lg">📈</div>
+              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Quiz & Learning Progress</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดสอบความเข้าใจหลังอ่าน ดูความแม่นยำ จำนวนกิจกรรม และความต่อเนื่องในการฝึก</p></div>
+            </div>
+            <div class="sm:col-span-2 flex gap-3 p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
+              <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center text-lg">✨</div>
+              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Personalized AI Story Lab</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">สร้างเรื่องสั้นตามแนวที่ชอบ ตั้งแต่ระดับ A1–C2 เลือกความยาว ใส่ไอเดียเอง และให้ระบบนำคำศัพท์จากคลังส่วนตัวกลับมาใช้ในเรื่องใหม่ได้</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">เริ่มต้นใช้งานใน 3 ขั้นตอน</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">1</span><div><p class="text-xs font-semibold">เลือกเรื่องที่สนใจ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">เริ่มจากบทอ่านที่มีให้ หรือสร้าง Story ใหม่</p></div></div>
+            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">2</span><div><p class="text-xs font-semibold">แตะคำเพื่อค้นพบ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">อ่านความหมาย ฟังเสียง และบันทึกคำศัพท์ที่อยากจำ</p></div></div>
+            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">3</span><div><p class="text-xs font-semibold">ทบทวนและดูพัฒนาการ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">กลับมาทบทวนคำศัพท์ แล้วติดตามการฝึกของตัวเอง</p></div></div>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4">
+          <h3 class="text-xs font-bold text-slate-900 dark:text-white">บัญชีและข้อมูลส่วนตัว</h3>
+          <p class="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดลองอ่านเรื่องแรกได้โดยยังไม่เข้าสู่ระบบ หากต้องการใช้คลังศัพท์ บันทึก Story สร้างเรื่องด้วย AI ทำแบบทดสอบ และติดตามพัฒนาการ ให้เข้าสู่ระบบด้วย Google ข้อมูลที่บันทึกจะอยู่ในพื้นที่ส่วนตัวของบัญชีนั้น</p>
+        </section>
+      </div>
+
+      <div class="p-5 sm:px-7 sm:pb-7 pt-0 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 pt-4">
+          <p class="text-[10px] text-slate-400 leading-relaxed">คู่มือนี้เปิดดูได้ทุกเมื่อจากปุ่ม “คู่มือ” บนแถบด้านบน</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="welcomeGuideLoginBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">เข้าสู่ระบบ Google</button>
+            <button id="startUsingReadRevealBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">เริ่มใช้งาน <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1818,6 +1901,38 @@ Return JSON with:
       });
     }
 
+    const WELCOME_GUIDE_SEEN_KEY = 'readReveal.welcomeGuideSeen.v1';
+
+    function openWelcomeGuide() {
+      const overlay = document.getElementById('welcomeGuideOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('startUsingReadRevealBtn')?.focus();
+    }
+
+    function closeWelcomeGuide() {
+      const overlay = document.getElementById('welcomeGuideOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      try {
+        localStorage.setItem(WELCOME_GUIDE_SEEN_KEY, '1');
+      } catch (error) {
+        console.warn('Could not save welcome guide preference:', error);
+      }
+    }
+
+    function shouldShowWelcomeGuide() {
+      try {
+        return localStorage.getItem(WELCOME_GUIDE_SEEN_KEY) !== '1';
+      } catch (error) {
+        return true;
+      }
+    }
+
     function renderLearningProgress() {
       const totals = getLearningTotals();
       const values = { progressTotalReads: totals.reads, progressTotalReviews: totals.reviews, progressTotalQuizzes: totals.quizAttempts, progressTotalStories: totals.storiesCreated };
@@ -2540,6 +2655,20 @@ Return JSON with:
     }
     renderClearButtonState();
 
+    document.getElementById('openWelcomeGuideBtn').addEventListener('click', openWelcomeGuide);
+    document.getElementById('closeWelcomeGuideBtn').addEventListener('click', closeWelcomeGuide);
+    document.getElementById('startUsingReadRevealBtn').addEventListener('click', closeWelcomeGuide);
+    document.getElementById('welcomeGuideLoginBtn').addEventListener('click', () => {
+      closeWelcomeGuide();
+      linkGoogleAccount();
+    });
+    document.getElementById('welcomeGuideOverlay').addEventListener('click', event => {
+      if (event.target.id === 'welcomeGuideOverlay') closeWelcomeGuide();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.getElementById('welcomeGuideOverlay').classList.contains('hidden')) closeWelcomeGuide();
+    });
+
     if (vocabSearchInput) vocabSearchInput.addEventListener('input', () => { vocabSearchTerm = vocabSearchInput.value || ''; renderVocabDrawerContent(); });
     if (vocabFilterSelect) vocabFilterSelect.addEventListener('change', () => { vocabFilter = vocabFilterSelect.value || 'all'; renderVocabDrawerContent(); });
     document.getElementById('openLearningProgressBtn').onclick = openLearningProgress;
@@ -2585,6 +2714,7 @@ Return JSON with:
     renderArticleTabs();
     renderCurrentArticle();
     initCloudStorage();
+    if (shouldShowWelcomeGuide()) openWelcomeGuide();
   </script>
 </body>
 </html>
