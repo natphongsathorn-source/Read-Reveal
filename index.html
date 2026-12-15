@@ -1924,7 +1924,11 @@ Return JSON with:
         aiModalOverlay.classList.remove('hidden');
         aiGenBtnText.textContent = 'กำลังเตรียม AI...';
         await loadLocalAiModel();
-        if (!localAiEngine) throw new Error('เตรียม AI ไม่สำเร็จ กรุณาลองกดสร้างเรื่องอีกครั้ง');
+        if (!localAiEngine) {
+          aiGenBtnText.textContent = 'ลองสร้างอีกครั้ง ✨';
+          showToast('เตรียม AI ไม่สำเร็จ กรุณาลองกดสร้างเรื่องอีกครั้ง');
+          return;
+        }
       }
       if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
       const lengthGuide = {
