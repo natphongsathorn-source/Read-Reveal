@@ -1316,7 +1316,7 @@
           responseMimeType: "application/json",
           ...(schema ? { responseSchema: schema } : {})
         }
-      }, { timeout: 90000 });
+      }, { timeout: 180000 });
       // Retry transient Gemini overload/rate-limit responses with short exponential backoff.
       // Only the generation request is retried; saving to Firestore remains a single operation.
       const retryDelaysMs = [2000, 5000];
@@ -1990,7 +1990,7 @@ Return JSON with:
         const rawMessage = String(error?.message || error || 'Unknown error');
         let message = 'สร้าง Story ไม่สำเร็จ กรุณาลองใหม่';
         if (/timeout|timed out/i.test(rawMessage)) {
-          message = 'Gemini ใช้เวลาตอบกลับเกิน 90 วินาที ระบบยุติการรอแล้ว กรุณาลองใหม่ด้วยความยาว Short';
+          message = 'Gemini ใช้เวลาประมวลผลเกิน 180 วินาที ระบบยุติการรอแล้ว กรุณารอสักครู่แล้วลองใหม่';
         } else if (/GEMINI_DEVELOPER_OVERLOADED|overloaded/i.test(code + ' ' + rawMessage)) {
           message = 'ขณะนี้ Gemini มีผู้ใช้งานหนาแน่น ระบบลองใหม่อัตโนมัติแล้ว 3 ครั้งแต่ยังไม่สำเร็จ กรุณารอ 1-2 นาทีแล้วลองอีกครั้ง';
         } else if (/quota|resource.exhausted|429/i.test(code + ' ' + rawMessage)) {
