@@ -56,16 +56,38 @@
       font-weight: 600;
     }
     .highlight-mode .key-vocab {
-      border-bottom: 2px dashed #D97706;
-      background-color: rgba(254, 243, 199, 0.55);
+      color: #92400E;
+      background: linear-gradient(transparent 58%, rgba(251, 191, 36, 0.22) 58%);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.58);
+      border-radius: 2px;
+      padding: 0 2px 1px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
     .dark .highlight-mode .key-vocab {
-      border-bottom: 2px dashed #FBBF24;
-      background-color: rgba(180, 83, 9, 0.25);
+      color: #FCDFA0;
+      background: linear-gradient(transparent 58%, rgba(217, 119, 6, 0.2) 58%);
+      border-bottom-color: rgba(251, 191, 36, 0.62);
     }
     .highlight-mode .key-vocab.active-word {
-      background-color: #F59E0B;
+      background: #F59E0B;
+      color: #FFFFFF !important;
       border-bottom-color: transparent;
+    }
+    #toggleHighlightBtn[aria-pressed="false"] {
+      background: rgba(255,255,255,.8);
+      color: #64748b;
+      border-color: #e2e8f0;
+    }
+    .dark #toggleHighlightBtn[aria-pressed="false"] {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    @media (max-width: 639px) {
+      #toggleHighlightBtn, #openVocabDrawerBtn, #themeToggleBtn {
+        min-height: 38px;
+      }
     }
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
@@ -84,21 +106,19 @@
 <body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-cream-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-amber-200/60 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">
-          📖
-        </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">📖</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read & Reveal</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">คลิกที่คำศัพท์ใดก็ได้เพื่อดูคำแปลทันที</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">คลิกคำศัพท์เพื่อดูความหมายตามบริบท</p>
         </div>
       </div>
 
       <!-- Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <div class="w-full sm:w-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
         <!-- Font size controls -->
         <div class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
           <button id="fontDecreaseBtn" title="ลดขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A-</button>
@@ -107,28 +127,29 @@
         </div>
 
         <!-- Highlight Key Vocab Toggle -->
-        <button id="toggleHighlightBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/50 hover:bg-amber-200/80 transition">
-          <span>✨</span>
-          <span class="hidden sm:inline">ไฮไลต์คำศัพท์น่ารู้:</span>
-          <span id="highlightStatusText" class="font-bold">เปิด</span>
+        <button id="toggleHighlightBtn" type="button" aria-pressed="true" title="เปิดหรือปิดการเน้นคำศัพท์น่ารู้" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
+          <span aria-hidden="true" class="text-sm">✦</span>
+          <span>ไฮไลต์คำศัพท์</span>
+          <span id="highlightStatusText" class="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-200/70 dark:bg-amber-800/70">เปิด</span>
         </button>
 
         <!-- Saved Vocab Drawer Trigger -->
-        <button id="openVocabDrawerBtn" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm">
-          <span>🔖</span>
+        <button id="openVocabDrawerBtn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-600 transition shadow-sm">
+          <span aria-hidden="true">🔖</span>
           <span>คลังศัพท์</span>
-          <span id="savedVocabCount" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold rounded-full bg-amber-500 text-white">0</span>
+          <span id="savedVocabCount" class="ml-0.5 min-w-5 text-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">0</span>
         </button>
 
         <!-- Google Account Sign In -->
-        <button id="googleLoginBtn" type="button" class="group flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-md dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วย Google เพื่อบันทึกและซิงก์คลังศัพท์ข้ามอุปกรณ์">
-          <svg aria-hidden="true" viewBox="0 0 48 48" class="w-5 h-5 shrink-0">
+        <button id="googleLoginBtn" type="button" class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วย Google เพื่อบันทึกและซิงก์คลังศัพท์ข้ามอุปกรณ์">
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="w-4 h-4 shrink-0">
             <path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
             <path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.2A20 20 0 0 0 24 44Z"/>
             <path fill="#4CAF50" d="M12.8 27.7a12 12 0 0 1 0-7.4v-5.2H5.9a20 20 0 0 0 0 17.8l6.9-5.2Z"/>
             <path fill="#1976D2" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 15.1l6.9 5.2c1.6-4.7 6-8.2 11.2-8.2Z"/>
           </svg>
-          <span id="googleLoginText">เข้าสู่ระบบด้วย Google</span>
+          <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบด้วย Google</span>
+          <span class="sm:hidden">Google</span>
           <span id="googleLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
         </button>
 
@@ -146,7 +167,7 @@
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="themeToggleBtn" title="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+        <button id="themeToggleBtn" type="button" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
@@ -2007,6 +2028,8 @@ Return JSON with:
     document.getElementById('toggleHighlightBtn').onclick = () => {
       highlightMode = !highlightMode;
       readerCardEl.classList.toggle('highlight-mode', highlightMode);
+      const highlightButton = document.getElementById('toggleHighlightBtn');
+      highlightButton.setAttribute('aria-pressed', String(highlightMode));
       document.getElementById('highlightStatusText').textContent = highlightMode ? 'เปิด' : 'ปิด';
     };
 
