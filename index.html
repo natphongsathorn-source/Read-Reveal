@@ -660,12 +660,14 @@
 
   <!-- One-click AI Story Generator -->
   <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
         <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">สร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
         <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
+        <div class="min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
@@ -693,14 +695,23 @@
         <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" checked class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">ระบบจะเลือกคำที่คุณบันทึกไว้ โดยเฉพาะคำที่ถึงเวลาทบทวน แล้วนำกลับมาใช้ในบริบทใหม่เพื่อช่วยให้จำได้ดีขึ้น</p></div>
         <input id="aiTopicInput" type="hidden" value="" />
       </div>
-      <div id="aiGenerationProgress" class="hidden rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-4" role="status" aria-live="polite">
-        <div class="flex items-center gap-3">
-          <span class="inline-block w-4 h-4 shrink-0 rounded-full border-2 border-indigo-300 border-t-indigo-600 dark:border-indigo-800 dark:border-t-indigo-300 animate-spin" aria-hidden="true"></span>
-          <span id="aiProgressLabel" class="text-xs font-semibold text-indigo-900 dark:text-indigo-200">กำลังเตรียมสร้างเรื่อง...</span>
         </div>
-        <p class="mt-2 ml-7 text-[10px] text-slate-500 dark:text-slate-400">ระบบกำลังทำงานอยู่ คุณจะได้รับแจ้งเมื่อสร้าง Story เสร็จ</p>
+        <aside class="space-y-3 lg:sticky lg:top-6">
+          <div id="aiGenerationProgress" class="rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-5 min-h-[250px] flex flex-col" role="status" aria-live="polite">
+            <div class="flex items-center gap-3">
+              <span id="aiProgressSpinner" class="hidden w-5 h-5 shrink-0 rounded-full border-2 border-indigo-300 border-t-indigo-600 dark:border-indigo-800 dark:border-t-indigo-300 animate-spin" aria-hidden="true"></span>
+              <span id="aiProgressIcon" class="w-5 h-5 shrink-0 flex items-center justify-center text-lg text-indigo-600 dark:text-indigo-300" aria-hidden="true">✦</span>
+              <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">STORY GENERATION</span>
+            </div>
+            <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
+            <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง ระบบจะแสดงสถานะไว้ตรงนี้ และแจ้งอีกครั้งเมื่อ Story พร้อมอ่าน</p>
+            <div class="mt-auto pt-6">
+              <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด Story ที่สร้าง</button>
+            </div>
+          </div>
+          <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
+        </aside>
       </div>
-      <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
@@ -1075,10 +1086,15 @@
         // Firebase AI Logic requires App Check. The public reCAPTCHA Enterprise
         // site key is configured after registering the web app in Firebase Console.
         if (appCheckSiteKey && !appCheckSiteKey.includes("REPLACE_WITH")) {
-          initializeAppCheck(fbApp, {
-            provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
-            isTokenAutoRefreshEnabled: true
-          });
+          try {
+            initializeAppCheck(fbApp, {
+              provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
+              isTokenAutoRefreshEnabled: true
+            });
+          } catch (appCheckError) {
+            // App Check errors should not prevent Firebase Auth and Firestore from starting.
+            console.error('Firebase App Check initialization error:', appCheckError);
+          }
         }
 
         auth = getAuth(fbApp);
@@ -1414,6 +1430,26 @@
     const aiGenSpinner = document.getElementById('aiGenSpinner');
     const aiGenBtnText = document.getElementById('aiGenBtnText');
 
+    function setAiGenerationState(state, title, description) {
+      const isBusy = ['working', 'checking', 'saving'].includes(state);
+      const spinner = document.getElementById('aiProgressSpinner');
+      const icon = document.getElementById('aiProgressIcon');
+      const descriptionEl = document.getElementById('aiProgressDescription');
+      const openStoryButton = document.getElementById('aiOpenGeneratedStoryBtn');
+
+      if (aiProgressLabel) aiProgressLabel.textContent = title;
+      if (descriptionEl) descriptionEl.textContent = description;
+      if (aiGenerationProgress) aiGenerationProgress.dataset.state = state;
+      if (spinner) spinner.classList.toggle('hidden', !isBusy);
+      if (icon) {
+        icon.classList.toggle('hidden', isBusy);
+        icon.textContent = state === 'success' ? '✓' : state === 'error' ? '!' : '✦';
+        icon.classList.toggle('text-emerald-600', state === 'success');
+        icon.classList.toggle('text-rose-600', state === 'error');
+      }
+      if (openStoryButton) openStoryButton.classList.toggle('hidden', state !== 'success');
+    }
+
     // =========================================================================
     // 4. HELPER UTILITIES (Toast, Speech, Gemini API & Offline Story Bank)
     // =========================================================================
@@ -1632,32 +1668,39 @@
         });
 
         const result = await response.json().catch(() => ({}));
+        const workerError = typeof result.error === 'string'
+          ? result.error
+          : (result.error ? JSON.stringify(result.error) : '');
 
-        if (!response.ok) {
-          const error = new Error(result.error || ('AI_WORKER_HTTP_' + response.status));
-          error.code = result.error || ('AI_WORKER_HTTP_' + response.status);
+        // The Worker may return an application error in a HTTP 200 response.
+        // Check its JSON status as well as the transport-level HTTP status.
+        if (!response.ok || result.success === false || workerError) {
+          const fallbackCode = 'AI_WORKER_HTTP_' + response.status;
+          const error = new Error(workerError || result.message || fallbackCode);
+          error.code = result.code || workerError || fallbackCode;
+          if (result.details != null) error.details = result.details;
           throw error;
         }
 
         if (typeof result.text !== 'string' || !result.text.trim()) {
-          throw new Error('EMPTY_AI_RESPONSE');
-        }
-
-        const progressLabel = document.getElementById('aiProgressLabel');
-        if (progressLabel && result.model) {
-          progressLabel.textContent = 'สร้างคำตอบสำเร็จด้วย ' + result.model;
+          const error = new Error(result.message || 'EMPTY_AI_RESPONSE');
+          error.code = 'EMPTY_AI_RESPONSE';
+          throw error;
         }
 
         return extractJsonObject(result.text);
       } catch (error) {
         if (error?.name === 'AbortError') {
-          throw new Error('AI_WORKER_TIMEOUT');
+          const timeoutError = new Error('AI_WORKER_TIMEOUT');
+          timeoutError.code = 'AI_WORKER_TIMEOUT';
+          throw timeoutError;
         }
         throw error;
       } finally {
         clearTimeout(timeoutId);
       }
     }
+
 
     // =========================================================================
     // 4B. AUTHENTICATED USER ACCESS
@@ -2526,8 +2569,7 @@ Return JSON with:
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
       aiGenBtnText.textContent = 'กำลังสร้าง Story...';
-      aiGenerationProgress.classList.remove('hidden');
-      aiProgressLabel.textContent = 'กำลังส่งคำขอให้ Gemini และสร้าง Story...';
+      setAiGenerationState('working', 'กำลังสร้าง Story', 'กำลังส่งคำขอไปยัง Gemini และเขียนเนื้อหาตามระดับภาษาและแนวเรื่องที่เลือก');
       try {
         const wordGuide = { Short: "250-300", Medium: "500-600", Long: "800-900" };
         const paragraphGuide = { Short: "3-4", Medium: "5-7", Long: "7-9" };
@@ -2583,7 +2625,7 @@ Return JSON with:
           required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
         };
         const generated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
-        aiProgressLabel.textContent = 'สร้างเนื้อหาแล้ว กำลังตรวจสอบและบันทึก Story...';
+        setAiGenerationState('checking', 'กำลังตรวจสอบเนื้อหา', 'ได้รับร่าง Story แล้ว ระบบกำลังตรวจสอบย่อหน้า คำศัพท์ และแบบทดสอบก่อนบันทึก');
         if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2 ||
             !Array.isArray(generated.vocabList) || generated.vocabList.length < 5 ||
             !Array.isArray(generated.quiz) || generated.quiz.length !== 3 ||
@@ -2626,9 +2668,12 @@ Return JSON with:
           createdAt: Date.now()
         };
 
+        setAiGenerationState('saving', 'กำลังบันทึก Story', 'เนื้อหาผ่านการตรวจสอบแล้ว กำลังบันทึกลงคลังส่วนตัวของคุณ');
         const saved = await saveGeneratedStoryToCloud(story);
         recordLearningActivity({ storiesCreated: 1, reads: 1 });
-        aiProgressLabel.textContent = 'สร้าง Story สำเร็จ กำลังเปิดเรื่องของคุณ...';
+        setAiGenerationState('success', 'สร้าง Story เสร็จแล้ว', saved
+          ? 'Story ถูกบันทึกในคลังส่วนตัวและพร้อมอ่านแล้ว กดปุ่มด้านล่างเพื่อเปิดเรื่อง'
+          : 'สร้าง Story เสร็จแล้ว แต่การซิงก์ Firebase ไม่สำเร็จ เรื่องนี้อาจยังไม่อยู่ในคลังส่วนตัว');
         generatedStories.unshift(story);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
@@ -2636,35 +2681,42 @@ Return JSON with:
         resetInspector();
         renderArticleTabs();
         renderCurrentArticle();
-        aiModalOverlay.classList.add('hidden');
-        showToast(saved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
+        showToast(saved ? 'สร้าง Story เสร็จแล้วและบันทึกในคลังส่วนตัว' : 'สร้าง Story เสร็จแล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (error) {
         console.error('Gemini story generation error:', error);
         const code = String(error?.code || '');
         const rawMessage = String(error?.message || error || 'Unknown error');
+        const providerDetails = error?.details == null
+          ? ''
+          : (typeof error.details === 'string' ? error.details : JSON.stringify(error.details));
+        const diagnosticText = [code, rawMessage, providerDetails].join(' ');
         let message = 'สร้าง Story ไม่สำเร็จ กรุณาลองใหม่';
-        if (/timeout|timed out/i.test(rawMessage)) {
+        if (/timeout|timed out|AI_WORKER_TIMEOUT/i.test(diagnosticText)) {
           message = 'Gemini ใช้เวลาประมวลผลเกิน 180 วินาที ระบบยุติการรอแล้ว กรุณารอสักครู่แล้วลองใหม่';
-        } else if (/GEMINI_DEVELOPER_OVERLOADED|overloaded/i.test(code + ' ' + rawMessage)) {
-          message = 'ขณะนี้ Gemini มีผู้ใช้งานหนาแน่น ระบบลองใหม่อัตโนมัติแล้ว 3 ครั้งแต่ยังไม่สำเร็จ กรุณารอ 1-2 นาทีแล้วลองอีกครั้ง';
-        } else if (/quota|resource.exhausted|429/i.test(code + ' ' + rawMessage)) {
+        } else if (/GEMINI_DEVELOPER_OVERLOADED|overloaded/i.test(diagnosticText)) {
+          message = 'ขณะนี้ Gemini มีผู้ใช้งานหนาแน่น กรุณารอสักครู่แล้วลองอีกครั้ง';
+        } else if (/quota|resource.exhausted|429/i.test(diagnosticText)) {
           message = 'Gemini ถึงขีดจำกัดคำขอชั่วคราว กรุณารอสักครู่แล้วลองใหม่';
-        } else if (/app.?check|attestation|recaptcha|403|unauthenticated|permission/i.test(code + ' ' + rawMessage)) {
+        } else if (/app.?check|attestation|recaptcha|403|unauthenticated|permission/i.test(diagnosticText)) {
           message = 'การยืนยัน App Check หรือสิทธิ์ Firebase ไม่ผ่าน กรุณาตรวจสอบ App Check และการเข้าสู่ระบบ';
-        } else if (/api.?key|api key|billing|400|404|not found/i.test(code + ' ' + rawMessage)) {
-          message = 'การตั้งค่า Gemini/Firebase มีปัญหา กรุณาตรวจสอบการเปิดใช้ Gemini Developer API ใน Firebase AI Logic';
-        } else if (/JSON|Unexpected token|position/i.test(rawMessage)) {
+        } else if (/api.?key|api key|billing|400|404|not found/i.test(diagnosticText)) {
+          message = 'การตั้งค่า Gemini หรือ Backend มีปัญหา กรุณาตรวจสอบการตั้งค่า API และ Worker';
+        } else if (/failed to fetch|networkerror|load failed/i.test(diagnosticText)) {
+          message = 'เชื่อมต่อระบบสร้าง Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
+        } else if (/JSON|Unexpected token|position|EMPTY_AI_RESPONSE/i.test(diagnosticText)) {
           message = 'Gemini ส่งข้อมูลกลับมาไม่ครบรูปแบบ กรุณาลองใหม่ด้วยความยาว Short';
         }
-        const detail = (code ? '[' + code + '] ' : '') + rawMessage;
-        aiGenerationError.textContent = message + '\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 500);
+        const detail = (code ? '[' + code + '] ' : '') + rawMessage +
+          (providerDetails ? '\\nรายละเอียดจาก Backend: ' + providerDetails : '');
+        aiGenerationError.textContent = message + '\\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 700);
         aiGenerationError.classList.remove('hidden');
-        showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในหน้าต่างสร้าง Story');
+        setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดข้อผิดพลาดด้านล่างและลองใหม่ได้');
+        showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในแผงสถานะ');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
         aiGenBtnText.textContent = 'สร้าง Story ด้วย Gemini ✨';
-        if (aiGenerationProgress) aiGenerationProgress.classList.add('hidden');
+
       }
     }
 
@@ -2927,6 +2979,10 @@ Return JSON with:
       };
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
+    document.getElementById('aiOpenGeneratedStoryBtn').onclick = () => {
+      aiModalOverlay.classList.add('hidden');
+      showToast('เปิด Story ที่สร้างใหม่แล้ว');
+    };
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
