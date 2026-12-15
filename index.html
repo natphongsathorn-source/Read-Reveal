@@ -1060,13 +1060,6 @@
     const aiModalOverlay = document.getElementById('aiModalOverlay');
     const aiTopicInput = document.getElementById('aiTopicInput');
     const generateAiStoryBtn = document.getElementById('generateAiStoryBtn');
-    const localAiModelSelect = document.getElementById('localAiModelSelect');
-    const loadLocalAiBtn = document.getElementById('loadLocalAiBtn');
-    const localAiStatusBadge = document.getElementById('localAiStatusBadge');
-    const localAiProgressText = document.getElementById('localAiProgressText');
-    const localAiProgressPercent = document.getElementById('localAiProgressPercent');
-    const localAiProgressBar = document.getElementById('localAiProgressBar');
-    const localAiHelpText = document.getElementById('localAiHelpText');
     const aiGenreSelect = document.getElementById('aiGenreSelect');
     const aiLevelSelect = document.getElementById('aiLevelSelect');
     const aiLengthSelect = document.getElementById('aiLengthSelect');
@@ -1337,6 +1330,20 @@
         showToast(error.message || 'เชื่อมต่อ Gemini ไม่สำเร็จ');
         setGeminiStatus('ยังไม่เชื่อมต่อ', false);
       } finally { button.disabled = false; button.textContent = 'เชื่อมต่อ Gemini ด้วย Google'; }
+    }
+
+    function extractJsonObject(rawText) {
+      const fence = String.fromCharCode(96).repeat(3);
+      let cleaned = String(rawText || '').trim();
+      if (cleaned.startsWith(fence)) {
+        const firstNewline = cleaned.indexOf('\\n');
+        const lastFence = cleaned.lastIndexOf(fence);
+        if (firstNewline >= 0 && lastFence > firstNewline) cleaned = cleaned.slice(firstNewline + 1, lastFence).trim();
+      }
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('Gemini ไม่ได้ส่ง JSON ที่ถูกต้อง');
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
     }
 
     async function generateGeminiStory(promptText, maxTokens) {
