@@ -1927,145 +1927,62 @@ Return JSON with:
     // =========================================================================
     async function generateCustomAiArticle() {
       const topic = aiTopicInput.value.trim();
-      if (!topic) {
-        showToast('กรุณาพิมพ์หัวข้อเรื่องที่ต้องการก่อนนะครับ');
-        return;
-      }
-
+      const genre = aiGenreSelect.value;
+      const level = aiLevelSelect.value;
+      const length = aiLengthSelect.value;
+      if (!localAiEngine) { showToast('กรุณาดาวน์โหลด / เปิด Local AI Model ก่อนครับ'); return; }
+      if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
+      const lengthGuide = {
+        Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
+        Medium: { words: '500-600', paragraphs: '5-7', tokens: 3000 },
+        Long: { words: '800-900', paragraphs: '7-9', tokens: 3900 }
+      }[length];
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
-      aiGenBtnText.textContent = 'กำลังสร้างบทความ...';
-
+      aiGenBtnText.textContent = 'Local AI กำลังเขียนเรื่อง...';
       try {
-        const prompt = `Write an engaging, intriguing, factual short English reading article (4 paragraphs, B1-B2 intermediate level, around 180-230 words total) about: "${topic}".
-Also provide:
-1. A short Thai tab label with an emoji (e.g. "🛸 ปริศนาจานบิน").
-2. A Thai category label.
-3. A captivating 1-sentence Thai subtitle summarizing the intrigue.
-4. A list of 10-12 key B1-B2 vocabulary words from the article with their IPA phonetic, part of speech, concise Thai translation, and a helpful 1-sentence Thai explanation.
-5. 3 multiple-choice comprehension questions in English (3 options each) with answerIndex (0-2) and a friendly explanation in Thai.`;
-
-        const schema = {
-          type: "OBJECT",
-          properties: {
-            tabLabel: { type: "STRING" },
-            category: { type: "STRING" },
-            title: { type: "STRING" },
-            thaiSubtitle: { type: "STRING" },
-            paragraphs: {
-              type: "ARRAY",
-              items: { type: "STRING" }
-            },
-            vocabList: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  word: { type: "STRING" },
-                  phonetic: { type: "STRING" },
-                  pos: { type: "STRING" },
-                  meaning: { type: "STRING" },
-                  explanation: { type: "STRING" }
-                },
-                required: ["word", "phonetic", "pos", "meaning", "explanation"]
-              }
-            },
-            quiz: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  question: { type: "STRING" },
-                  options: { type: "ARRAY", items: { type: "STRING" } },
-                  answerIndex: { type: "INTEGER" },
-                  explanationThai: { type: "STRING" }
-                },
-                required: ["question", "options", "answerIndex", "explanationThai"]
-              }
-            }
-          },
-          required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
-        };
-
-        const generated = await callGeminiJSON(prompt, schema);
-
-        // Transform vocabList array into lookup dictionary object
+        const prompt = [
+          'Create an original, engaging English ' + genre + ' story for an English learner.',
+          'CEFR level: ' + level + '. Story length: ' + length + ' (' + lengthGuide.words + ' words, ' + lengthGuide.paragraphs + ' paragraphs).',
+          'Story idea: ' + (topic || 'Invent a surprising original premise suitable for the genre.'),
+          'A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary and readable varied sentences. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary and sophisticated style. C2: precise idiomatic literary language.',
+          'Write a complete story with a coherent plot and satisfying ending. Do not mention CEFR or learning instructions inside the story.',
+          'Return one valid JSON object with keys: tabLabel (short Thai label with emoji), category (Thai genre label), title (English title), thaiSubtitle (one intriguing Thai sentence), paragraphs (array of story paragraphs), vocabList (8-10 objects with word, phonetic IPA, pos, meaning in Thai, explanation in Thai), quiz (3 objects with question in English, options array of exactly 3 strings, answerIndex 0-2, explanationThai).',
+          'Vocabulary must appear in the story and match CEFR ' + level + '. Return only valid JSON.'
+        ].join('\n');
+        const generated = await generateLocalStory(prompt, lengthGuide.tokens);
+        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณากดสร้างอีกครั้ง');
         const vocabDict = {};
-        (generated.vocabList || []).forEach(v => {
-          vocabDict[v.word.toLowerCase()] = {
-            phonetic: v.phonetic,
-            pos: v.pos,
-            meaning: v.meaning,
-            explanation: v.explanation
-          };
+        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach((v) => {
+          if (!v || !v.word) return;
+          vocabDict[String(v.word).toLowerCase()] = { phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || '' };
         });
-
+        const safeTitle = generated.title || 'A New Story';
         const newArticle = {
-          id: 'story-' + Date.now(),
-          storageType: 'generated',
-          tabLabel: generated.tabLabel,
-          category: generated.category,
-          level: 'ระดับ B1–B2 (AI)',
-          title: generated.title,
-          thaiSubtitle: generated.thaiSubtitle,
-          paragraphs: generated.paragraphs,
-          vocab: vocabDict,
-          quiz: generated.quiz,
-          createdAt: Date.now()
+          id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          storageType: 'generated', tabLabel: generated.tabLabel || ('📖 ' + safeTitle.slice(0, 24)),
+          category: generated.category || genre, level: 'ระดับ ' + level + ' (Local AI)',
+          title: safeTitle, thaiSubtitle: generated.thaiSubtitle || '',
+          paragraphs: generated.paragraphs.map(p => String(p)), vocab: vocabDict,
+          quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
+          genre: genre, cefrLevel: level, storyLength: length, storyIdea: topic,
+          aiModel: localAiEngineModelId, createdAt: Date.now()
         };
-
+        const storySaved = await saveGeneratedStoryToCloud(newArticle);
         generatedStories.unshift(newArticle);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = newArticle.id;
-        const storySaved = await saveGeneratedStoryToCloud(newArticle);
-        resetInspector();
-        renderArticleTabs();
-        renderCurrentArticle();
-
+        resetInspector(); renderArticleTabs(); renderCurrentArticle();
         aiModalOverlay.classList.add('hidden');
-        aiTopicInput.value = '';
-        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
+        showToast(storySaved ? 'สร้าง Story ด้วย Local AI และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (err) {
-        // Built-in smart fallback generator when offline or no API key is configured
-        const lowerTopic = topic.toLowerCase();
-        let matched = BUILTIN_AI_STORIES.find(s => s.keywords.some(k => lowerTopic.includes(k)));
-        if (!matched) {
-          const unused = BUILTIN_AI_STORIES.filter(s => !articles.some(a => a.title === s.title));
-          const pool = unused.length > 0 ? unused : BUILTIN_AI_STORIES;
-          matched = pool[Math.floor(Math.random() * pool.length)];
-        }
-
-        const fallbackArticle = {
-          id: 'story-' + Date.now(),
-          storageType: 'generated',
-          tabLabel: matched.tabLabel,
-          category: matched.category,
-          level: 'ระดับ B1–B2',
-          title: matched.title,
-          thaiSubtitle: matched.thaiSubtitle,
-          paragraphs: matched.paragraphs,
-          vocab: matched.vocab,
-          quiz: matched.quiz,
-          createdAt: Date.now()
-        };
-
-        generatedStories.unshift(fallbackArticle);
-        customArticles = [...generatedStories, ...userCustomArticles];
-        articles = [...customArticles, ...INITIAL_ARTICLES];
-        currentArticleId = fallbackArticle.id;
-        const storySaved = await saveGeneratedStoryToCloud(fallbackArticle);
-        resetInspector();
-        renderArticleTabs();
-        renderCurrentArticle();
-
-        aiModalOverlay.classList.add('hidden');
-        aiTopicInput.value = '';
-        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
+        console.error('Local AI story generation error:', err);
+        showToast(err && err.message ? err.message : 'สร้าง Story ไม่สำเร็จ กรุณาลองอีกครั้ง');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
-        aiGenBtnText.textContent = 'สร้างบทความเลย ✨';
+        aiGenBtnText.textContent = 'สร้าง Story ด้วย Local AI ✨';
       }
     }
 
