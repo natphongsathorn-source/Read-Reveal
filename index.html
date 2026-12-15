@@ -901,6 +901,7 @@
           });
           loadedVocab.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           savedVocab = loadedVocab;
+          renderLearningDashboard();
           savedVocabCountEl.textContent = savedVocab.length;
           drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
           updateSaveButtonState();
@@ -1067,8 +1068,10 @@
         const safeId = item.word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
         await setDoc(ref, item);
+        return true;
       } catch (e) {
         console.error('Save vocab error:', e);
+        return false;
       }
     }
 
@@ -1852,6 +1855,7 @@ Return JSON with:
     }
 
     function renderSmartReviewCard() {
+      document.querySelectorAll('.review-rating-btn').forEach(button => { button.disabled = false; });
       const emptyState = document.getElementById('reviewEmptyState');
       const cardPanel = document.getElementById('reviewCardPanel');
       const allWordsButton = document.getElementById('reviewAllWordsBtn');
@@ -1898,9 +1902,11 @@ Return JSON with:
     async function applyReviewRating(rating) {
       const current = reviewQueue[0];
       if (!current) return;
+      document.querySelectorAll('.review-rating-btn').forEach(button => { button.disabled = true; });
       const index = savedVocab.findIndex(item => String(item.word).toLowerCase() === String(current.word).toLowerCase());
       if (index < 0) {
         reviewQueue.shift();
+        reviewSessionDone += 1;
         renderSmartReviewCard();
         return;
       }
@@ -1930,7 +1936,8 @@ Return JSON with:
       reviewQueue.shift();
       reviewSessionDone += 1;
       recordLearningActivity({ reviews: 1 });
-      await saveVocabItemToCloud(updatedItem);
+      const saved = await saveVocabItemToCloud(updatedItem);
+      if (!saved) showToast('บันทึกตารางทบทวนไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ');
       syncVocabStorage();
       renderVocabDrawerContent();
       updateSaveButtonState();
