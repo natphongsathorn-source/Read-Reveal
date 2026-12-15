@@ -408,52 +408,51 @@
     ข้อความแจ้งเตือน
   </div>
 
-  <!-- AI Custom Story Generator Modal -->
-  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+  <!-- Local AI Story Lab -->
+  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span>🪄 ให้ AI แต่งบทความเรื่องใหม่</span>
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">พิมพ์หัวข้อเรื่องลึกลับ ประวัติศาสตร์ หรือวิทยาศาสตร์ที่คุณอยากอ่านเป็นภาษาอังกฤษ</p>
-        </div>
-        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">✕</button>
+        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">AI Story Lab</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">LOCAL AI</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สร้างเรื่องภาษาอังกฤษด้วยโมเดลที่ทำงานบนอุปกรณ์ของคุณ ไม่ต้องใช้ Gemini API Key</p></div>
+        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
-
-      <div class="space-y-2">
-        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">หัวข้อเรื่อง (พิมพ์ภาษาไทยหรืออังกฤษก็ได้):</label>
-        <input id="aiTopicInput" type="text" placeholder="เช่น ปริศนาเรือผีสิง Mary Celeste หรือ ทำไมปลาหมึกถึงมี 3 หัวใจ..." class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500" />
-      </div>
-
-      <!-- Quick Topic Ideas -->
-      <div class="space-y-1.5">
-        <span class="text-[11px] font-semibold text-slate-400">ไอเดียยอดฮิต (คลิกเพื่อเลือก):</span>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The mystery of the Mary Celeste ghost ship">🚢 เรือร้าง Mary Celeste</button>
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="Why octopuses have three hearts and blue blood">🐙 ความลับของหมึกยักษ์</button>
-          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The unsolved disappearance of D.B. Cooper">🪂 จอมโจรปล้นเครื่องบิน D.B. Cooper</button>
+      <section class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Local AI Engine</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ดาวน์โหลดโมเดลครั้งแรก แล้ว Browser จะเก็บไฟล์ไว้ในเครื่อง</p></div>
+          <span id="localAiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่พร้อม</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+          <select id="localAiModelSelect" class="min-w-0 w-full px-3 py-2.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC" selected>Qwen 2.5 · 3B (แนะนำ / ประมาณ 2.5 GB VRAM)</option>
+            <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 · 7B (คุณภาพสูง / ประมาณ 5.1 GB VRAM)</option>
+            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 1.5B (เครื่องสเปกเริ่มต้น)</option>
+          </select>
+          <button id="loadLocalAiBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition">ดาวน์โหลด / เปิดโมเดล</button>
         </div>
+        <div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400"><span id="localAiProgressText">ยังไม่ได้ดาวน์โหลดโมเดล</span><span id="localAiProgressPercent">0%</span></div>
+          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="localAiProgressBar" class="h-full w-0 bg-emerald-500 rounded-full transition-all"></div></div></div>
+        <p id="localAiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">ต้องใช้ Browser ที่รองรับ WebGPU เช่น Chrome หรือ Edge รุ่นปัจจุบัน การดาวน์โหลดครั้งแรกอาจใช้เวลาหลายนาที</p>
+      </section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
+          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Mystery" selected>Mystery</option><option value="Horror">Horror</option><option value="Science Fiction">Science Fiction</option><option value="Historical Fiction">Historical Fiction</option><option value="Psychological Thriller">Psychological Thriller</option><option value="Adventure">Adventure</option><option value="Fantasy">Fantasy</option><option value="Slice of Life">Slice of Life</option>
+          </select></div>
+        <div class="space-y-1.5"><label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">02 / English Level</label>
+          <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option>
+          </select></div>
+        <div class="space-y-1.5 sm:col-span-2"><label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">03 / Story Length</label>
+          <select id="aiLengthSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Short">Short · 250–300 words</option><option value="Medium" selected>Medium · 500–600 words</option><option value="Long">Long · 800–900 words</option>
+          </select></div>
+        <div class="space-y-1.5 sm:col-span-2"><label for="aiTopicInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">04 / Story Idea <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
+          <textarea id="aiTopicInput" rows="3" placeholder="A mysterious letter found in an abandoned library." class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500">A mysterious letter found in an abandoned library.</textarea></div>
       </div>
-
-      <!-- Optional Gemini API Key Setting -->
-      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 p-3 text-xs">
-        <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 select-none">
-          ⚙️ ตั้งค่า Gemini API Key (ไม่บังคับ — มีคลังเรื่องสร้างอัตโนมัติในตัวแล้ว)
-        </summary>
-        <div class="mt-2.5 space-y-1.5">
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">หากต้องการให้ AI แต่งเรื่องสดใหม่ตามหัวข้ออิสระนอกระบบ สามารถใส่ Google Gemini API Key ฟรีของคุณได้ที่นี่:</p>
-          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
-        </div>
-      </details>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
-        <button id="generateAiStoryBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center gap-2 transition">
-          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-          <span id="aiGenBtnText">สร้างบทความเลย ✨</span>
-        </button>
+        <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
+          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Local AI ✨</span></button>
       </div>
+      <p class="text-[10px] text-center text-slate-400">AI ประมวลผลใน Browser · ไม่มี Gemini API · Story จะบันทึกแยกตามบัญชี Firebase ของคุณ</p>
     </div>
   </div>
 
@@ -1044,8 +1043,17 @@
     // AI Modal elements
     const aiModalOverlay = document.getElementById('aiModalOverlay');
     const aiTopicInput = document.getElementById('aiTopicInput');
-    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
     const generateAiStoryBtn = document.getElementById('generateAiStoryBtn');
+    const localAiModelSelect = document.getElementById('localAiModelSelect');
+    const loadLocalAiBtn = document.getElementById('loadLocalAiBtn');
+    const localAiStatusBadge = document.getElementById('localAiStatusBadge');
+    const localAiProgressText = document.getElementById('localAiProgressText');
+    const localAiProgressPercent = document.getElementById('localAiProgressPercent');
+    const localAiProgressBar = document.getElementById('localAiProgressBar');
+    const localAiHelpText = document.getElementById('localAiHelpText');
+    const aiGenreSelect = document.getElementById('aiGenreSelect');
+    const aiLevelSelect = document.getElementById('aiLevelSelect');
+    const aiLengthSelect = document.getElementById('aiLengthSelect');
     const aiGenSpinner = document.getElementById('aiGenSpinner');
     const aiGenBtnText = document.getElementById('aiGenBtnText');
 
@@ -1249,8 +1257,8 @@
     }
 
     async function callGeminiJSON(promptText, responseSchema) {
-      const userKey = geminiApiKeyInput ? geminiApiKeyInput.value.trim() : "";
-      const apiKey = userKey || "";
+      // Gemini lookup is intentionally disabled in the no-API version.
+      const apiKey = "";
       if (!apiKey) {
         throw new Error('NO_API_KEY');
       }
@@ -1281,6 +1289,928 @@
           await new Promise(res => setTimeout(res, delays[attempt]));
         }
       }
+    }
+
+
+    // =========================================================================
+    // 4B. LOCAL AI ENGINE (WebLLM / WebGPU)
+    // =========================================================================
+    let localAiEngine = null;
+    let localAiEngineModelId = null;
+    let localAiLoading = false;
+
+    function setLocalAiProgress(message, percent) {
+      const value = Math.max(0, Math.min(100, Math.round(percent || 0)));
+      localAiProgressText.textContent = message;
+      localAiProgressPercent.textContent = value + '%';
+      localAiProgressBar.style.width = value + '%';
+    }
+
+    async function loadLocalAiModel() {
+      if (localAiLoading) return;
+      const modelId = localAiModelSelect.value;
+      if (localAiEngine && localAiEngineModelId === modelId) {
+        showToast('Local AI พร้อมใช้งานแล้วครับ');
+        return;
+      }
+      if (!navigator.gpu) {
+        localAiStatusBadge.textContent = 'ไม่รองรับ WebGPU';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
+        localAiHelpText.textContent = 'Browser นี้ยังไม่รองรับ WebGPU กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน';
+        showToast('อุปกรณ์หรือ Browser นี้ยังไม่รองรับ WebGPU');
+        return;
+      }
+      localAiLoading = true;
+      loadLocalAiBtn.disabled = true;
+      loadLocalAiBtn.textContent = 'กำลังเตรียมโมเดล...';
+      localAiStatusBadge.textContent = 'กำลังโหลด';
+      localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold';
+      setLocalAiProgress('กำลังตรวจสอบ GPU และดาวน์โหลดไฟล์โมเดล...', 1);
+      try {
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('ไม่พบ WebGPU adapter');
+        const webllm = await import('https://esm.run/@mlc-ai/web-llm');
+        if (localAiEngine && typeof localAiEngine.unload === 'function') await localAiEngine.unload();
+        localAiEngine = await webllm.CreateMLCEngine(modelId, {
+          initProgressCallback: (report) => {
+            const progress = typeof report.progress === 'number' ? report.progress * 100 : 0;
+            setLocalAiProgress(report.text || 'กำลังโหลดโมเดล...', progress);
+          }
+        });
+        localAiEngineModelId = modelId;
+        localAiStatusBadge.textContent = 'พร้อมใช้งาน';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-bold';
+        setLocalAiProgress('โมเดลพร้อมแล้ว ใช้งานได้โดยไม่ต้องดาวน์โหลดซ้ำบน Browser นี้', 100);
+        localAiHelpText.textContent = 'โมเดลทำงานในเครื่องของคุณ ข้อความ Story จะไม่ถูกส่งไปยัง Gemini หรือ AI API ภายนอก';
+        showToast('Local AI พร้อมสร้าง Story แล้ว');
+      } catch (error) {
+        console.error('Local AI model load error:', error);
+        localAiEngine = null;
+        localAiEngineModelId = null;
+        localAiStatusBadge.textContent = 'โหลดไม่สำเร็จ';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
+        setLocalAiProgress('โหลดโมเดลไม่สำเร็จ', 0);
+        localAiHelpText.textContent = 'ลองใช้ Chrome หรือ Edge รุ่นล่าสุด ปิดแท็บที่ใช้ GPU มาก แล้วลองอีกครั้ง: ' + (error?.message || 'Unknown error');
+        showToast('โหลด Local AI ไม่สำเร็จ กรุณาตรวจสอบ WebGPU');
+      } finally {
+        localAiLoading = false;
+        loadLocalAiBtn.disabled = false;
+        loadLocalAiBtn.textContent = 'ดาวน์โหลด / เปิดโมเดล';
+      }
+    }
+
+    function extractJsonObject(rawText) {
+      const fence = String.fromCharCode(96).repeat(3);
+      const cleaned = String(rawText || '').replace(/^\uFEFF/, '').replace(new RegExp('^' + fence + '(?:json)?\\s*', 'i'), '').replace(new RegExp('\\s*' + fence + '
+    function renderArticleTabs() {
+      articleTabsEl.innerHTML = '';
+      articles.forEach(art => {
+        const isActive = art.id === currentArticleId;
+        const btn = document.createElement('button');
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
+          : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
+        btn.textContent = art.tabLabel;
+        btn.onclick = () => {
+          stopFullReading();
+          currentArticleId = art.id;
+          resetInspector();
+          renderArticleTabs();
+          renderCurrentArticle();
+        };
+        articleTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCurrentArticle() {
+      const article = articles.find(a => a.id === currentArticleId);
+      if (!article) return;
+
+      articleCategoryBadgeEl.textContent = article.category;
+      articleLevelBadgeEl.textContent = article.level;
+      articleTitleEl.textContent = article.title;
+      articleThaiSubtitleEl.textContent = article.thaiSubtitle;
+
+      // Both custom articles and AI stories belong to the signed-in user's private library.
+      const deleteBtn = document.getElementById('deleteCustomArticleBtn');
+      const isPersonal = customArticles.some(c => c.id === article.id);
+      if (deleteBtn) {
+        deleteBtn.classList.toggle('hidden', !isPersonal);
+      }
+
+      // Render paragraphs with clickable word tokens
+      articleContentEl.innerHTML = '';
+      article.paragraphs.forEach(paragraphText => {
+        const p = document.createElement('p');
+        // Split paragraph into words and punctuation/spaces while preserving exact layout
+        const tokens = paragraphText.match(/([A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+)/g) || [];
+        
+        tokens.forEach(token => {
+          if (/^[A-Za-z]/.test(token)) {
+            const cleanLower = token.toLowerCase();
+            const isKeyVocab = Boolean(article.vocab && article.vocab[cleanLower]);
+            
+            const span = document.createElement('span');
+            span.textContent = token;
+            span.className = `word-token ${isKeyVocab ? 'key-vocab' : ''}`;
+            span.dataset.word = token;
+            span.dataset.sentence = paragraphText;
+            span.onclick = () => handleWordClick(span, token, paragraphText, article);
+            p.appendChild(span);
+          } else {
+            p.appendChild(document.createTextNode(token));
+          }
+        });
+        articleContentEl.appendChild(p);
+      });
+
+      renderQuiz(article);
+    }
+
+    // =========================================================================
+    // 6. WORD CLICK HANDLER & CONTEXTUAL TRANSLATION
+    // =========================================================================
+    function resetInspector() {
+      if (activeWordEl) {
+        activeWordEl.classList.remove('active-word');
+        activeWordEl = null;
+      }
+      currentInspectedData = null;
+      inspectorEmptyState.classList.remove('hidden');
+      inspectorLoadingState.classList.add('hidden');
+      inspectorResultState.classList.add('hidden');
+    }
+
+    function updateSaveButtonState() {
+      if (!currentInspectedData) return;
+      const isSaved = savedVocab.some(
+        v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase()
+      );
+      if (isSaved) {
+        saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
+        saveWordIcon.textContent = '✅';
+        saveWordText.textContent = 'บันทึกในคลังคำศัพท์แล้ว (กดเพื่อลบ)';
+      } else {
+        saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
+        saveWordIcon.textContent = '🔖';
+        saveWordText.textContent = 'บันทึกเข้าคลังคำศัพท์ของฉัน';
+      }
+    }
+
+    function displayInspectedWord(data) {
+      currentInspectedData = data;
+      inspectedWordEl.textContent = data.word;
+      inspectedPhoneticEl.textContent = data.phonetic || '';
+      inspectedPosEl.textContent = data.pos || 'word';
+      inspectedMeaningEl.textContent = data.meaning;
+      inspectedExplanationEl.textContent = data.explanation;
+      inspectedSentenceEl.textContent = `"${data.sentence}"`;
+
+      updateSaveButtonState();
+
+      inspectorEmptyState.classList.add('hidden');
+      inspectorLoadingState.classList.add('hidden');
+      inspectorResultState.classList.remove('hidden');
+
+      // On smaller screens, smoothly scroll inspector into view
+      if (window.innerWidth < 1024) {
+        document.getElementById('wordInspectorCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    async function handleWordClick(spanEl, rawWord, sentence, article) {
+      if (activeWordEl) activeWordEl.classList.remove('active-word');
+      activeWordEl = spanEl;
+      activeWordEl.classList.add('active-word');
+
+      const cleanLower = rawWord.toLowerCase();
+
+      // 1. Check built-in article dictionary first (instant, zero latency)
+      if (article.vocab && article.vocab[cleanLower]) {
+        const entry = article.vocab[cleanLower];
+        displayInspectedWord({
+          word: rawWord,
+          phonetic: entry.phonetic,
+          pos: entry.pos,
+          meaning: entry.meaning,
+          explanation: entry.explanation,
+          sentence: sentence
+        });
+        return;
+      }
+
+      // 2. Check session cache
+      const cacheKey = `${cleanLower}::${sentence}`;
+      if (wordLookupCache[cacheKey]) {
+        displayInspectedWord({ ...wordLookupCache[cacheKey], word: rawWord, sentence });
+        return;
+      }
+
+      // 3. Fallback to Gemini contextual translation for any non-highlighted word
+      inspectorEmptyState.classList.add('hidden');
+      inspectorResultState.classList.add('hidden');
+      inspectorLoadingState.classList.remove('hidden');
+
+      try {
+        const prompt = `Translate the English word "${rawWord}" into Thai based on its exact context in this sentence: "${sentence}".
+Return JSON with:
+- phonetic: IPA pronunciation (e.g. "/wɜːrd/")
+- pos: part of speech in English (e.g. "noun", "verb", "adjective")
+- meaning: concise Thai translation matching this context
+- explanation: brief, friendly 1-sentence explanation in Thai of how this word is used here.`;
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            phonetic: { type: "STRING" },
+            pos: { type: "STRING" },
+            meaning: { type: "STRING" },
+            explanation: { type: "STRING" }
+          },
+          required: ["phonetic", "pos", "meaning", "explanation"]
+        };
+
+        const result = await callGeminiJSON(prompt, schema);
+        wordLookupCache[cacheKey] = result;
+        displayInspectedWord({
+          word: rawWord,
+          phonetic: result.phonetic,
+          pos: result.pos,
+          meaning: result.meaning,
+          explanation: result.explanation,
+          sentence: sentence
+        });
+      } catch (err) {
+        // Offline / API fallback using Free Dictionary API so clicking never breaks
+        try {
+          const dictRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanLower)}`);
+          if (!dictRes.ok) throw new Error('Not found');
+          const dictData = await dictRes.json();
+          const firstEntry = dictData[0];
+          const firstMeaning = firstEntry?.meanings?.[0];
+          const def = firstMeaning?.definitions?.[0]?.definition || 'คำศัพท์ภาษาอังกฤษในประโยค';
+          const fallbackObj = {
+            phonetic: firstEntry?.phonetic || '',
+            pos: firstMeaning?.partOfSpeech || 'word',
+            meaning: def,
+            explanation: 'ความหมายภาษาอังกฤษจากพจนานุกรม (คลิกปุ่มลำโพงเพื่อฟังเสียงอ่านได้)'
+          };
+          wordLookupCache[cacheKey] = fallbackObj;
+          displayInspectedWord({ ...fallbackObj, word: rawWord, sentence });
+        } catch (fallbackErr) {
+          inspectorLoadingState.classList.add('hidden');
+          inspectorEmptyState.classList.remove('hidden');
+          showToast(`ไม่พบคำแปลของคำว่า "${rawWord}" ในขณะนี้`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. COMPREHENSION QUIZ RENDERER
+    // =========================================================================
+    function renderQuiz(article) {
+      quizContainerEl.innerHTML = '';
+      quizScoreBadgeEl.classList.add('hidden');
+      const quizList = article.quiz || [];
+      const userAnswers = new Array(quizList.length).fill(null);
+
+      quizList.forEach((q, qIdx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 space-y-3';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-serif font-semibold text-sm sm:text-base text-slate-900 dark:text-white';
+        qTitle.textContent = `${qIdx + 1}. ${q.question}`;
+        qCard.appendChild(qTitle);
+
+        const optionsWrap = document.createElement('div');
+        optionsWrap.className = 'space-y-2';
+
+        const feedbackBox = document.createElement('div');
+        feedbackBox.className = 'hidden text-xs p-3 rounded-xl leading-relaxed';
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition flex items-center justify-between gap-2';
+          btn.innerHTML = `<span>${optText}</span><span class="status-mark"></span>`;
+
+          btn.onclick = () => {
+            userAnswers[qIdx] = optIdx;
+            const isCorrect = optIdx === q.answerIndex;
+
+            // Style all option buttons in this question
+            Array.from(optionsWrap.children).forEach((childBtn, cIdx) => {
+              childBtn.disabled = true;
+              const mark = childBtn.querySelector('.status-mark');
+              if (cIdx === q.answerIndex) {
+                childBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-emerald-50 dark:bg-emerald-900/30 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold flex items-center justify-between gap-2';
+                mark.textContent = '✅';
+              } else if (cIdx === optIdx && !isCorrect) {
+                childBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-rose-50 dark:bg-rose-900/30 border-2 border-rose-400 text-rose-900 dark:text-rose-200 flex items-center justify-between gap-2';
+                mark.textContent = '❌';
+              } else {
+                childBtn.classList.add('opacity-60');
+              }
+            });
+
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+              feedbackBox.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-100/70 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200';
+              feedbackBox.textContent = `🎉 ${q.explanationThai}`;
+            } else {
+              feedbackBox.className = 'text-xs p-3 rounded-xl leading-relaxed bg-amber-100/70 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200';
+              feedbackBox.textContent = `💡 ยังไม่ถูกครับ — ${q.explanationThai}`;
+            }
+
+            // Update total score badge
+            const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizList[idx].answerIndex ? 1 : 0), 0);
+            quizScoreBadgeEl.textContent = `คะแนน: ${score}/${quizList.length}`;
+            quizScoreBadgeEl.classList.remove('hidden');
+          };
+
+          optionsWrap.appendChild(btn);
+        });
+
+        qCard.appendChild(optionsWrap);
+        qCard.appendChild(feedbackBox);
+        quizContainerEl.appendChild(qCard);
+      });
+    }
+
+    // =========================================================================
+    // 8. SAVED VOCABULARY DRAWER, BACKUP (EXPORT/IMPORT) & FLASHCARD MODE
+    // =========================================================================
+    function syncVocabStorage() {
+      savedVocabCountEl.textContent = savedVocab.length;
+      drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
+    }
+
+    function exportVocabularyAsJson() {
+      if (savedVocab.length === 0 && customArticles.length === 0) {
+        showToast('ยังไม่มีคำศัพท์หรือบทความที่สร้างเองให้ส่งออกครับ');
+        return;
+      }
+      const backupPayload = {
+        app: 'Read & Reveal',
+        exportedAt: new Date().toISOString(),
+        totalWords: savedVocab.length,
+        totalCustomArticles: customArticles.length,
+        vocabulary: savedVocab,
+        customArticles: customArticles
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `read-reveal-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`สำรองข้อมูล (${savedVocab.length} คำ, ${customArticles.length} บทความ) เรียบร้อย`);
+    }
+
+    function exportVocabularyAsCsv() {
+      if (savedVocab.length === 0) {
+        showToast('ยังไม่มีคำศัพท์ให้ส่งออกครับ');
+        return;
+      }
+      const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const headers = ['Word', 'Phonetic', 'Part of Speech', 'Thai Meaning', 'Explanation', 'Context Sentence', 'Saved Date'];
+      const rows = savedVocab.map(item => [
+        escapeCsv(item.word),
+        escapeCsv(item.phonetic),
+        escapeCsv(item.pos),
+        escapeCsv(item.meaning),
+        escapeCsv(item.explanation),
+        escapeCsv(item.sentence || ''),
+        escapeCsv(item.savedAt || '')
+      ].join(','));
+
+      // Prepend UTF-8 BOM (\uFEFF) so Thai characters render cleanly in Microsoft Excel
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `read-reveal-vocab-${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`ส่งออกไฟล์ Excel (.csv) ${savedVocab.length} คำเรียบร้อย`);
+    }
+
+    function importVocabularyFromJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          const incomingList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.vocabulary) ? parsed.vocabulary : []);
+          const incomingArticles = Array.isArray(parsed.customArticles) ? parsed.customArticles : [];
+          if (!Array.isArray(parsed) && !Array.isArray(parsed.vocabulary) && !Array.isArray(parsed.customArticles)) {
+            showToast('รูปแบบไฟล์ JSON ไม่ถูกต้องครับ');
+            return;
+          }
+
+          let addedCount = 0;
+          incomingList.forEach(entry => {
+            if (!entry || !entry.word || !entry.meaning) return;
+            const exists = savedVocab.some(v => v.word.toLowerCase() === String(entry.word).toLowerCase());
+            if (!exists) {
+              const newItem = {
+                word: String(entry.word),
+                phonetic: String(entry.phonetic || ''),
+                pos: String(entry.pos || 'word'),
+                meaning: String(entry.meaning),
+                explanation: String(entry.explanation || ''),
+                sentence: String(entry.sentence || ''),
+                savedAt: entry.savedAt || new Date().toLocaleDateString('th-TH'),
+                createdAt: Date.now() + addedCount
+              };
+              savedVocab.unshift(newItem);
+              saveVocabItemToCloud(newItem);
+              addedCount++;
+            }
+          });
+
+          let addedArticlesCount = 0;
+          incomingArticles.forEach(art => {
+            if (!art || !art.title || !Array.isArray(art.paragraphs)) return;
+            const exists = articles.some(a => a.title === art.title);
+            if (!exists) {
+              const restoredArt = {
+                ...art,
+                id: art.id || ('ai-' + Date.now() + '-' + addedArticlesCount),
+                createdAt: Date.now() + addedArticlesCount
+              };
+              customArticles.unshift(restoredArt);
+              articles.unshift(restoredArt);
+              saveCustomArticleToCloud(restoredArt);
+              addedArticlesCount++;
+            }
+          });
+
+          if (addedArticlesCount > 0) {
+            currentArticleId = customArticles[0].id;
+            renderArticleTabs();
+            renderCurrentArticle();
+          }
+
+          syncVocabStorage();
+          renderVocabDrawerContent();
+          updateSaveButtonState();
+          showToast(
+            (addedCount > 0 || addedArticlesCount > 0)
+              ? `นำเข้าคำศัพท์ ${addedCount} คำ และบทความ ${addedArticlesCount} เรื่องเรียบร้อย!`
+              : 'ข้อมูลทั้งหมดในไฟล์มีอยู่ในเครื่องแล้วครับ'
+          );
+        } catch (err) {
+          showToast('ไม่สามารถอ่านไฟล์ JSON ได้ กรุณาตรวจสอบไฟล์อีกครั้ง');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderVocabDrawerContent() {
+      syncVocabStorage();
+
+      if (drawerMode === 'list') {
+        vocabListView.classList.remove('hidden');
+        vocabFlashcardView.classList.add('hidden');
+        
+        if (savedVocab.length === 0) {
+          vocabListView.innerHTML = `
+            <div class="py-16 text-center space-y-2">
+              <div class="text-3xl">📭</div>
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p>
+              <p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกด "บันทึกเข้าคลังคำศัพท์" ได้เลย ระบบจะจำไว้ให้อัตโนมัติครับ</p>
+            </div>
+          `;
+          return;
+        }
+
+        vocabListView.innerHTML = '';
+        savedVocab.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif font-bold text-base text-slate-900 dark:text-white">${item.word}</span>
+                <span class="text-[11px] font-mono text-slate-400">${item.phonetic || ''}</span>
+                <button class="speak-saved-btn text-xs hover:scale-110 transition" title="ฟังเสียง">🔊</button>
+                ${item.savedAt ? `<span class="text-[10px] text-slate-400">• ${item.savedAt}</span>` : ''}
+              </div>
+              <div class="text-sm font-semibold text-amber-700 dark:text-amber-400">${item.meaning}</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${item.explanation}</p>
+            </div>
+            <button class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1" title="ลบคำนี้">🗑️</button>
+          `;
+          card.querySelector('.speak-saved-btn').onclick = () => speakEnglish(item.word);
+          card.querySelector('.delete-saved-btn').onclick = () => {
+            const removed = savedVocab.splice(idx, 1)[0];
+            if (removed) deleteVocabItemFromCloud(removed.word);
+            renderVocabDrawerContent();
+            updateSaveButtonState();
+          };
+          vocabListView.appendChild(card);
+        });
+      } else {
+        // Flashcard Mode
+        vocabListView.classList.add('hidden');
+        vocabFlashcardView.classList.remove('hidden');
+
+        if (savedVocab.length === 0) {
+          flashcardContainer.innerHTML = `
+            <div class="py-12 text-center space-y-2">
+              <div class="text-3xl">🃏</div>
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (flashcardIndex >= savedVocab.length) flashcardIndex = 0;
+        const currentCard = savedVocab[flashcardIndex];
+
+        flashcardContainer.innerHTML = `
+          <div class="space-y-4">
+            <div class="text-xs font-semibold text-slate-400">ใบที่ ${flashcardIndex + 1} จาก ${savedVocab.length}</div>
+            <div id="theFlashcard" class="cursor-pointer min-h-[220px] p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-amber-300/80 dark:border-amber-700/50 shadow-sm flex flex-col items-center justify-center space-y-3 transition-transform active:scale-98">
+              ${!flashcardFlipped ? `
+                <span class="text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">คำศัพท์ภาษาอังกฤษ (แตะเพื่อดูคำแปล)</span>
+                <div class="font-serif text-3xl font-bold text-slate-900 dark:text-white">${currentCard.word}</div>
+                <div class="text-xs font-mono text-slate-500">${currentCard.phonetic || ''}</div>
+                <button id="fcSpeakBtn" class="mt-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 text-xs font-semibold shadow-xs">🔊 ฟังเสียง</button>
+              ` : `
+                <span class="text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">ความหมายภาษาไทย</span>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white">${currentCard.meaning}</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed">${currentCard.explanation}</p>
+              `}
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button id="prevFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">← ก่อนหน้า</button>
+              <button id="flipFcBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white hover:bg-amber-600 transition">พลิกการ์ด 🔄</button>
+              <button id="nextFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">ถัดไป →</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('theFlashcard').onclick = (e) => {
+          if (e.target.id === 'fcSpeakBtn') return;
+          flashcardFlipped = !flashcardFlipped;
+          renderVocabDrawerContent();
+        };
+        const speakBtn = document.getElementById('fcSpeakBtn');
+        if (speakBtn) {
+          speakBtn.onclick = (e) => {
+            e.stopPropagation();
+            speakEnglish(currentCard.word);
+          };
+        }
+        document.getElementById('flipFcBtn').onclick = () => {
+          flashcardFlipped = !flashcardFlipped;
+          renderVocabDrawerContent();
+        };
+        document.getElementById('prevFcBtn').onclick = () => {
+          flashcardIndex = (flashcardIndex - 1 + savedVocab.length) % savedVocab.length;
+          flashcardFlipped = false;
+          renderVocabDrawerContent();
+        };
+        document.getElementById('nextFcBtn').onclick = () => {
+          flashcardIndex = (flashcardIndex + 1) % savedVocab.length;
+          flashcardFlipped = false;
+          renderVocabDrawerContent();
+        };
+      }
+    }
+
+    // =========================================================================
+    // 9. AI CUSTOM ARTICLE GENERATOR
+    // =========================================================================
+
+    async function generateCustomAiArticle() {
+      const topic = aiTopicInput.value.trim();
+      const genre = aiGenreSelect.value;
+      const level = aiLevelSelect.value;
+      const length = aiLengthSelect.value;
+      if (!localAiEngine) { showToast('กรุณาดาวน์โหลด / เปิด Local AI Model ก่อนครับ'); return; }
+      if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
+
+      const lengthGuide = {
+        Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
+        Medium: { words: '500-600', paragraphs: '5-7', tokens: 3000 },
+        Long: { words: '800-900', paragraphs: '7-9', tokens: 3900 }
+      }[length];
+
+      generateAiStoryBtn.disabled = true;
+      aiGenSpinner.classList.remove('hidden');
+      aiGenBtnText.textContent = 'Local AI กำลังเขียนเรื่อง...';
+      try {
+        const prompt = [
+          'Create an original, engaging English ' + genre + ' story for an English learner.',
+          'CEFR level: ' + level + '. Story length: ' + length + ' (' + lengthGuide.words + ' words, ' + lengthGuide.paragraphs + ' paragraphs).',
+          'Story idea: ' + (topic || 'Invent a surprising original premise suitable for the genre.'),
+          'CEFR writing rules:',
+          'A1: very common words, present simple, short sentences.',
+          'A2: everyday vocabulary, simple past/present, basic connectors.',
+          'B1: clear intermediate vocabulary, varied but readable sentences.',
+          'B2: wider vocabulary, complex sentences, natural dialogue.',
+          'C1: nuanced vocabulary, sophisticated sentence structures and style.',
+          'C2: precise, idiomatic, literary language without sounding unnatural.',
+          'Write a complete story with a satisfying ending and coherent plot. Do not mention CEFR or language-learning instructions inside the story.',
+          'Return exactly one JSON object with keys: tabLabel (short Thai label with emoji), category (Thai genre label), title (English title), thaiSubtitle (one intriguing Thai sentence), paragraphs (array of story paragraphs), vocabList (array of 8-10 objects with word, phonetic IPA, pos, meaning in Thai, explanation in Thai), quiz (array of 3 objects with question in English, options array of exactly 3 strings, answerIndex 0-2, explanationThai).',
+          'Vocabulary must actually appear in the story and match CEFR ' + level + '. All JSON must be valid. Return only JSON.'
+        ].join('\n');
+
+        const generated = await generateLocalStory(prompt, lengthGuide.tokens);
+        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
+          throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณากดสร้างอีกครั้ง');
+        }
+        const vocabDict = {};
+        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach((v) => {
+          if (!v?.word) return;
+          vocabDict[String(v.word).toLowerCase()] = {
+            phonetic: v.phonetic || '', pos: v.pos || 'word',
+            meaning: v.meaning || '', explanation: v.explanation || ''
+          };
+        });
+        const safeTitle = generated.title || 'A New Story';
+        const newArticle = {
+          id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          storageType: 'generated',
+          tabLabel: generated.tabLabel || ('📖 ' + safeTitle.slice(0, 24)),
+          category: generated.category || genre,
+          level: 'ระดับ ' + level + ' (Local AI)',
+          title: safeTitle,
+          thaiSubtitle: generated.thaiSubtitle || '',
+          paragraphs: generated.paragraphs.map(p => String(p)),
+          vocab: vocabDict,
+          quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
+          genre: genre, cefrLevel: level, storyLength: length, storyIdea: topic,
+          aiModel: localAiEngineModelId, createdAt: Date.now()
+        };
+
+        const storySaved = await saveGeneratedStoryToCloud(newArticle);
+        generatedStories.unshift(newArticle);
+        customArticles = [...generatedStories, ...userCustomArticles];
+        articles = [...customArticles, ...INITIAL_ARTICLES];
+        currentArticleId = newArticle.id;
+        resetInspector();
+        renderArticleTabs();
+        renderCurrentArticle();
+        aiModalOverlay.classList.add('hidden');
+        showToast(storySaved ? 'สร้าง Story ด้วย Local AI และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
+      } catch (err) {
+        console.error('Local AI story generation error:', err);
+        showToast(err?.message || 'สร้าง Story ไม่สำเร็จ กรุณาลองอีกครั้ง');
+      } finally {
+        generateAiStoryBtn.disabled = false;
+        aiGenSpinner.classList.add('hidden');
+        aiGenBtnText.textContent = 'สร้าง Story ด้วย Local AI ✨';
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function stopFullReading() {
+      isSpeakingFull = false;
+      window.speechSynthesis.cancel();
+      document.getElementById('readFullIcon').textContent = '🔊';
+      document.getElementById('readFullText').textContent = 'ฟังเสียงอ่านทั้งเรื่อง';
+    }
+
+    document.getElementById('readFullArticleBtn').onclick = () => {
+      if (isSpeakingFull) {
+        stopFullReading();
+        return;
+      }
+      const article = articles.find(a => a.id === currentArticleId);
+      if (!article) return;
+      isSpeakingFull = true;
+      document.getElementById('readFullIcon').textContent = '⏹️';
+      document.getElementById('readFullText').textContent = 'หยุดเสียงอ่าน';
+      const fullText = `${article.title}. ${article.paragraphs.join(' ')}`;
+      speakEnglish(fullText, () => {
+        stopFullReading();
+      });
+    };
+    document.getElementById('deleteCustomArticleBtn').onclick = async () => {
+      const idx = customArticles.findIndex(c => c.id === currentArticleId);
+      if (idx === -1) return;
+      stopFullReading();
+      const deletedArticle = customArticles[idx];
+      const deletedId = currentArticleId;
+      if (deletedArticle.storageType === 'generated') {
+        generatedStories = generatedStories.filter(story => story.id !== deletedId);
+        await deleteGeneratedStoryFromCloud(deletedId);
+      } else {
+        userCustomArticles = userCustomArticles.filter(article => article.id !== deletedId);
+        await deleteCustomArticleFromCloud(deletedId);
+      }
+      customArticles = [...generatedStories, ...userCustomArticles]
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      articles = [...customArticles, ...INITIAL_ARTICLES];
+      currentArticleId = articles[0].id;
+      resetInspector();
+      renderArticleTabs();
+      renderCurrentArticle();
+      showToast('ลบบทความที่สร้างเองเรียบร้อยแล้ว');
+    };
+
+    // Highlight toggle
+    document.getElementById('toggleHighlightBtn').onclick = () => {
+      highlightMode = !highlightMode;
+      readerCardEl.classList.toggle('highlight-mode', highlightMode);
+      document.getElementById('highlightStatusText').textContent = highlightMode ? 'เปิด' : 'ปิด';
+    };
+
+    // Font size controls
+    function updateFontSize(delta) {
+      fontScale = Math.min(130, Math.max(85, fontScale + delta));
+      articleContentEl.style.fontSize = `${(19 * fontScale) / 100}px`;
+      document.getElementById('fontSizeLabel').textContent = `${fontScale}%`;
+    }
+    document.getElementById('fontDecreaseBtn').onclick = () => updateFontSize(-10);
+    document.getElementById('fontIncreaseBtn').onclick = () => updateFontSize(10);
+    document.getElementById('mobileFontDec').onclick = () => updateFontSize(-10);
+    document.getElementById('mobileFontInc').onclick = () => updateFontSize(10);
+
+    // Dark/Light Theme toggle
+    document.getElementById('themeToggleBtn').onclick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    };
+
+    // Inspector audio & save actions
+    document.getElementById('pronounceWordBtn').onclick = () => {
+      if (currentInspectedData) speakEnglish(currentInspectedData.word);
+    };
+    document.getElementById('pronounceSentenceBtn').onclick = () => {
+      if (currentInspectedData) speakEnglish(currentInspectedData.sentence);
+    };
+    saveWordBtn.onclick = () => {
+      if (!currentInspectedData) return;
+      const idx = savedVocab.findIndex(v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase());
+      if (idx === -1) {
+        const newItem = {
+          word: currentInspectedData.word,
+          phonetic: currentInspectedData.phonetic,
+          pos: currentInspectedData.pos,
+          meaning: currentInspectedData.meaning,
+          explanation: currentInspectedData.explanation,
+          sentence: currentInspectedData.sentence || '',
+          savedAt: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }),
+          createdAt: Date.now()
+        };
+        savedVocab.unshift(newItem);
+        saveVocabItemToCloud(newItem);
+        showToast(`บันทึกคำว่า "${currentInspectedData.word}" ลงคลาวด์แล้ว`);
+      } else {
+        const removed = savedVocab.splice(idx, 1)[0];
+        if (removed) deleteVocabItemFromCloud(removed.word);
+        showToast(`ลบคำว่า "${currentInspectedData.word}" ออกจากคลังแล้ว`);
+      }
+      syncVocabStorage();
+      updateSaveButtonState();
+    };
+
+    // Export / Import Backup Listeners
+    document.getElementById('exportJsonBtn').onclick = exportVocabularyAsJson;
+    document.getElementById('exportCsvBtn').onclick = exportVocabularyAsCsv;
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('importJsonBtn').onclick = () => importFileInput.click();
+    importFileInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        importVocabularyFromJsonFile(file);
+        importFileInput.value = '';
+      }
+    };
+
+    // Saved Vocab Drawer open/close
+    document.getElementById('openVocabDrawerBtn').onclick = () => {
+      confirmClearPending = false;
+      renderClearButtonState();
+      renderVocabDrawerContent();
+      vocabDrawerOverlay.classList.remove('hidden');
+      vocabDrawer.classList.remove('translate-x-full');
+    };
+    function closeDrawer() {
+      confirmClearPending = false;
+      renderClearButtonState();
+      vocabDrawerOverlay.classList.add('hidden');
+      vocabDrawer.classList.add('translate-x-full');
+    }
+    document.getElementById('closeVocabDrawerBtn').onclick = closeDrawer;
+    vocabDrawerOverlay.onclick = closeDrawer;
+
+    document.getElementById('tabListMode').onclick = () => {
+      drawerMode = 'list';
+      document.getElementById('tabListMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+      document.getElementById('tabFlashcardMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+      renderVocabDrawerContent();
+    };
+    document.getElementById('tabFlashcardMode').onclick = () => {
+      drawerMode = 'flashcard';
+      flashcardFlipped = false;
+      document.getElementById('tabFlashcardMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+      document.getElementById('tabListMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+      renderVocabDrawerContent();
+    };
+
+    function renderClearButtonState() {
+      const wrapper = document.getElementById('clearVocabWrapper');
+      if (!confirmClearPending) {
+        wrapper.innerHTML = `
+          <button id="clearAllVocabBtn" class="text-xs font-semibold text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+            ล้างคำศัพท์ทั้งหมด
+          </button>
+        `;
+        document.getElementById('clearAllVocabBtn').onclick = () => {
+          if (savedVocab.length === 0) return;
+          confirmClearPending = true;
+          renderClearButtonState();
+        };
+      } else {
+        wrapper.innerHTML = `
+          <span class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">ยืนยันลบ?</span>
+          <button id="confirmClearYesBtn" class="text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg transition">
+            ลบเลย
+          </button>
+          <button id="confirmClearNoBtn" class="text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg transition">
+            ยกเลิก
+          </button>
+        `;
+        document.getElementById('confirmClearYesBtn').onclick = () => {
+          savedVocab.forEach(item => deleteVocabItemFromCloud(item.word));
+          savedVocab = [];
+          confirmClearPending = false;
+          renderClearButtonState();
+          renderVocabDrawerContent();
+          updateSaveButtonState();
+          showToast('ล้างคำศัพท์ทั้งหมดเรียบร้อย');
+        };
+        document.getElementById('confirmClearNoBtn').onclick = () => {
+          confirmClearPending = false;
+          renderClearButtonState();
+        };
+      }
+    }
+    renderClearButtonState();
+
+    // AI Modal open/close & presets
+    document.getElementById('openAiModalBtn').onclick = () => aiModalOverlay.classList.remove('hidden');
+    document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
+    document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
+    loadLocalAiBtn.onclick = loadLocalAiModel;
+    localAiModelSelect.onchange = () => {
+      if (localAiEngineModelId && localAiEngineModelId !== localAiModelSelect.value) {
+        localAiStatusBadge.textContent = 'เปลี่ยนโมเดลแล้ว';
+        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold';
+        localAiHelpText.textContent = 'กดดาวน์โหลด / เปิดโมเดล เพื่อสลับไปใช้โมเดลที่เลือก';
+      }
+    };
+    generateAiStoryBtn.onclick = generateCustomAiArticle;
+
+    // Google sign-in opens the existing Google account and loads that account's Firestore data.
+    document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
+    document.getElementById('googleLogoutBtn').addEventListener('click', logoutGoogleAccount);
+
+    // Boot App
+    syncVocabStorage();
+    renderArticleTabs();
+    renderCurrentArticle();
+    initCloudStorage();
+  </script>
+</body>
+</html>, 'i'), '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('โมเดลไม่ได้ส่ง JSON ที่ถูกต้อง');
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+
+    async function generateLocalStory(promptText, maxTokens) {
+      if (!localAiEngine) throw new Error('กรุณาดาวน์โหลด Local AI Model ก่อนสร้าง Story');
+      const response = await localAiEngine.chat.completions.create({
+        messages: [
+          { role: 'system', content: 'You are an expert English-learning fiction writer and CEFR language teacher. Follow the requested level precisely. Return only valid JSON. Never include markdown fences or text outside JSON.' },
+          { role: 'user', content: promptText }
+        ],
+        temperature: 0.8,
+        top_p: 0.9,
+        max_tokens: maxTokens,
+        response_format: { type: 'json_object' }
+      });
+      const raw = response?.choices?.[0]?.message?.content;
+      if (!raw) throw new Error('โมเดลไม่ส่งเนื้อหากลับมา');
+      return extractJsonObject(raw);
     }
 
     // =========================================================================
