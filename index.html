@@ -1083,8 +1083,8 @@
       try {
         const fbApp = initializeApp(firebaseConfig);
 
-        // Firebase AI Logic requires App Check. The public reCAPTCHA Enterprise
-        // site key is configured after registering the web app in Firebase Console.
+        // App Check adds an extra verification layer for Firebase services. Keep it
+        // isolated so a configuration error cannot block Auth and Firestore startup.
         if (appCheckSiteKey && !appCheckSiteKey.includes("REPLACE_WITH")) {
           try {
             initializeAppCheck(fbApp, {
@@ -2707,8 +2707,8 @@ Return JSON with:
           message = 'Gemini ส่งข้อมูลกลับมาไม่ครบรูปแบบ กรุณาลองใหม่ด้วยความยาว Short';
         }
         const detail = (code ? '[' + code + '] ' : '') + rawMessage +
-          (providerDetails ? '\\nรายละเอียดจาก Backend: ' + providerDetails : '');
-        aiGenerationError.textContent = message + '\\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 700);
+          (providerDetails ? '\nรายละเอียดจาก Backend: ' + providerDetails : '');
+        aiGenerationError.textContent = message + '\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 700);
         aiGenerationError.classList.remove('hidden');
         setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดข้อผิดพลาดด้านล่างและลองใหม่ได้');
         showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในแผงสถานะ');
