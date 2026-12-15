@@ -493,11 +493,12 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-functions.js";
-    import { firebaseConfig } from "./firebase-config.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app-check.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-ai.js";
+    import { firebaseConfig, appCheckSiteKey } from "./firebase-config.js";
 
     // =========================================================================
     // 1. CURATED ENGAGING ARTICLES & VOCABULARY DICTIONARIES
@@ -749,8 +750,8 @@
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'read-reveal-default';
     let db = null;
     let auth = null;
-    let functionsClient = null;
-    let generateStoryRequest = null;
+    let aiModel = null;
+    let appCheckReady = false;
     let currentUser = null;
 
     function isGoogleSignedIn() {
@@ -760,10 +761,28 @@
     async function initCloudStorage() {
       try {
         const fbApp = initializeApp(firebaseConfig);
+
+        // Firebase AI Logic requires App Check. The public reCAPTCHA Enterprise
+        // site key is configured after registering the web app in Firebase Console.
+        if (appCheckSiteKey && !appCheckSiteKey.includes("REPLACE_WITH")) {
+          initializeAppCheck(fbApp, {
+            provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
+            isTokenAutoRefreshEnabled: true
+          });
+          appCheckReady = true;
+        }
+
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
-        functionsClient = getFunctions(fbApp, 'asia-southeast1');
-        generateStoryRequest = httpsCallable(functionsClient, 'generateStory');
+
+        // Gemini Developer API free tier through Firebase AI Logic.
+        // Keep the Firebase project on Spark and do not link Cloud Billing.
+        const ai = getAI(fbApp, { backend: new GoogleAIBackend() });
+        aiModel = getGenerativeModel(ai, {
+          model: "gemini-3.8-flash",
+          generationConfig: { temperature: 0.8, topP: 0.9, maxOutputTokens: 3500 }
+        });
+
         await setPersistence(auth, browserLocalPersistence);
 
         let unsubscribeAuth = () => {};
@@ -1264,9 +1283,23 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    async function callGeminiJSON() {
-      // Word lookup uses the public dictionary fallback when no external AI service is configured.
-      throw new Error('NO_EXTERNAL_AI_CONFIGURED');
+    async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200) {
+      if (!isGoogleSignedIn()) throw new Error('AUTH_REQUIRED');
+      if (!aiModel) throw new Error('AI_NOT_CONFIGURED');
+      if (!appCheckReady) throw new Error('APP_CHECK_NOT_CONFIGURED');
+
+      const model = getGenerativeModel(getAI(auth.app, { backend: new GoogleAIBackend() }), {
+        model: "gemini-3.8-flash",
+        generationConfig: {
+          temperature: 0.35,
+          maxOutputTokens,
+          responseMimeType: "application/json",
+          ...(schema ? { responseSchema: schema } : {})
+        }
+      });
+      const result = await model.generateContent(prompt);
+      const rawText = result.response.text();
+      return extractJsonObject(rawText);
     }
 
     // =========================================================================
@@ -1820,8 +1853,8 @@ Return JSON with:
         showToast('กรุณาเข้าสู่ระบบด้วย Google ก่อนสร้าง Story');
         return;
       }
-      if (!generateStoryRequest) {
-        showToast('ระบบ AI ยังตั้งค่าไม่เสร็จ กรุณาลองใหม่ภายหลัง');
+      if (!aiModel || !appCheckReady) {
+        showToast('ระบบ AI ยังไม่พร้อม กรุณาตั้งค่า Firebase AI Logic และ App Check ก่อน');
         return;
       }
 
@@ -1832,8 +1865,19 @@ Return JSON with:
       aiGenSpinner.classList.remove('hidden');
       aiGenBtnText.textContent = 'Gemini กำลังเขียนเรื่อง...';
       try {
-        const result = await generateStoryRequest({ genre, level, length });
-        const generated = result.data?.story || result.data;
+        const wordGuide = { Short: "250-300", Medium: "500-600", Long: "800-900" };
+        const paragraphGuide = { Short: "3-4", Medium: "5-7", Long: "7-9" };
+        const prompt = [
+          "You are an expert English-learning fiction writer and CEFR language teacher. Return valid JSON only.",
+          "Create an original, engaging English " + genre + " story for an English learner.",
+          "CEFR level: " + level + ". Story length: " + length + " (" + wordGuide[length] + " words, " + paragraphGuide[length] + " paragraphs).",
+          "Invent a surprising original premise suitable for the genre. Do not ask the learner for a story idea.",
+          "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
+          "Write a complete story with a coherent plot and satisfying ending.",
+          "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
+          "Vocabulary must appear in the story and match CEFR " + level + "."
+        ].join("\\n");
+        const generated = await callGeminiJSON(prompt, null, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
         if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
           throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
         }
