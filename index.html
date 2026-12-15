@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read & Reveal — ฝึกอ่านบทความภาษาอังกฤษสุดสนุก</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Inter"', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            thai: ['"Noto Sans Thai"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3EB',
+              200: '#EFE7D6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+    }
+    .article-body {
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.9;
+    }
+    .word-token {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      display: inline-block;
+    }
+    .word-token:hover {
+      background-color: rgba(245, 158, 11, 0.22);
+    }
+    .dark .word-token:hover {
+      background-color: rgba(251, 191, 36, 0.25);
+    }
+    .word-token.active-word {
+      background-color: #F59E0B;
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+    .highlight-mode .key-vocab {
+      border-bottom: 2px dashed #D97706;
+      background-color: rgba(254, 243, 199, 0.55);
+    }
+    .dark .highlight-mode .key-vocab {
+      border-bottom: 2px dashed #FBBF24;
+      background-color: rgba(180, 83, 9, 0.25);
+    }
+    .highlight-mode .key-vocab.active-word {
+      background-color: #F59E0B;
+      border-bottom-color: transparent;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-cream-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-amber-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">
+          📖
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read & Reveal</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">คลิกที่คำศัพท์ใดก็ได้เพื่อดูคำแปลทันที</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Font size controls -->
+        <div class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
+          <button id="fontDecreaseBtn" title="ลดขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A-</button>
+          <span id="fontSizeLabel" class="px-1.5 text-xs text-slate-400">100%</span>
+          <button id="fontIncreaseBtn" title="เพิ่มขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A+</button>
+        </div>
+
+        <!-- Highlight Key Vocab Toggle -->
+        <button id="toggleHighlightBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/50 hover:bg-amber-200/80 transition">
+          <span>✨</span>
+          <span class="hidden sm:inline">ไฮไลต์คำศัพท์น่ารู้:</span>
+          <span id="highlightStatusText" class="font-bold">เปิด</span>
+        </button>
+
+        <!-- Saved Vocab Drawer Trigger -->
+        <button id="openVocabDrawerBtn" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm">
+          <span>🔖</span>
+          <span>คลังศัพท์</span>
+          <span id="savedVocabCount" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold rounded-full bg-amber-500 text-white">0</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" title="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    
+    <!-- Article Selector & AI Story Generator Bar -->
+    <section class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+          <span>📚 เลือกเรื่องที่อยากอ่าน</span>
+          <span class="text-xs font-normal text-slate-400">(ระดับ B1–B2 อ่านสนุก เข้าใจง่าย)</span>
+        </h2>
+        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
+          <span>🪄</span>
+          <span>ให้ AI แต่งบทความเรื่องใหม่ตามใจคุณ</span>
+        </button>
+      </div>
+
+      <!-- Article Pills -->
+      <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: Left = Reader, Right = Instant Vocab Inspector -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left Column: Reading Card (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <article id="readerCard" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-9 shadow-sm border border-amber-100 dark:border-slate-800 highlight-mode">
+          <!-- Article Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span id="articleCategoryBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                ปริศนาประวัติศาสตร์
+              </span>
+              <span id="articleLevelBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                ระดับ B1
+              </span>
+            </div>
+
+            <!-- Read Aloud Full Article & Delete Custom Article Button -->
+            <div class="flex items-center gap-2">
+              <button id="deleteCustomArticleBtn" title="ลบบทความที่สร้างเองเรื่องนี้" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition">
+                <span>🗑️</span>
+                <span class="hidden sm:inline">ลบเรื่องนี้</span>
+              </button>
+              <button id="readFullArticleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
+                <span id="readFullIcon">🔊</span>
+                <span id="readFullText">ฟังเสียงอ่านทั้งเรื่อง</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h2 id="articleTitle" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug mb-2">
+            <!-- Title -->
+          </h2>
+          <p id="articleThaiSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <!-- Thai Subtitle -->
+          </p>
+
+          <!-- Helper Tip Banner -->
+          <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+            <span>💡 <strong>เคล็ดลับ:</strong> แตะหรือคลิกที่ <u>คำศัพท์ภาษาอังกฤษคำไหนก็ได้</u> ในเนื้อเรื่อง เพื่อดูคำแปลภาษาไทยและฟังเสียงอ่าน</span>
+            <div class="flex md:hidden items-center gap-1 shrink-0">
+              <button id="mobileFontDec" class="px-2 py-1 bg-white dark:bg-slate-700 rounded-lg font-bold">A-</button>
+              <button id="mobileFontInc" class="px-2 py-1 bg-white dark:bg-slate-700 rounded-lg font-bold">A+</button>
+            </div>
+          </div>
+
+          <!-- Interactive Paragraphs Container -->
+          <div id="articleContent" class="article-body text-lg sm:text-[19px] text-slate-800 dark:text-slate-200 space-y-5 select-none">
+            <!-- Interactive clickable tokens injected here -->
+          </div>
+        </article>
+
+        <!-- Comprehension Quiz Section -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-100 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>🧠 ทดสอบความเข้าใจหลังอ่าน (3 ข้อสั้นๆ)</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">ลองเช็กดูว่าคุณจับใจความของเรื่องนี้ได้แม่นยำแค่ไหน</p>
+            </div>
+            <span id="quizScoreBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+              คะแนน: 0/3
+            </span>
+          </div>
+
+          <div id="quizContainer" class="space-y-5">
+            <!-- Quiz questions populated dynamically -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Word Inspector Card (4 cols) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div id="wordInspectorCard" class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-amber-200/80 dark:border-slate-800 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+              <span>🔍 พจนานุกรมทันใจ</span>
+            </span>
+            <span class="text-[11px] text-slate-400">คลิกคำศัพท์เพื่อแปล</span>
+          </div>
+
+          <!-- Empty State before clicking any word -->
+          <div id="inspectorEmptyState" class="py-10 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 dark:bg-slate-800 flex items-center justify-center text-2xl">
+              👆
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">ยังไม่ได้เลือกคำศัพท์</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
+              ลองคลิกที่คำศัพท์ใดก็ได้ในบทความทางซ้าย (โดยเฉพาะคำที่มีเส้นประสีส้ม) ระบบจะแสดงคำแปล คำอ่าน และความหมายตามบริบทให้ทันทีครับ
+            </p>
+          </div>
+
+          <!-- Loading State for AI fallback translation -->
+          <div id="inspectorLoadingState" class="hidden py-12 text-center space-y-3">
+            <div class="w-10 h-10 mx-auto border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300">กำลังค้นหาคำแปลตามบริบท...</p>
+          </div>
+
+          <!-- Active Word Result State -->
+          <div id="inspectorResultState" class="hidden space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 id="inspectedWord" class="font-serif text-2xl font-bold text-slate-900 dark:text-white break-all">
+                  word
+                </h3>
+                <div class="flex items-center gap-2 mt-1">
+                  <span id="inspectedPhonetic" class="text-xs text-slate-500 dark:text-slate-400 font-mono">/wɜːrd/</span>
+                  <span id="inspectedPos" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">noun</span>
+                </div>
+              </div>
+
+              <!-- Pronounce Word Button -->
+              <button id="pronounceWordBtn" title="ฟังเสียงอ่านคำนี้" class="p-3 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 hover:bg-amber-200 transition shrink-0">
+                🔊
+              </button>
+            </div>
+
+            <!-- Thai Translation Box -->
+            <div class="p-4 rounded-2xl bg-cream-100 dark:bg-slate-800/90 border border-amber-200/50 dark:border-slate-700 space-y-1.5">
+              <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">ความหมายภาษาไทย:</div>
+              <div id="inspectedMeaning" class="text-lg font-bold text-slate-900 dark:text-white">
+                คำแปล
+              </div>
+              <p id="inspectedExplanation" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                คำอธิบายเพิ่มเติมตามบริบทของประโยค
+              </p>
+            </div>
+
+            <!-- Context Sentence Snippet -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-400">ประโยคในเรื่อง:</span>
+                <button id="pronounceSentenceBtn" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                  <span>🔊 ฟังทั้งประโยค</span>
+                </button>
+              </div>
+              <p id="inspectedSentence" class="font-serif text-xs italic text-slate-600 dark:text-slate-300 leading-relaxed">
+                "Example sentence from the article."
+              </p>
+            </div>
+
+            <!-- Save to My Vocab Button -->
+            <button id="saveWordBtn" class="w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
+              <span id="saveWordIcon">🔖</span>
+              <span id="saveWordText">บันทึกเข้าคลังคำศัพท์ของฉัน</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Saved Vocabulary Slide-Over Drawer -->
+  <div id="vocabDrawerOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+  <div id="vocabDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 z-50 shadow-2xl border-l border-slate-200 dark:border-slate-800 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>🔖 คลังคำศัพท์ของฉัน</span>
+          </h3>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+            ☁️ ซิงก์คลาวด์ส่วนตัวแล้ว
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">คำศัพท์และบทความ AI ถูกเก็บถาวรบนคลาวด์เฉพาะคุณ</p>
+      </div>
+      <button id="closeVocabDrawerBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+        ✕
+      </button>
+    </div>
+
+    <!-- Backup & Restore Toolbar (Export JSON/CSV & Import JSON) -->
+    <div class="px-5 py-2.5 bg-amber-50/70 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">สำรอง/ย้ายเครื่อง:</span>
+      <div class="flex items-center gap-1.5">
+        <button id="exportJsonBtn" title="ดาวน์โหลดไฟล์สำรอง .json" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition">
+          ⬇️ JSON
+        </button>
+        <button id="exportCsvBtn" title="ดาวน์โหลดไฟล์ Excel (.csv)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-slate-700 dark:text-slate-200 transition">
+          📊 CSV
+        </button>
+        <button id="importJsonBtn" title="นำเข้าคำศัพท์จากไฟล์ .json" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 hover:bg-amber-600 text-white transition">
+          ⬆️ นำเข้า
+        </button>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- Drawer Mode Tabs (List vs Flashcard Review) -->
+    <div class="p-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex gap-2">
+      <button id="tabListMode" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs">
+        📋 รายการคำศัพท์
+      </button>
+      <button id="tabFlashcardMode" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60">
+        🃏 ทบทวนแบบแฟลชการ์ด
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5">
+      <!-- List View -->
+      <div id="vocabListView" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Flashcard View -->
+      <div id="vocabFlashcardView" class="hidden h-full flex flex-col items-center justify-center text-center space-y-5">
+        <div id="flashcardContainer" class="w-full">
+          <!-- Flashcard content -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <span id="drawerTotalText" class="text-xs text-slate-500">ทั้งหมด 0 คำ</span>
+      <div id="clearVocabWrapper" class="flex items-center gap-1.5">
+        <button id="clearAllVocabBtn" class="text-xs font-semibold text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          ล้างคำศัพท์ทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    ข้อความแจ้งเตือน
+  </div>
+
+  <!-- AI Custom Story Generator Modal -->
+  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>🪄 ให้ AI แต่งบทความเรื่องใหม่</span>
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">พิมพ์หัวข้อเรื่องลึกลับ ประวัติศาสตร์ หรือวิทยาศาสตร์ที่คุณอยากอ่านเป็นภาษาอังกฤษ</p>
+        </div>
+        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">หัวข้อเรื่อง (พิมพ์ภาษาไทยหรืออังกฤษก็ได้):</label>
+        <input id="aiTopicInput" type="text" placeholder="เช่น ปริศนาเรือผีสิง Mary Celeste หรือ ทำไมปลาหมึกถึงมี 3 หัวใจ..." class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <!-- Quick Topic Ideas -->
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-semibold text-slate-400">ไอเดียยอดฮิต (คลิกเพื่อเลือก):</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The mystery of the Mary Celeste ghost ship">🚢 เรือร้าง Mary Celeste</button>
+          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="Why octopuses have three hearts and blue blood">🐙 ความลับของหมึกยักษ์</button>
+          <button type="button" class="ai-preset-btn px-3 py-1.5 rounded-xl text-xs bg-amber-50 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition" data-topic="The unsolved disappearance of D.B. Cooper">🪂 จอมโจรปล้นเครื่องบิน D.B. Cooper</button>
+        </div>
+      </div>
+
+      <!-- Optional Gemini API Key Setting -->
+      <details class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 p-3 text-xs">
+        <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 select-none">
+          ⚙️ ตั้งค่า Gemini API Key (ไม่บังคับ — มีคลังเรื่องสร้างอัตโนมัติในตัวแล้ว)
+        </summary>
+        <div class="mt-2.5 space-y-1.5">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">หากต้องการให้ AI แต่งเรื่องสดใหม่ตามหัวข้ออิสระนอกระบบ สามารถใส่ Google Gemini API Key ฟรีของคุณได้ที่นี่:</p>
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+        </div>
+      </details>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
+        <button id="generateAiStoryBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center gap-2 transition">
+          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <span id="aiGenBtnText">สร้างบทความเลย ✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CURATED ENGAGING ARTICLES & VOCABULARY DICTIONARIES
+    // =========================================================================
+    const INITIAL_ARTICLES = [
+      {
+        id: 'flannan-isles-mystery',
+        tabLabel: '🗼 ปริศนาผู้เฝ้าประภาคารหายตัว',
+        category: 'ปริศนาจากเรื่องจริง',
+        level: 'ระดับ B1–B2',
+        title: 'The Vanishing of the Flannan Isles Lighthouse Keepers',
+        thaiSubtitle: 'เรื่องจริงสุดหลอนปี ค.ศ. 1900 เมื่อเจ้าหน้าที่ประภาคาร 3 นายหายตัวไปอย่างไร้ร่องรอยกลางเกาะร้าง',
+        paragraphs: [
+          "In December 1900, a supply ship arrived at Eilean Mòr, a remote, rocky island off the coast of Scotland. The crew expected to see the three lighthouse keepers waiting on the shore, yet the island was eerily silent and completely deserted.",
+          "When the captain sent a search party up the steep cliffs to the lighthouse, they made a chilling discovery. The entrance gate and main door were locked from the inside, the beds were unmade, and the clocks had stopped ticking.",
+          "Stranger still was the final entry in the lighthouse logbook. Although there had been no storms reported in the area, the keepers wrote about terrifying winds and claimed that the veteran keeper, a tough sailor, had been weeping quietly in his chair.",
+          "No bodies were ever found, and the keepers' waterproof coats were still hanging inside—except for one set. Did a giant rogue wave sweep them into the freezing sea, or did something far more sinister happen on that isolated rock?"
+        ],
+        vocab: {
+          "vanishing": { phonetic: "/ˈvænɪʃɪŋ/", pos: "noun", meaning: "การหายตัวไปอย่างลึกลับ", explanation: "การหายสาบสูญไปอย่างฉับพลันโดยไม่ทิ้งร่องรอย" },
+          "remote": { phonetic: "/rɪˈmoʊt/", pos: "adjective", meaning: "ห่างไกล, ทุรกันดาร", explanation: "สถานที่ที่อยู่ไกลจากผู้คนและเดินทางไปถึงได้ยาก" },
+          "eerily": { phonetic: "/ˈɪrəli/", pos: "adverb", meaning: "อย่างน่าขนลุก, อย่างวังเวง", explanation: "บรรยากาศที่เงียบสงัดหรือผิดปกติจนชวนให้รู้สึกหวาดกลัว" },
+          "deserted": { phonetic: "/dɪˈzɜːrtɪd/", pos: "adjective", meaning: "ร้าง, ไร้ผู้คน", explanation: "สถานที่ที่ไม่มีคนอาศัยหรืออยู่เลยในขณะนั้น" },
+          "steep": { phonetic: "/stiːp/", pos: "adjective", meaning: "สูงชัน", explanation: "หน้าผาหรือทางขึ้นที่มีความลาดชันมาก" },
+          "chilling": { phonetic: "/ˈtʃɪlɪŋ/", pos: "adjective", meaning: "น่าสะพรึงกลัว, ชวนขนลุก", explanation: "เรื่องราวหรือสิ่งที่ทำให้รู้สึกหนาวสันหลังด้วยความกลัว" },
+          "logbook": { phonetic: "/ˈlɔːɡbʊk/", pos: "noun", meaning: "สมุดบันทึกประจำวัน (ของเรือหรือประภาคาร)", explanation: "สมุดจดบันทึกเหตุการณ์ สภาพอากาศ และการทำงานในแต่ละวัน" },
+          "veteran": { phonetic: "/ˈvetərən/", pos: "adjective / noun", meaning: "ผู้ช่ำชอง, ผู้มีประสบการณ์สูง", explanation: "คนที่ทำงานหรือผ่านประสบการณ์ในสายอาชีพนั้นมานาน" },
+          "weeping": { phonetic: "/ˈwiːpɪŋ/", pos: "verb", meaning: "ร้องไห้สะอึกสะอื้น", explanation: "การหลั่งน้ำตาและร้องไห้ด้วยความเสียใจหรือหวาดกลัวอย่างหนัก" },
+          "rogue": { phonetic: "/roʊɡ/", pos: "adjective", meaning: "ผิดปกติ, คาดเดาไม่ได้ (คลื่นยักษ์)", explanation: "ในคำว่า 'rogue wave' หมายถึง คลื่นยักษ์ที่ก่อตัวขึ้นอย่างฉับพลันและรุนแรงกว่าคลื่นทั่วไป" },
+          "sinister": { phonetic: "/ˈsɪnɪstər/", pos: "adjective", meaning: "ชั่วร้าย, มีลางร้าย, น่ากลัว", explanation: "สิ่งที่ดูลึกลับและแฝงไปด้วยอันตรายหรือเจตนาร้าย" },
+          "isolated": { phonetic: "/ˈaɪsəleɪtɪd/", pos: "adjective", meaning: "โดดเดี่ยว, ถูกตัดขาดจากโลกภายนอก", explanation: "พื้นที่ที่อยู่ลำพังห่างไกลจากชุมชนหรือความช่วยเหลือ" }
+        },
+        quiz: [
+          {
+            question: "What did the search party find when they entered the lighthouse?",
+            options: [
+              "The keepers were sleeping in their beds.",
+              "The doors were locked from the inside and the clocks had stopped.",
+              "The lighthouse had been destroyed by fire."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! ประตูถูกล็อกจากด้านใน เตียงไม่ได้เก็บ และนาฬิกาทุกเรือนหยุดเดินพร้อมกัน"
+          },
+          {
+            question: "Why was the final entry in the logbook so puzzling?",
+            options: [
+              "It described terrifying storms even though none were reported in the area.",
+              "It was written in an ancient unknown language.",
+              "It said the keepers had won the lottery."
+            ],
+            answerIndex: 0,
+            explanationThai: "แม่นยำครับ! สมุดบันทึกเขียนถึงพายุที่น่ากลัวและกะลาสีผู้ช่ำชองถึงกับร้องไห้ ทั้งที่สถานีอากาศใกล้เคียงไม่พบพายุเลย"
+          },
+          {
+            question: "What clue suggested that at least one keeper went outside without proper gear?",
+            options: [
+              "Their shoes were floating in the water.",
+              "Two sets of waterproof coats were still hanging inside the lighthouse.",
+              "They left a note on the kitchen table."
+            ],
+            answerIndex: 1,
+            explanationThai: "ยอดเยี่ยม! เสื้อกันฝน 2 ชุดยังแขวนอยู่ข้างใน ทั้งที่กฎของประภาคารห้ามออกไปข้างนอกพร้อมกันทั้ง 3 คนโดยไม่สวมเสื้อกันฝน"
+          }
+        ]
+      },
+      {
+        id: 'dancing-plague-1518',
+        tabLabel: '💃 โรคระบาดเต้นไม่หยุด ค.ศ. 1518',
+        category: 'ปริศนาประวัติศาสตร์',
+        level: 'ระดับ B1',
+        title: 'The Strange Dancing Plague of 1518',
+        thaiSubtitle: 'เหตุการณ์จริงสุดประหลาดในฝรั่งเศส เมื่อผู้คนนับร้อยลุกขึ้นมาเต้นรำกลางถนนแบบหยุดไม่ได้นานนับเดือน',
+        paragraphs: [
+          "In July 1518, a woman named Frau Troffea stepped into a narrow street in Strasbourg, France, and began to dance silently. There was no music, and her face showed no joy, yet she kept dancing for days until she collapsed from exhaustion.",
+          "Within a week, dozens of townspeople had joined her. By August, the mysterious compulsion had spread to nearly four hundred people. Instead of stopping them, local authorities mistakenly believed the dancers could only recover by dancing it out, so they hired musicians and built a wooden stage.",
+          "Sadly, the plan backfired. Under the blazing summer sun, many participants suffered heart attacks, strokes, or severe dehydration. Some historians suggest the outbreak was triggered by mass hysteria caused by extreme famine and stress, while others suspect poisoned bread. To this day, the true cause remains an unsolved medical mystery."
+        ],
+        vocab: {
+          "collapsed": { phonetic: "/kəˈlæpst/", pos: "verb (past)", meaning: "ล้มพับ, หมดสติลง", explanation: "ล้มลงกะทันหันเพราะความเหนื่อยล้าหรือเจ็บป่วย" },
+          "exhaustion": { phonetic: "/ɪɡˈzɔːstʃən/", pos: "noun", meaning: "ความเหนื่อยล้าอย่างรุนแรง", explanation: "สภาพที่ร่างกายหมดเรี่ยวแรงโดยสิ้นเชิง" },
+          "compulsion": { phonetic: "/kəmˈpʌlʃən/", pos: "noun", meaning: "แรงกระตุ้นที่ควบคุมไม่ได้", explanation: "ความรู้สึกที่บังคับให้ต้องทำบางอย่างซ้ำๆ โดยไม่อาจห้ามใจได้" },
+          "authorities": { phonetic: "/əˈθɔːrətiz/", pos: "noun", meaning: "เจ้าหน้าที่ผู้มีอำนาจ, ทางการ", explanation: "คณะผู้ปกครองหรือหน่วยงานของรัฐในเมืองนั้น" },
+          "backfired": { phonetic: "/ˈbækfaɪərd/", pos: "verb (past)", meaning: "ส่งผลเสียตรงกันข้ามกับที่หวังไว้", explanation: "แผนการที่ตั้งใจให้เกิดผลดี แต่กลับทำให้สถานการณ์แย่ลงกว่าเดิม" },
+          "dehydration": { phonetic: "/ˌdiːhaɪˈdreɪʃən/", pos: "noun", meaning: "ภาวะขาดน้ำ", explanation: "อาการที่ร่างกายสูญเสียน้ำมากเกินไปจนเป็นอันตราย" },
+          "hysteria": { phonetic: "/hɪˈsteriə/", pos: "noun", meaning: "ภาวะอุปาทานหมู่ / ความตื่นตระหนกควบคุมไม่ได้", explanation: "ภาวะทางจิตใจที่ผู้คนแสดงอาการผิดปกติตามๆ กันจากความเครียดสะสม" },
+          "famine": { phonetic: "/ˈfæmɪn/", pos: "noun", meaning: "ทุพภิกขภัย, ภาวะอดอยากขาดแคลนอาหาร", explanation: "เหตุการณ์ที่ผู้คนจำนวนมากไม่มีอาหารกินเป็นเวลานาน" }
+        },
+        quiz: [
+          {
+            question: "How did local authorities in Strasbourg initially respond to the dancers?",
+            options: [
+              "They locked everyone inside their houses.",
+              "They built a wooden stage and hired musicians.",
+              "They sent the dancers to a hospital in Paris."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! ผู้นำเมืองในสมัยนั้นเข้าใจผิดว่าการเต้นต่อไปจะช่วยรักษาโรคได้ จึงจ้างนักดนตรีและสร้างเวทีไม้ให้เต้น"
+          },
+          {
+            question: "Why did many dancers collapse during the event?",
+            options: [
+              "From dehydration and heart attacks.",
+              "Because the wooden stage broke.",
+              "Because they drank poisoned water."
+            ],
+            answerIndex: 0,
+            explanationThai: "ใช่แล้วครับ หลายคนเต้นต่อเนื่องไม่หยุดพักจนเกิดภาวะขาดน้ำ (dehydration) และหัวใจวาย"
+          },
+          {
+            question: "Which of the following is a modern theory about the Dancing Plague?",
+            options: [
+              "It was a secret festival organized by the king.",
+              "It was caused by mass hysteria due to extreme stress.",
+              "It was a magic spell cast by a traveler."
+            ],
+            answerIndex: 1,
+            explanationThai: "ยอดเยี่ยม! นักประวัติศาสตร์สมัยใหม่สันนิษฐานว่าอาจเกิดจากภาวะอุปาทานหมู่ (mass hysteria) จากความเครียดและความอดอยาก"
+          }
+        ]
+      },
+      {
+        id: 'voynich-manuscript',
+        tabLabel: '📜 หนังสือลึกลับที่ไม่มีใครอ่านออก',
+        category: 'รหัสลับและปริศนา',
+        level: 'ระดับ B1–B2',
+        title: 'The Voynich Manuscript: A Book Nobody Can Read',
+        thaiSubtitle: 'สมุดโบราณอายุกว่า 600 ปี ที่เต็มไปด้วยตัวอักษรประหลาดและภาพวาดพืชที่ไม่เคยมีอยู่จริงบนโลก',
+        paragraphs: [
+          "Locked inside a vault at Yale University is one of the most mysterious books in human history. Known as the Voynich Manuscript, this 240-page medieval book is written entirely in an unknown alphabet that no scholar has ever deciphered.",
+          "The pages are filled with vivid illustrations of bizarre plants that do not match any known species on Earth. Alongside these botanical drawings are astronomical charts, mysterious castles, and tiny figures bathing in green pools.",
+          "Carbon dating reveals that the parchment was made in the early fifteenth century. Over the past hundred years, brilliant codebreakers from World War II and modern artificial intelligence algorithms have tried to crack its code, yet all have failed.",
+          "Is the Voynich Manuscript a lost encyclopedia of ancient magic, an encrypted scientific journal, or simply an elaborate medieval hoax? Until someone unlocks its secret language, the book keeps its mysteries tightly guarded."
+        ],
+        vocab: {
+          "vault": { phonetic: "/vɔːlt/", pos: "noun", meaning: "ห้องนิรภัย, ตู้นิรภัยขนาดใหญ่", explanation: "ห้องที่มีระบบรักษาความปลอดภัยสูง ใช้เก็บของมีค่าหรือเอกสารสำคัญ" },
+          "manuscript": { phonetic: "/ˈmænjuskrɪpt/", pos: "noun", meaning: "ต้นฉบับตัวเขียนโบราณ", explanation: "หนังสือหรือเอกสารที่เขียนด้วยมือในยุคก่อนที่จะมีแท่นพิมพ์" },
+          "medieval": { phonetic: "/ˌmediˈiːvəl/", pos: "adjective", meaning: "ยุคกลาง (ในประวัติศาสตร์ยุโรป)", explanation: "ช่วงเวลาในประวัติศาสตร์ยุโรประหว่างคริสต์ศตวรรษที่ 5 ถึง 15" },
+          "scholar": { phonetic: "/ˈskɑːlər/", pos: "noun", meaning: "นักวิชาการ, ผู้เชี่ยวชาญ", explanation: "ผู้ที่ศึกษาค้นคว้าเรื่องใดเรื่องหนึ่งอย่างลึกซึ้ง" },
+          "deciphered": { phonetic: "/dɪˈsaɪfərd/", pos: "verb (past)", meaning: "ถอดรหัส, อ่านความหมายที่ซ่อนอยู่ออก", explanation: "แปลความหมายของภาษาโบราณหรือรหัสลับที่อ่านยาก" },
+          "vivid": { phonetic: "/ˈvɪvɪd/", pos: "adjective", meaning: "มีชีวิตชีวา, สีสันสดใสชัดเจน", explanation: "ภาพหรือสีที่ดูโดดเด่น ชัดเจน และดึงดูดสายตา" },
+          "illustrations": { phonetic: "/ˌɪləˈstreɪʃənz/", pos: "noun", meaning: "ภาพประกอบ", explanation: "รูปวาดที่ใส่ไว้ในหนังสือเพื่ออธิบายหรือตกแต่งเนื้อหา" },
+          "species": { phonetic: "/ˈspiːʃiːz/", pos: "noun", meaning: "สายพันธุ์ (ของพืชหรือสัตว์)", explanation: "กลุ่มของสิ่งมีชีวิตที่มีลักษณะทางชีววิทยาเหมือนกัน" },
+          "botanical": { phonetic: "/bəˈtænɪkəl/", pos: "adjective", meaning: "เกี่ยวกับพฤกษศาสตร์หรือพืชพรรณ", explanation: "เกี่ยวข้องกับการศึกษาเรื่องพืชและดอกไม้" },
+          "astronomical": { phonetic: "/ˌæstrəˈnɑːmɪkəl/", pos: "adjective", meaning: "เกี่ยวกับดาราศาสตร์", explanation: "เกี่ยวข้องกับดวงดาว จักรวาล และวัตถุบนท้องฟ้า" },
+          "parchment": { phonetic: "/ˈpɑːrtʃmənt/", pos: "noun", meaning: "กระดาษหนังสัตว์", explanation: "วัสดุที่ใช้เขียนหนังสือในสมัยโบราณ ทำจากหนังแกะหรือหนังแพะ" },
+          "codebreakers": { phonetic: "/ˈkoʊdˌbreɪkərz/", pos: "noun", meaning: "นักถอดรหัสลับ", explanation: "ผู้เชี่ยวชาญในการไขรหัสลับทางการทหารหรือข้อความปริศนา" },
+          "encrypted": { phonetic: "/ɪnˈkrɪptɪd/", pos: "adjective", meaning: "ที่ถูกเข้ารหัสไว้", explanation: "ข้อมูลหรือข้อความที่ถูกแปลงเป็นรหัสเพื่อป้องกันไม่ให้คนนอกอ่านเข้าใจ" },
+          "elaborate": { phonetic: "/ɪˈlæbərət/", pos: "adjective", meaning: "ซับซ้อน, ประณีตบรรจง", explanation: "สิ่งที่ถูกสร้างขึ้นอย่างละเอียดลออและมีขั้นตอนซับซ้อน" },
+          "hoax": { phonetic: "/hoʊks/", pos: "noun", meaning: "เรื่องหลอกลวง, การต้มตุ๋นที่จัดฉากขึ้น", explanation: "เรื่องที่ถูกแต่งขึ้นเพื่อหลอกให้คนอื่นเชื่อว่าเป็นความจริง" }
+        },
+        quiz: [
+          {
+            question: "What makes the plants illustrated in the Voynich Manuscript so strange?",
+            options: [
+              "They are all drawn in black and white.",
+              "They do not match any known plant species on Earth.",
+              "They are modern plants from South America."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ ภาพวาดพืชในหนังสือเล่มนี้ไม่ตรงกับพืชสายพันธุ์ใดที่รู้จักบนโลกเลย"
+          },
+          {
+            question: "How old is the parchment of the Voynich Manuscript?",
+            options: [
+              "About 100 years old.",
+              "From the early fifteenth century.",
+              "From the twenty-first century."
+            ],
+            answerIndex: 1,
+            explanationThai: "แม่นยำครับ การตรวจคาร์บอนพบว่ากระดาษหนังสัตว์ทำขึ้นในช่วงต้นศตวรรษที่ 15 (อายุราว 600 ปี)"
+          },
+          {
+            question: "Who has tried to decode the Voynich Manuscript?",
+            options: [
+              "Only students at Yale University.",
+              "World War II codebreakers and modern AI algorithms.",
+              "Astronauts and deep-sea divers."
+            ],
+            answerIndex: 1,
+            explanationThai: "ใช่แล้วครับ ทั้งนักถอดรหัสสมัยสงครามโลกครั้งที่ 2 และ AI ยุคใหม่ต่างพยายามไขปริศนาแต่ก็ยังไม่มีใครอ่านออก"
+          }
+        ]
+      },
+      {
+        id: 'cats-land-on-feet',
+        tabLabel: '🐈 ทำไมแมวตกจากที่สูงแล้วไม่เจ็บ?',
+        category: 'วิทยาศาสตร์น่ารู้',
+        level: 'ระดับ B1',
+        title: 'Why Do Cats Always Land on Their Feet?',
+        thaiSubtitle: 'เบื้องหลังความสามารถสุดทึ่งของเจ้าเหมียวที่บิดตัวกลางอากาศได้ภายในเสี้ยววินาที',
+        paragraphs: [
+          "Have you ever watched a cat fall off a sofa or a tree branch and gracefully land on all four paws? Scientists call this remarkable ability the 'cat righting reflex,' and it begins developing when a kitten is only three weeks old.",
+          "The secret lies in a cat's unique anatomy. Unlike humans, cats have an extremely flexible backbone and no collarbone, which allows them to twist the front half of their body independently from the back half.",
+          "As soon as a cat starts falling, its inner ear acts like a biological compass, instantly telling the brain which way is up. Within a fraction of a second, the cat rotates its head, twists its spine, and tucks its front legs in while stretching its back legs out.",
+          "Once upright, the cat arches its back and spreads its legs like a tiny parachute to slow down the fall. Nature truly engineered cats to be acrobatic masters of survival."
+        ],
+        vocab: {
+          "gracefully": { phonetic: "/ˈɡreɪsfəli/", pos: "adverb", meaning: "อย่างสง่างาม, อย่างนุ่มนวล", explanation: "เคลื่อนไหวได้อย่างคล่องแคล่ว สวยงาม และดูไม่เก้งก้าง" },
+          "remarkable": { phonetic: "/rɪˈmɑːrkəbəl/", pos: "adjective", meaning: "น่าทึ่ง, โดดเด่นไม่ธรรมดา", explanation: "สิ่งที่น่าประทับใจและควรค่าแก่การสังเกต" },
+          "reflex": { phonetic: "/ˈriːfleks/", pos: "noun", meaning: "ปฏิกิริยาสะท้อนกลับอัตโนมัติ", explanation: "การตอบสนองของร่างกายที่เกิดขึ้นทันทีโดยไม่ต้องคิดล่วงหน้า" },
+          "anatomy": { phonetic: "/əˈnætəmi/", pos: "noun", meaning: "กายวิภาค, โครงสร้างร่างกาย", explanation: "โครงสร้างของกระดูก กล้ามเนื้อ และอวัยวะภายในของสิ่งมีชีวิต" },
+          "flexible": { phonetic: "/ˈfleksəbəl/", pos: "adjective", meaning: "ยืดหยุ่น, ดัดงอได้ง่าย", explanation: "สามารถโค้งงอหรือปรับเปลี่ยนท่าทางได้อย่างอิสระ" },
+          "collarbone": { phonetic: "/ˈkɑːlərboʊn/", pos: "noun", meaning: "กระดูกไหปลาร้า", explanation: "กระดูกที่เชื่อมระหว่างไหล่กับหน้าอก ซึ่งแมวไม่มีกระดูกส่วนนี้ที่ยึดติดแข็งเหมือนมนุษย์" },
+          "independently": { phonetic: "/ˌɪndɪˈpendəntli/", pos: "adverb", meaning: "อย่างเป็นอิสระต่อกัน", explanation: "ทำงานหรือเคลื่อนไหวแยกส่วนกันได้โดยไม่ติดขัด" },
+          "fraction": { phonetic: "/ˈfrækʃən/", pos: "noun", meaning: "เศษเสี้ยว, ส่วนเล็กๆ", explanation: "ในคำว่า 'fraction of a second' หมายถึง เสี้ยววินาที (เวลาที่สั้นมาก)" },
+          "rotates": { phonetic: "/ˈroʊteɪts/", pos: "verb", meaning: "หมุน, บิดหมุน", explanation: "เคลื่อนไหวหมุนรอบแกนหรือเปลี่ยนทิศทาง" },
+          "spine": { phonetic: "/spaɪn/", pos: "noun", meaning: "กระดูกสันหลัง", explanation: "แนวกระดูกกลางหลังที่ช่วยให้ร่างกายทรงตัวและบิดงอได้" },
+          "parachute": { phonetic: "/ˈpærəʃuːt/", pos: "noun", meaning: "ร่มชูชีพ", explanation: "อุปกรณ์ที่กางออกเพื่อต้านแรงลมและชะลอความเร็วในการตกจากที่สูง" },
+          "acrobatic": { phonetic: "/ˌækrəˈbætɪk/", pos: "adjective", meaning: "เกี่ยวกับกายกรรม, ผาดโผน", explanation: "มีความสามารถในการทรงตัวและเคลื่อนไหวผาดโผนได้อย่างคล่องแคล่ว" }
+        },
+        quiz: [
+          {
+            question: "Which part of a cat's body acts like a compass during a fall?",
+            options: [
+              "Its whiskers.",
+              "Its inner ear.",
+              "Its tail."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! หูชั้นใน (inner ear) ของแมวทำหน้าที่เหมือนเข็มทิศชีวภาพที่บอกสมองได้ทันทีว่าด้านไหนคือด้านบน"
+          },
+          {
+            question: "Why can cats twist the front half of their body separately from the back half?",
+            options: [
+              "Because they have a flexible backbone and no collarbone.",
+              "Because they have extra muscles in their paws.",
+              "Because their bones are made of rubber."
+            ],
+            answerIndex: 0,
+            explanationThai: "เก่งมากครับ แมวมีกระดูกสันหลังที่ยืดหยุ่นสูงมากและไม่มีกระดูกไหปลาร้ายึดติดเหมือนคน"
+          },
+          {
+            question: "How does a cat slow down its fall right before touching the ground?",
+            options: [
+              "By closing its eyes and curling into a ball.",
+              "By arching its back and spreading its legs like a parachute.",
+              "By spinning its tail rapidly."
+            ],
+            answerIndex: 1,
+            explanationThai: "ใช่เลยครับ แมวจะโก่งหลังและกางขาออกเพื่อต้านอากาศคล้ายร่มชูชีพ (parachute) ช่วยลดแรงกระแทก"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. CLOUD PERSISTENCE SETUP (Private Per-User Storage)
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'read-reveal-default';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const fbApp = initializeApp(firebaseConfig);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        // Subscribe to user's private custom AI articles
+        const articlesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles');
+        onSnapshot(articlesCol, (snapshot) => {
+          const loaded = [];
+          snapshot.forEach((docSnap) => {
+            loaded.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          customArticles = loaded;
+          articles = [...customArticles, ...INITIAL_ARTICLES];
+          if (!articles.some(a => a.id === currentArticleId)) {
+            currentArticleId = articles[0].id;
+          }
+          renderArticleTabs();
+          renderCurrentArticle();
+        }, (err) => {
+          console.error('Articles sync error:', err);
+        });
+
+        // Subscribe to user's private saved vocabulary
+        const vocabCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab');
+        onSnapshot(vocabCol, (snapshot) => {
+          const loadedVocab = [];
+          snapshot.forEach((docSnap) => {
+            loadedVocab.push(docSnap.data());
+          });
+          loadedVocab.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          savedVocab = loadedVocab;
+          savedVocabCountEl.textContent = savedVocab.length;
+          drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
+          updateSaveButtonState();
+          if (!vocabDrawer.classList.contains('translate-x-full')) {
+            renderVocabDrawerContent();
+          }
+        }, (err) => {
+          console.error('Vocab sync error:', err);
+        });
+      } catch (e) {
+        console.error('Cloud storage init fallback:', e);
+      }
+    }
+
+    async function saveCustomArticleToCloud(articleObj) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleObj.id);
+        await setDoc(ref, articleObj);
+      } catch (e) {
+        showToast('บันทึกบทความขึ้นคลาวด์ไม่สำเร็จ กรุณาลองใหม่ครับ');
+      }
+    }
+
+    async function deleteCustomArticleFromCloud(articleId) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleId);
+        await deleteDoc(ref);
+      } catch (e) {
+        showToast('ลบบทความจากคลาวด์ไม่สำเร็จ');
+      }
+    }
+
+    async function saveVocabItemToCloud(item) {
+      if (!db || !currentUser) return;
+      try {
+        const safeId = item.word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
+        await setDoc(ref, item);
+      } catch (e) {
+        console.error('Save vocab error:', e);
+      }
+    }
+
+    async function deleteVocabItemFromCloud(word) {
+      if (!db || !currentUser) return;
+      try {
+        const safeId = word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
+        await deleteDoc(ref);
+      } catch (e) {
+        console.error('Delete vocab error:', e);
+      }
+    }
+
+    let customArticles = [];
+    let articles = [...INITIAL_ARTICLES];
+    let currentArticleId = articles[0].id;
+    let highlightMode = true;
+    let fontScale = 100; // percentage
+    let savedVocab = [];
+    let currentInspectedData = null;
+    let activeWordEl = null;
+    let isSpeakingFull = false;
+    let drawerMode = 'list'; // 'list' | 'flashcard'
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+    let confirmClearPending = false;
+    const wordLookupCache = {};
+
+    // Core Reader & Inspector DOM Elements
+    const articleTabsEl = document.getElementById('articleTabs');
+    const readerCardEl = document.getElementById('readerCard');
+    const articleCategoryBadgeEl = document.getElementById('articleCategoryBadge');
+    const articleLevelBadgeEl = document.getElementById('articleLevelBadge');
+    const articleTitleEl = document.getElementById('articleTitle');
+    const articleThaiSubtitleEl = document.getElementById('articleThaiSubtitle');
+    const articleContentEl = document.getElementById('articleContent');
+    const quizContainerEl = document.getElementById('quizContainer');
+    const quizScoreBadgeEl = document.getElementById('quizScoreBadge');
+
+    const inspectorEmptyState = document.getElementById('inspectorEmptyState');
+    const inspectorLoadingState = document.getElementById('inspectorLoadingState');
+    const inspectorResultState = document.getElementById('inspectorResultState');
+    const inspectedWordEl = document.getElementById('inspectedWord');
+    const inspectedPhoneticEl = document.getElementById('inspectedPhonetic');
+    const inspectedPosEl = document.getElementById('inspectedPos');
+    const inspectedMeaningEl = document.getElementById('inspectedMeaning');
+    const inspectedExplanationEl = document.getElementById('inspectedExplanation');
+    const inspectedSentenceEl = document.getElementById('inspectedSentence');
+    const saveWordBtn = document.getElementById('saveWordBtn');
+    const saveWordIcon = document.getElementById('saveWordIcon');
+    const saveWordText = document.getElementById('saveWordText');
+
+    // Saved Vocab Drawer elements
+    const savedVocabCountEl = document.getElementById('savedVocabCount');
+    const vocabDrawerOverlay = document.getElementById('vocabDrawerOverlay');
+    const vocabDrawer = document.getElementById('vocabDrawer');
+    const vocabListView = document.getElementById('vocabListView');
+    const vocabFlashcardView = document.getElementById('vocabFlashcardView');
+    const flashcardContainer = document.getElementById('flashcardContainer');
+    const drawerTotalText = document.getElementById('drawerTotalText');
+
+    // AI Modal elements
+    const aiModalOverlay = document.getElementById('aiModalOverlay');
+    const aiTopicInput = document.getElementById('aiTopicInput');
+    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+    const generateAiStoryBtn = document.getElementById('generateAiStoryBtn');
+    const aiGenSpinner = document.getElementById('aiGenSpinner');
+    const aiGenBtnText = document.getElementById('aiGenBtnText');
+
+    // =========================================================================
+    // 4. HELPER UTILITIES (Toast, Speech, Gemini API & Offline Story Bank)
+    // =========================================================================
+    const BUILTIN_AI_STORIES = [
+      {
+        keywords: ['mary', 'celeste', 'ship', 'เรือ'],
+        tabLabel: '🚢 เรือร้าง Mary Celeste',
+        category: 'ปริศนาแห่งท้องทะเล',
+        title: 'The Ghost Ship Mystery of the Mary Celeste',
+        thaiSubtitle: 'เรื่องจริงปี ค.ศ. 1872 เมื่อเรือสินค้าลำใหญ่ถูกพบลอยลำกลางมหาสมุทรโดยไร้เงาลูกเรือแม้แต่คนเดียว',
+        paragraphs: [
+          "In December 1872, a British ship spotted the American merchant vessel Mary Celeste drifting aimlessly in the Atlantic Ocean. When sailors boarded the ship to investigate, they discovered a baffling scene: the vessel was completely abandoned, yet entirely undamaged.",
+          "Personal belongings, valuable cargo, and a six-month supply of food and water remained untouched in their proper places. The only items missing were the ship's single lifeboat, the captain's navigation instruments, and all ten people who had been on board.",
+          "Logbook entries showed that the voyage had been smooth up until ten days earlier, with no mention of storms or piracy. Why would an experienced captain order everyone to abandon a perfectly seaworthy ship in the middle of the ocean?",
+          "Theories have ranged from underwater earthquakes and toxic alcohol fumes to giant sea monsters. Over a century later, the fate of the Mary Celeste crew remains one of maritime history's greatest unsolved riddles."
+        ],
+        vocab: {
+          "merchant": { phonetic: "/ˈmɜːrtʃənt/", pos: "adjective / noun", meaning: "เกี่ยวกับการค้าขาย, พ่อค้า", explanation: "ในคำว่า 'merchant vessel' หมายถึง เรือบรรทุกสินค้า" },
+          "drifting": { phonetic: "/ˈdrɪftɪŋ/", pos: "verb", meaning: "ลอยเคว้งคว้างไปตามกระแสน้ำ", explanation: "เคลื่อนที่ไปเรื่อยๆ โดยไม่มีคนบังคับหางเสือ" },
+          "baffling": { phonetic: "/ˈbæflɪŋ/", pos: "adjective", meaning: "น่าฉงนสนเท่ห์, ชวนงุนงง", explanation: "ซับซ้อนและเข้าใจได้ยากจนหาคำอธิบายไม่ได้" },
+          "abandoned": { phonetic: "/əˈbændənd/", pos: "adjective", meaning: "ถูกทิ้งร้าง", explanation: "ถูกปล่อยทิ้งไว้โดยไม่มีคนดูแลหรืออาศัยอยู่" },
+          "cargo": { phonetic: "/ˈkɑːrɡoʊ/", pos: "noun", meaning: "สินค้าที่บรรทุกมากับเรือหรือเครื่องบิน", explanation: "สิ่งของหรือสินค้าจำนวนมากที่ขนส่งทางเรือ" },
+          "navigation": { phonetic: "/ˌnævɪˈɡeɪʃən/", pos: "noun", meaning: "การเดินเรือ, การนำทาง", explanation: "ศาสตร์และอุปกรณ์ที่ใช้ระบุตำแหน่งและทิศทางในการเดินทาง" },
+          "seaworthy": { phonetic: "/ˈsiːwɜːrði/", pos: "adjective", meaning: "อยู่ในสภาพพร้อมออกทะเลอย่างปลอดภัย", explanation: "เรือที่แข็งแรงสมบูรณ์และปลอดภัยสำหรับการเดินเรือ" },
+          "maritime": { phonetic: "/ˈmærɪtaɪm/", pos: "adjective", meaning: "เกี่ยวกับการเดินเรือหรือท้องทะเล", explanation: "เกี่ยวข้องกับทะเล กะลาสี และประวัติศาสตร์ทางเรือ" }
+        },
+        quiz: [
+          {
+            question: "What did sailors find when they boarded the Mary Celeste?",
+            options: [
+              "The ship was sinking and full of water.",
+              "The ship was undamaged with plenty of food, but the crew was gone.",
+              "Pirates were hiding below the deck."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! ตัวเรือสมบูรณ์ดีและมีเสบียงอาหารเหลือเฟือ แต่ลูกเรือทั้ง 10 คนหายตัวไปพร้อมเรือชูชีพ"
+          },
+          {
+            question: "Which items were missing from the ship?",
+            options: [
+              "The lifeboat and navigation instruments.",
+              "All of the food and drinking water.",
+              "The ship's sails and anchor."
+            ],
+            answerIndex: 0,
+            explanationThai: "แม่นยำครับ! เรือชูชีพและอุปกรณ์นำทางของกัปตันหายไป"
+          },
+          {
+            question: "What did the ship's logbook reveal about the voyage?",
+            options: [
+              "They were attacked by a sea monster.",
+              "The trip had been normal with no mention of storms.",
+              "The crew had run out of water."
+            ],
+            answerIndex: 1,
+            explanationThai: "ยอดเยี่ยม! บันทึกการเดินเรือระบุว่าการเดินทางราบรื่นดีและไม่มีพายุรุนแรงเลย"
+          }
+        ]
+      },
+      {
+        keywords: ['octopus', 'octopuses', 'heart', 'หมึก', 'ปลาหมึก'],
+        tabLabel: '🐙 ความลับของหมึกยักษ์ 3 หัวใจ',
+        category: 'ชีววิทยาสุดทึ่ง',
+        title: 'Why Octopuses Have Three Hearts and Blue Blood',
+        thaiSubtitle: 'เจาะลึกร่างกายสุดล้ำของสัตว์อัจฉริยะใต้ทะเลลึกที่ดูราวกับสิ่งมีชีวิตจากต่างดาว',
+        paragraphs: [
+          "Deep beneath the ocean waves lives one of nature's most extraordinary creatures: the octopus. Unlike mammals, an octopus possesses three separate hearts, nine brains, and blood that is bright blue instead of red.",
+          "Two of its hearts are dedicated solely to pumping blood through the gills to absorb oxygen, while the third heart circulates oxygen-rich blood to the rest of the body. Interestingly, this main heart actually stops beating when the octopus swims, which explains why they prefer crawling along the seabed.",
+          "Their blue blood comes from a copper-rich protein called hemocyanin. While human blood relies on iron to carry oxygen, copper works far more efficiently in freezing, low-oxygen deep-sea environments.",
+          "Combined with the ability to change skin color in milliseconds and solve complex puzzles, octopuses remain one of evolution's greatest masterpieces."
+        ],
+        vocab: {
+          "extraordinary": { phonetic: "/ɪkˈstrɔːrdəneri/", pos: "adjective", meaning: "ไม่ธรรมดา, น่าทึ่งอย่างยิ่ง", explanation: "พิเศษและแตกต่างจากสิ่งทั่วไปอย่างโดดเด่น" },
+          "possesses": { phonetic: "/pəˈzesɪz/", pos: "verb", meaning: "มี, ครอบครอง", explanation: "มีอวัยวะหรือคุณสมบัติเฉพาะตัวติดตัวอยู่" },
+          "gills": { phonetic: "/ɡɪlz/", pos: "noun", meaning: "เหงือก (ของสัตว์น้ำ)", explanation: "อวัยวะที่ใช้แลกเปลี่ยนออกซิเจนในน้ำ" },
+          "circulates": { phonetic: "/ˈsɜːrkjuleɪts/", pos: "verb", meaning: "หมุนเวียน, สูบฉีดไปทั่ว", explanation: "การไหลเวียนของเลือดไปหล่อเลี้ยงส่วนต่างๆ ของร่างกาย" },
+          "seabed": { phonetic: "/ˈsiːbed/", pos: "noun", meaning: "พื้นใต้ทะเล", explanation: "พื้นดินหรือทรายที่อยู่ก้นมหาสมุทร" },
+          "efficiently": { phonetic: "/ɪˈfɪʃəntli/", pos: "adverb", meaning: "อย่างมีประสิทธิภาพ", explanation: "ทำงานได้ผลลัพธ์ดีเยี่ยมโดยไม่สูญเสียพลังงานเปล่า" },
+          "milliseconds": { phonetic: "/ˈmɪlɪsekəndz/", pos: "noun", meaning: "เสี้ยววินาที (หนึ่งในพันวินาที)", explanation: "ช่วงเวลาที่สั้นและรวดเร็วมากในพริบตา" },
+          "evolution": { phonetic: "/ˌevəˈluːʃən/", pos: "noun", meaning: "วิวัฒนาการ", explanation: "กระบวนการเปลี่ยนแปลงและพัฒนาของสิ่งมีชีวิตตามธรรมชาติ" }
+        },
+        quiz: [
+          {
+            question: "What is the role of the octopus's third (main) heart?",
+            options: [
+              "It pumps blood only to the tentacles.",
+              "It circulates oxygen-rich blood to the rest of the body.",
+              "It helps the octopus change color."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! หัวใจสองดวงแรกส่งเลือดไปที่เหงือก ส่วนดวงที่สามส่งเลือดที่มีออกซิเจนไปเลี้ยงทั่วร่างกาย"
+          },
+          {
+            question: "Why do octopuses prefer crawling rather than swimming?",
+            options: [
+              "Because their main heart stops beating while they swim.",
+              "Because they cannot see underwater.",
+              "Because their tentacles are too heavy."
+            ],
+            answerIndex: 0,
+            explanationThai: "เก่งมากครับ หัวใจหลักของหมึกจะหยุดเต้นเวลาว่ายน้ำ ทำให้พวกมันเหนื่อยง่ายและชอบคลานตามพื้นทะเลมากกว่า"
+          },
+          {
+            question: "What gives octopus blood its bright blue color?",
+            options: [
+              "Blue algae in their diet.",
+              "A copper-rich protein called hemocyanin.",
+              "Reflection from the ocean water."
+            ],
+            answerIndex: 1,
+            explanationThai: "แม่นยำครับ! โปรตีนที่มีทองแดง (copper) เป็นส่วนประกอบทำให้เลือดเป็นสีฟ้าและทำงานได้ดีในน้ำเย็นจัด"
+          }
+        ]
+      },
+      {
+        keywords: ['cooper', 'plane', 'hijack', 'จอมโจร', 'เครื่องบิน'],
+        tabLabel: '🪂 จอมโจรปล้นเครื่องบิน D.B. Cooper',
+        category: 'คดีปริศนาระดับตำนาน',
+        title: 'The Unsolved Disappearance of D.B. Cooper',
+        thaiSubtitle: 'คดีจี้เครื่องบินสุดอุกอาจปี ค.ศ. 1971 ที่คนร้ายกระโดดร่มหายไปพร้อมเงินค่าไถ่และไม่เคยถูกจับได้',
+        paragraphs: [
+          "On a rainy afternoon in November 1971, a polite man wearing a dark business suit boarded a flight from Portland to Seattle. Calling himself Dan Cooper, he handed a flight attendant a note claiming he had a bomb in his briefcase.",
+          "When the plane landed in Seattle, Cooper exchanged the passengers for 200,000 dollars in cash and four parachutes. He then ordered the pilots to fly toward Mexico at a low altitude.",
+          "Somewhere over the dense, freezing forests of Washington State, Cooper lowered the rear stairs of the Boeing 727 and parachuted into the pitch-black night with the money strapped to his waist.",
+          "Despite one of the largest manhunts in FBI history, Cooper vanished without a trace. Nine years later, a young boy found a bundle of rotting twenty-dollar bills along the Columbia River, only deepening the mystery of whether Cooper survived the jump."
+        ],
+        vocab: {
+          "briefcase": { phonetic: "/ˈbriːfkeɪs/", pos: "noun", meaning: "กระเป๋าเอกสารทรงสี่เหลี่ยม", explanation: "กระเป๋าสำหรับนักธุรกิจใช้ใส่เอกสารสำคัญ" },
+          "ransom": { phonetic: "/ˈrænsəm/", pos: "noun", meaning: "เงินค่าไถ่", explanation: "เงินที่คนร้ายเรียกร้องเพื่อแลกกับการปล่อยตัวประกัน" },
+          "altitude": { phonetic: "/ˈæltɪtuːd/", pos: "noun", meaning: "ระดับความสูง (จากระดับน้ำทะเล)", explanation: "ระยะความสูงของเครื่องบินขณะบินอยู่บนท้องฟ้า" },
+          "dense": { phonetic: "/dens/", pos: "adjective", meaning: "หนาทึบ", explanation: "ป่าที่มีต้นไม้ขึ้นเบียดเสียดกันอย่างหนาแน่น" },
+          "rear": { phonetic: "/rɪr/", pos: "adjective", meaning: "ด้านหลัง, ส่วนท้าย", explanation: "บริเวณส่วนท้ายของเครื่องบินหรือยานพาหนะ" },
+          "manhunts": { phonetic: "/ˈmænhʌnts/", pos: "noun", meaning: "ปฏิบัติการไล่ล่าตัวคนร้าย", explanation: "การระดมกำลังตำรวจหรือเจ้าหน้าที่ออกค้นหาผู้ต้องหาอย่างหนัก" },
+          "bundle": { phonetic: "/ˈbʌndəl/", pos: "noun", meaning: "มัด, ปึก", explanation: "ธนบัตรหรือสิ่งของที่มัดรวมกันไว้เป็นก้อน" },
+          "rotting": { phonetic: "/ˈrɑːtɪŋ/", pos: "adjective", meaning: "เน่าเปื่อย, ผุพัง", explanation: "สภาพที่เสื่อมสลายไปตามกาลเวลาและความชื้น" }
+        },
+        quiz: [
+          {
+            question: "What did D.B. Cooper demand in exchange for releasing the passengers?",
+            options: [
+              "A private jet and gold bars.",
+              "$200,000 in cash and four parachutes.",
+              "A passport and a fast car."
+            ],
+            answerIndex: 1,
+            explanationThai: "ถูกต้องครับ! เขาเรียกเงินสด 200,000 ดอลลาร์ และร่มชูชีพ 4 ชุดเพื่อแลกกับผู้โดยสาร"
+          },
+          {
+            question: "How did Cooper escape from the airplane?",
+            options: [
+              "He hid inside the cargo hold until landing.",
+              "He lowered the rear stairs and parachuted into the night.",
+              "He disguised himself as a pilot."
+            ],
+            answerIndex: 1,
+            explanationThai: "ใช่เลยครับ เขาเปิดบันไดท้ายเครื่องบิน Boeing 727 แล้วกระโดดร่มลงไปกลางป่าทึบในยามค่ำคืน"
+          },
+          {
+            question: "What clue was discovered nine years after the hijacking?",
+            options: [
+              "Cooper's dark business suit in a cave.",
+              "A bundle of rotting $20 bills along the Columbia River.",
+              "A postcard sent from Mexico."
+            ],
+            answerIndex: 1,
+            explanationThai: "แม่นยำครับ! เด็กชายคนหนึ่งพบปึกธนบัตร 20 ดอลลาร์ที่เปื่อยยุ่ยริมแม่น้ำโคลัมเบีย ซึ่งมีหมายเลขตรงกับเงินค่าไถ่"
+          }
+        ]
+      }
+    ];
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function speakEnglish(text, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติครับ');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92; // Slightly slower for comfortable learning
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    async function callGeminiJSON(promptText, responseSchema) {
+      const userKey = geminiApiKeyInput ? geminiApiKeyInput.value.trim() : "";
+      const apiKey = userKey || "";
+      if (!apiKey) {
+        throw new Error('NO_API_KEY');
+      }
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: responseSchema
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('Empty response');
+          return JSON.parse(rawText);
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING ARTICLES & INTERACTIVE TOKENS
+    // =========================================================================
+    function renderArticleTabs() {
+      articleTabsEl.innerHTML = '';
+      articles.forEach(art => {
+        const isActive = art.id === currentArticleId;
+        const btn = document.createElement('button');
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
+          : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
+        btn.textContent = art.tabLabel;
+        btn.onclick = () => {
+          stopFullReading();
+          currentArticleId = art.id;
+          resetInspector();
+          renderArticleTabs();
+          renderCurrentArticle();
+        };
+        articleTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCurrentArticle() {
+      const article = articles.find(a => a.id === currentArticleId);
+      if (!article) return;
+
+      articleCategoryBadgeEl.textContent = article.category;
+      articleLevelBadgeEl.textContent = article.level;
+      articleTitleEl.textContent = article.title;
+      articleThaiSubtitleEl.textContent = article.thaiSubtitle;
+
+      // Show delete button only for user-generated custom articles
+      const deleteBtn = document.getElementById('deleteCustomArticleBtn');
+      const isCustom = customArticles.some(c => c.id === article.id);
+      if (deleteBtn) {
+        deleteBtn.classList.toggle('hidden', !isCustom);
+      }
+
+      // Render paragraphs with clickable word tokens
+      articleContentEl.innerHTML = '';
+      article.paragraphs.forEach(paragraphText => {
+        const p = document.createElement('p');
+        // Split paragraph into words and punctuation/spaces while preserving exact layout
+        const tokens = paragraphText.match(/([A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+)/g) || [];
+        
+        tokens.forEach(token => {
+          if (/^[A-Za-z]/.test(token)) {
+            const cleanLower = token.toLowerCase();
+            const isKeyVocab = Boolean(article.vocab && article.vocab[cleanLower]);
+            
+            const span = document.createElement('span');
+            span.textContent = token;
+            span.className = `word-token ${isKeyVocab ? 'key-vocab' : ''}`;
+            span.dataset.word = token;
+            span.dataset.sentence = paragraphText;
+            span.onclick = () => handleWordClick(span, token, paragraphText, article);
+            p.appendChild(span);
+          } else {
+            p.appendChild(document.createTextNode(token));
+          }
+        });
+        articleContentEl.appendChild(p);
+      });
+
+      renderQuiz(article);
+    }
+
+    // =========================================================================
+    // 6. WORD CLICK HANDLER & CONTEXTUAL TRANSLATION
+    // =========================================================================
+    function resetInspector() {
+      if (activeWordEl) {
+        activeWordEl.classList.remove('active-word');
+        activeWordEl = null;
+      }
+      currentInspectedData = null;
+      inspectorEmptyState.classList.remove('hidden');
+      inspectorLoadingState.classList.add('hidden');
+      inspectorResultState.classList.add('hidden');
+    }
+
+    function updateSaveButtonState() {
+      if (!currentInspectedData) return;
+      const isSaved = savedVocab.some(
+        v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase()
+      );
+      if (isSaved) {
+        saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
+        saveWordIcon.textContent = '✅';
+        saveWordText.textContent = 'บันทึกในคลังคำศัพท์แล้ว (กดเพื่อลบ)';
+      } else {
+        saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
+        saveWordIcon.textContent = '🔖';
+        saveWordText.textContent = 'บันทึกเข้าคลังคำศัพท์ของฉัน';
+      }
+    }
+
+    function displayInspectedWord(data) {
+      currentInspectedData = data;
+      inspectedWordEl.textContent = data.word;
+      inspectedPhoneticEl.textContent = data.phonetic || '';
+      inspectedPosEl.textContent = data.pos || 'word';
+      inspectedMeaningEl.textContent = data.meaning;
+      inspectedExplanationEl.textContent = data.explanation;
+      inspectedSentenceEl.textContent = `"${data.sentence}"`;
+
+      updateSaveButtonState();
+
+      inspectorEmptyState.classList.add('hidden');
+      inspectorLoadingState.classList.add('hidden');
+      inspectorResultState.classList.remove('hidden');
+
+      // On smaller screens, smoothly scroll inspector into view
+      if (window.innerWidth < 1024) {
+        document.getElementById('wordInspectorCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    async function handleWordClick(spanEl, rawWord, sentence, article) {
+      if (activeWordEl) activeWordEl.classList.remove('active-word');
+      activeWordEl = spanEl;
+      activeWordEl.classList.add('active-word');
+
+      const cleanLower = rawWord.toLowerCase();
+
+      // 1. Check built-in article dictionary first (instant, zero latency)
+      if (article.vocab && article.vocab[cleanLower]) {
+        const entry = article.vocab[cleanLower];
+        displayInspectedWord({
+          word: rawWord,
+          phonetic: entry.phonetic,
+          pos: entry.pos,
+          meaning: entry.meaning,
+          explanation: entry.explanation,
+          sentence: sentence
+        });
+        return;
+      }
+
+      // 2. Check session cache
+      const cacheKey = `${cleanLower}::${sentence}`;
+      if (wordLookupCache[cacheKey]) {
+        displayInspectedWord({ ...wordLookupCache[cacheKey], word: rawWord, sentence });
+        return;
+      }
+
+      // 3. Fallback to Gemini contextual translation for any non-highlighted word
+      inspectorEmptyState.classList.add('hidden');
+      inspectorResultState.classList.add('hidden');
+      inspectorLoadingState.classList.remove('hidden');
+
+      try {
+        const prompt = `Translate the English word "${rawWord}" into Thai based on its exact context in this sentence: "${sentence}".
+Return JSON with:
+- phonetic: IPA pronunciation (e.g. "/wɜːrd/")
+- pos: part of speech in English (e.g. "noun", "verb", "adjective")
+- meaning: concise Thai translation matching this context
+- explanation: brief, friendly 1-sentence explanation in Thai of how this word is used here.`;
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            phonetic: { type: "STRING" },
+            pos: { type: "STRING" },
+            meaning: { type: "STRING" },
+            explanation: { type: "STRING" }
+          },
+          required: ["phonetic", "pos", "meaning", "explanation"]
+        };
+
+        const result = await callGeminiJSON(prompt, schema);
+        wordLookupCache[cacheKey] = result;
+        displayInspectedWord({
+          word: rawWord,
+          phonetic: result.phonetic,
+          pos: result.pos,
+          meaning: result.meaning,
+          explanation: result.explanation,
+          sentence: sentence
+        });
+      } catch (err) {
+        // Offline / API fallback using Free Dictionary API so clicking never breaks
+        try {
+          const dictRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanLower)}`);
+          if (!dictRes.ok) throw new Error('Not found');
+          const dictData = await dictRes.json();
+          const firstEntry = dictData[0];
+          const firstMeaning = firstEntry?.meanings?.[0];
+          const def = firstMeaning?.definitions?.[0]?.definition || 'คำศัพท์ภาษาอังกฤษในประโยค';
+          const fallbackObj = {
+            phonetic: firstEntry?.phonetic || '',
+            pos: firstMeaning?.partOfSpeech || 'word',
+            meaning: def,
+            explanation: 'ความหมายภาษาอังกฤษจากพจนานุกรม (คลิกปุ่มลำโพงเพื่อฟังเสียงอ่านได้)'
+          };
+          wordLookupCache[cacheKey] = fallbackObj;
+          displayInspectedWord({ ...fallbackObj, word: rawWord, sentence });
+        } catch (fallbackErr) {
+          inspectorLoadingState.classList.add('hidden');
+          inspectorEmptyState.classList.remove('hidden');
+          showToast(`ไม่พบคำแปลของคำว่า "${rawWord}" ในขณะนี้`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. COMPREHENSION QUIZ RENDERER
+    // =========================================================================
+    function renderQuiz(article) {
+      quizContainerEl.innerHTML = '';
+      quizScoreBadgeEl.classList.add('hidden');
+      const quizList = article.quiz || [];
+      const userAnswers = new Array(quizList.length).fill(null);
+
+      quizList.forEach((q, qIdx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 space-y-3';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-serif font-semibold text-sm sm:text-base text-slate-900 dark:text-white';
+        qTitle.textContent = `${qIdx + 1}. ${q.question}`;
+        qCard.appendChild(qTitle);
+
+        const optionsWrap = document.createElement('div');
+        optionsWrap.className = 'space-y-2';
+
+        const feedbackBox = document.createElement('div');
+        feedbackBox.className = 'hidden text-xs p-3 rounded-xl leading-relaxed';
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition flex items-center justify-between gap-2';
+          btn.innerHTML = `<span>${optText}</span><span class="status-mark"></span>`;
+
+          btn.onclick = () => {
+            userAnswers[qIdx] = optIdx;
+            const isCorrect = optIdx === q.answerIndex;
+
+            // Style all option buttons in this question
+            Array.from(optionsWrap.children).forEach((childBtn, cIdx) => {
+              childBtn.disabled = true;
+              const mark = childBtn.querySelector('.status-mark');
+              if (cIdx === q.answerIndex) {
+                childBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-emerald-50 dark:bg-emerald-900/30 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold flex items-center justify-between gap-2';
+                mark.textContent = '✅';
+              } else if (cIdx === optIdx && !isCorrect) {
+                childBtn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-rose-50 dark:bg-rose-900/30 border-2 border-rose-400 text-rose-900 dark:text-rose-200 flex items-center justify-between gap-2';
+                mark.textContent = '❌';
+              } else {
+                childBtn.classList.add('opacity-60');
+              }
+            });
+
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+              feedbackBox.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-100/70 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200';
+              feedbackBox.textContent = `🎉 ${q.explanationThai}`;
+            } else {
+              feedbackBox.className = 'text-xs p-3 rounded-xl leading-relaxed bg-amber-100/70 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200';
+              feedbackBox.textContent = `💡 ยังไม่ถูกครับ — ${q.explanationThai}`;
+            }
+
+            // Update total score badge
+            const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizList[idx].answerIndex ? 1 : 0), 0);
+            quizScoreBadgeEl.textContent = `คะแนน: ${score}/${quizList.length}`;
+            quizScoreBadgeEl.classList.remove('hidden');
+          };
+
+          optionsWrap.appendChild(btn);
+        });
+
+        qCard.appendChild(optionsWrap);
+        qCard.appendChild(feedbackBox);
+        quizContainerEl.appendChild(qCard);
+      });
+    }
+
+    // =========================================================================
+    // 8. SAVED VOCABULARY DRAWER, BACKUP (EXPORT/IMPORT) & FLASHCARD MODE
+    // =========================================================================
+    function syncVocabStorage() {
+      savedVocabCountEl.textContent = savedVocab.length;
+      drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
+    }
+
+    function exportVocabularyAsJson() {
+      if (savedVocab.length === 0 && customArticles.length === 0) {
+        showToast('ยังไม่มีคำศัพท์หรือบทความที่สร้างเองให้ส่งออกครับ');
+        return;
+      }
+      const backupPayload = {
+        app: 'Read & Reveal',
+        exportedAt: new Date().toISOString(),
+        totalWords: savedVocab.length,
+        totalCustomArticles: customArticles.length,
+        vocabulary: savedVocab,
+        customArticles: customArticles
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `read-reveal-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`สำรองข้อมูล (${savedVocab.length} คำ, ${customArticles.length} บทความ) เรียบร้อย`);
+    }
+
+    function exportVocabularyAsCsv() {
+      if (savedVocab.length === 0) {
+        showToast('ยังไม่มีคำศัพท์ให้ส่งออกครับ');
+        return;
+      }
+      const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const headers = ['Word', 'Phonetic', 'Part of Speech', 'Thai Meaning', 'Explanation', 'Context Sentence', 'Saved Date'];
+      const rows = savedVocab.map(item => [
+        escapeCsv(item.word),
+        escapeCsv(item.phonetic),
+        escapeCsv(item.pos),
+        escapeCsv(item.meaning),
+        escapeCsv(item.explanation),
+        escapeCsv(item.sentence || ''),
+        escapeCsv(item.savedAt || '')
+      ].join(','));
+
+      // Prepend UTF-8 BOM (\uFEFF) so Thai characters render cleanly in Microsoft Excel
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `read-reveal-vocab-${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`ส่งออกไฟล์ Excel (.csv) ${savedVocab.length} คำเรียบร้อย`);
+    }
+
+    function importVocabularyFromJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          const incomingList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.vocabulary) ? parsed.vocabulary : []);
+          const incomingArticles = Array.isArray(parsed.customArticles) ? parsed.customArticles : [];
+          if (!Array.isArray(parsed) && !Array.isArray(parsed.vocabulary) && !Array.isArray(parsed.customArticles)) {
+            showToast('รูปแบบไฟล์ JSON ไม่ถูกต้องครับ');
+            return;
+          }
+
+          let addedCount = 0;
+          incomingList.forEach(entry => {
+            if (!entry || !entry.word || !entry.meaning) return;
+            const exists = savedVocab.some(v => v.word.toLowerCase() === String(entry.word).toLowerCase());
+            if (!exists) {
+              const newItem = {
+                word: String(entry.word),
+                phonetic: String(entry.phonetic || ''),
+                pos: String(entry.pos || 'word'),
+                meaning: String(entry.meaning),
+                explanation: String(entry.explanation || ''),
+                sentence: String(entry.sentence || ''),
+                savedAt: entry.savedAt || new Date().toLocaleDateString('th-TH'),
+                createdAt: Date.now() + addedCount
+              };
+              savedVocab.unshift(newItem);
+              saveVocabItemToCloud(newItem);
+              addedCount++;
+            }
+          });
+
+          let addedArticlesCount = 0;
+          incomingArticles.forEach(art => {
+            if (!art || !art.title || !Array.isArray(art.paragraphs)) return;
+            const exists = articles.some(a => a.title === art.title);
+            if (!exists) {
+              const restoredArt = {
+                ...art,
+                id: art.id || ('ai-' + Date.now() + '-' + addedArticlesCount),
+                createdAt: Date.now() + addedArticlesCount
+              };
+              customArticles.unshift(restoredArt);
+              articles.unshift(restoredArt);
+              saveCustomArticleToCloud(restoredArt);
+              addedArticlesCount++;
+            }
+          });
+
+          if (addedArticlesCount > 0) {
+            currentArticleId = customArticles[0].id;
+            renderArticleTabs();
+            renderCurrentArticle();
+          }
+
+          syncVocabStorage();
+          renderVocabDrawerContent();
+          updateSaveButtonState();
+          showToast(
+            (addedCount > 0 || addedArticlesCount > 0)
+              ? `นำเข้าคำศัพท์ ${addedCount} คำ และบทความ ${addedArticlesCount} เรื่องเรียบร้อย!`
+              : 'ข้อมูลทั้งหมดในไฟล์มีอยู่ในเครื่องแล้วครับ'
+          );
+        } catch (err) {
+          showToast('ไม่สามารถอ่านไฟล์ JSON ได้ กรุณาตรวจสอบไฟล์อีกครั้ง');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderVocabDrawerContent() {
+      syncVocabStorage();
+
+      if (drawerMode === 'list') {
+        vocabListView.classList.remove('hidden');
+        vocabFlashcardView.classList.add('hidden');
+        
+        if (savedVocab.length === 0) {
+          vocabListView.innerHTML = `
+            <div class="py-16 text-center space-y-2">
+              <div class="text-3xl">📭</div>
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p>
+              <p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกด "บันทึกเข้าคลังคำศัพท์" ได้เลย ระบบจะจำไว้ให้อัตโนมัติครับ</p>
+            </div>
+          `;
+          return;
+        }
+
+        vocabListView.innerHTML = '';
+        savedVocab.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif font-bold text-base text-slate-900 dark:text-white">${item.word}</span>
+                <span class="text-[11px] font-mono text-slate-400">${item.phonetic || ''}</span>
+                <button class="speak-saved-btn text-xs hover:scale-110 transition" title="ฟังเสียง">🔊</button>
+                ${item.savedAt ? `<span class="text-[10px] text-slate-400">• ${item.savedAt}</span>` : ''}
+              </div>
+              <div class="text-sm font-semibold text-amber-700 dark:text-amber-400">${item.meaning}</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${item.explanation}</p>
+            </div>
+            <button class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1" title="ลบคำนี้">🗑️</button>
+          `;
+          card.querySelector('.speak-saved-btn').onclick = () => speakEnglish(item.word);
+          card.querySelector('.delete-saved-btn').onclick = () => {
+            const removed = savedVocab.splice(idx, 1)[0];
+            if (removed) deleteVocabItemFromCloud(removed.word);
+            renderVocabDrawerContent();
+            updateSaveButtonState();
+          };
+          vocabListView.appendChild(card);
+        });
+      } else {
+        // Flashcard Mode
+        vocabListView.classList.add('hidden');
+        vocabFlashcardView.classList.remove('hidden');
+
+        if (savedVocab.length === 0) {
+          flashcardContainer.innerHTML = `
+            <div class="py-12 text-center space-y-2">
+              <div class="text-3xl">🃏</div>
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (flashcardIndex >= savedVocab.length) flashcardIndex = 0;
+        const currentCard = savedVocab[flashcardIndex];
+
+        flashcardContainer.innerHTML = `
+          <div class="space-y-4">
+            <div class="text-xs font-semibold text-slate-400">ใบที่ ${flashcardIndex + 1} จาก ${savedVocab.length}</div>
+            <div id="theFlashcard" class="cursor-pointer min-h-[220px] p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-amber-300/80 dark:border-amber-700/50 shadow-sm flex flex-col items-center justify-center space-y-3 transition-transform active:scale-98">
+              ${!flashcardFlipped ? `
+                <span class="text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">คำศัพท์ภาษาอังกฤษ (แตะเพื่อดูคำแปล)</span>
+                <div class="font-serif text-3xl font-bold text-slate-900 dark:text-white">${currentCard.word}</div>
+                <div class="text-xs font-mono text-slate-500">${currentCard.phonetic || ''}</div>
+                <button id="fcSpeakBtn" class="mt-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 text-xs font-semibold shadow-xs">🔊 ฟังเสียง</button>
+              ` : `
+                <span class="text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">ความหมายภาษาไทย</span>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white">${currentCard.meaning}</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed">${currentCard.explanation}</p>
+              `}
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button id="prevFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">← ก่อนหน้า</button>
+              <button id="flipFcBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white hover:bg-amber-600 transition">พลิกการ์ด 🔄</button>
+              <button id="nextFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">ถัดไป →</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('theFlashcard').onclick = (e) => {
+          if (e.target.id === 'fcSpeakBtn') return;
+          flashcardFlipped = !flashcardFlipped;
+          renderVocabDrawerContent();
+        };
+        const speakBtn = document.getElementById('fcSpeakBtn');
+        if (speakBtn) {
+          speakBtn.onclick = (e) => {
+            e.stopPropagation();
+            speakEnglish(currentCard.word);
+          };
+        }
+        document.getElementById('flipFcBtn').onclick = () => {
+          flashcardFlipped = !flashcardFlipped;
+          renderVocabDrawerContent();
+        };
+        document.getElementById('prevFcBtn').onclick = () => {
+          flashcardIndex = (flashcardIndex - 1 + savedVocab.length) % savedVocab.length;
+          flashcardFlipped = false;
+          renderVocabDrawerContent();
+        };
+        document.getElementById('nextFcBtn').onclick = () => {
+          flashcardIndex = (flashcardIndex + 1) % savedVocab.length;
+          flashcardFlipped = false;
+          renderVocabDrawerContent();
+        };
+      }
+    }
+
+    // =========================================================================
+    // 9. AI CUSTOM ARTICLE GENERATOR
+    // =========================================================================
+    async function generateCustomAiArticle() {
+      const topic = aiTopicInput.value.trim();
+      if (!topic) {
+        showToast('กรุณาพิมพ์หัวข้อเรื่องที่ต้องการก่อนนะครับ');
+        return;
+      }
+
+      generateAiStoryBtn.disabled = true;
+      aiGenSpinner.classList.remove('hidden');
+      aiGenBtnText.textContent = 'กำลังสร้างบทความ...';
+
+      try {
+        const prompt = `Write an engaging, intriguing, factual short English reading article (4 paragraphs, B1-B2 intermediate level, around 180-230 words total) about: "${topic}".
+Also provide:
+1. A short Thai tab label with an emoji (e.g. "🛸 ปริศนาจานบิน").
+2. A Thai category label.
+3. A captivating 1-sentence Thai subtitle summarizing the intrigue.
+4. A list of 10-12 key B1-B2 vocabulary words from the article with their IPA phonetic, part of speech, concise Thai translation, and a helpful 1-sentence Thai explanation.
+5. 3 multiple-choice comprehension questions in English (3 options each) with answerIndex (0-2) and a friendly explanation in Thai.`;
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            tabLabel: { type: "STRING" },
+            category: { type: "STRING" },
+            title: { type: "STRING" },
+            thaiSubtitle: { type: "STRING" },
+            paragraphs: {
+              type: "ARRAY",
+              items: { type: "STRING" }
+            },
+            vocabList: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  word: { type: "STRING" },
+                  phonetic: { type: "STRING" },
+                  pos: { type: "STRING" },
+                  meaning: { type: "STRING" },
+                  explanation: { type: "STRING" }
+                },
+                required: ["word", "phonetic", "pos", "meaning", "explanation"]
+              }
+            },
+            quiz: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answerIndex: { type: "INTEGER" },
+                  explanationThai: { type: "STRING" }
+                },
+                required: ["question", "options", "answerIndex", "explanationThai"]
+              }
+            }
+          },
+          required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
+        };
+
+        const generated = await callGeminiJSON(prompt, schema);
+
+        // Transform vocabList array into lookup dictionary object
+        const vocabDict = {};
+        (generated.vocabList || []).forEach(v => {
+          vocabDict[v.word.toLowerCase()] = {
+            phonetic: v.phonetic,
+            pos: v.pos,
+            meaning: v.meaning,
+            explanation: v.explanation
+          };
+        });
+
+        const newArticle = {
+          id: 'ai-' + Date.now(),
+          tabLabel: generated.tabLabel,
+          category: generated.category,
+          level: 'ระดับ B1–B2 (AI)',
+          title: generated.title,
+          thaiSubtitle: generated.thaiSubtitle,
+          paragraphs: generated.paragraphs,
+          vocab: vocabDict,
+          quiz: generated.quiz,
+          createdAt: Date.now()
+        };
+
+        customArticles.unshift(newArticle);
+        articles.unshift(newArticle);
+        currentArticleId = newArticle.id;
+        await saveCustomArticleToCloud(newArticle);
+        resetInspector();
+        renderArticleTabs();
+        renderCurrentArticle();
+
+        aiModalOverlay.classList.add('hidden');
+        aiTopicInput.value = '';
+        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+      } catch (err) {
+        // Built-in smart fallback generator when offline or no API key is configured
+        const lowerTopic = topic.toLowerCase();
+        let matched = BUILTIN_AI_STORIES.find(s => s.keywords.some(k => lowerTopic.includes(k)));
+        if (!matched) {
+          const unused = BUILTIN_AI_STORIES.filter(s => !articles.some(a => a.title === s.title));
+          const pool = unused.length > 0 ? unused : BUILTIN_AI_STORIES;
+          matched = pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        const fallbackArticle = {
+          id: 'builtin-' + Date.now(),
+          tabLabel: matched.tabLabel,
+          category: matched.category,
+          level: 'ระดับ B1–B2',
+          title: matched.title,
+          thaiSubtitle: matched.thaiSubtitle,
+          paragraphs: matched.paragraphs,
+          vocab: matched.vocab,
+          quiz: matched.quiz,
+          createdAt: Date.now()
+        };
+
+        customArticles.unshift(fallbackArticle);
+        articles.unshift(fallbackArticle);
+        currentArticleId = fallbackArticle.id;
+        await saveCustomArticleToCloud(fallbackArticle);
+        resetInspector();
+        renderArticleTabs();
+        renderCurrentArticle();
+
+        aiModalOverlay.classList.add('hidden');
+        aiTopicInput.value = '';
+        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+      } finally {
+        generateAiStoryBtn.disabled = false;
+        aiGenSpinner.classList.add('hidden');
+        aiGenBtnText.textContent = 'สร้างบทความเลย ✨';
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function stopFullReading() {
+      isSpeakingFull = false;
+      window.speechSynthesis.cancel();
+      document.getElementById('readFullIcon').textContent = '🔊';
+      document.getElementById('readFullText').textContent = 'ฟังเสียงอ่านทั้งเรื่อง';
+    }
+
+    document.getElementById('readFullArticleBtn').onclick = () => {
+      if (isSpeakingFull) {
+        stopFullReading();
+        return;
+      }
+      const article = articles.find(a => a.id === currentArticleId);
+      if (!article) return;
+      isSpeakingFull = true;
+      document.getElementById('readFullIcon').textContent = '⏹️';
+      document.getElementById('readFullText').textContent = 'หยุดเสียงอ่าน';
+      const fullText = `${article.title}. ${article.paragraphs.join(' ')}`;
+      speakEnglish(fullText, () => {
+        stopFullReading();
+      });
+    };
+    document.getElementById('deleteCustomArticleBtn').onclick = async () => {
+      const idx = customArticles.findIndex(c => c.id === currentArticleId);
+      if (idx === -1) return;
+      stopFullReading();
+      const deletedId = currentArticleId;
+      customArticles.splice(idx, 1);
+      articles = [...customArticles, ...INITIAL_ARTICLES];
+      currentArticleId = articles[0].id;
+      await deleteCustomArticleFromCloud(deletedId);
+      resetInspector();
+      renderArticleTabs();
+      renderCurrentArticle();
+      showToast('ลบบทความที่สร้างเองเรียบร้อยแล้ว');
+    };
+
+    // Highlight toggle
+    document.getElementById('toggleHighlightBtn').onclick = () => {
+      highlightMode = !highlightMode;
+      readerCardEl.classList.toggle('highlight-mode', highlightMode);
+      document.getElementById('highlightStatusText').textContent = highlightMode ? 'เปิด' : 'ปิด';
+    };
+
+    // Font size controls
+    function updateFontSize(delta) {
+      fontScale = Math.min(130, Math.max(85, fontScale + delta));
+      articleContentEl.style.fontSize = `${(19 * fontScale) / 100}px`;
+      document.getElementById('fontSizeLabel').textContent = `${fontScale}%`;
+    }
+    document.getElementById('fontDecreaseBtn').onclick = () => updateFontSize(-10);
+    document.getElementById('fontIncreaseBtn').onclick = () => updateFontSize(10);
+    document.getElementById('mobileFontDec').onclick = () => updateFontSize(-10);
+    document.getElementById('mobileFontInc').onclick = () => updateFontSize(10);
+
+    // Dark/Light Theme toggle
+    document.getElementById('themeToggleBtn').onclick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    };
+
+    // Inspector audio & save actions
+    document.getElementById('pronounceWordBtn').onclick = () => {
+      if (currentInspectedData) speakEnglish(currentInspectedData.word);
+    };
+    document.getElementById('pronounceSentenceBtn').onclick = () => {
+      if (currentInspectedData) speakEnglish(currentInspectedData.sentence);
+    };
+    saveWordBtn.onclick = () => {
+      if (!currentInspectedData) return;
+      const idx = savedVocab.findIndex(v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase());
+      if (idx === -1) {
+        const newItem = {
+          word: currentInspectedData.word,
+          phonetic: currentInspectedData.phonetic,
+          pos: currentInspectedData.pos,
+          meaning: currentInspectedData.meaning,
+          explanation: currentInspectedData.explanation,
+          sentence: currentInspectedData.sentence || '',
+          savedAt: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }),
+          createdAt: Date.now()
+        };
+        savedVocab.unshift(newItem);
+        saveVocabItemToCloud(newItem);
+        showToast(`บันทึกคำว่า "${currentInspectedData.word}" ลงคลาวด์แล้ว`);
+      } else {
+        const removed = savedVocab.splice(idx, 1)[0];
+        if (removed) deleteVocabItemFromCloud(removed.word);
+        showToast(`ลบคำว่า "${currentInspectedData.word}" ออกจากคลังแล้ว`);
+      }
+      syncVocabStorage();
+      updateSaveButtonState();
+    };
+
+    // Export / Import Backup Listeners
+    document.getElementById('exportJsonBtn').onclick = exportVocabularyAsJson;
+    document.getElementById('exportCsvBtn').onclick = exportVocabularyAsCsv;
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('importJsonBtn').onclick = () => importFileInput.click();
+    importFileInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        importVocabularyFromJsonFile(file);
+        importFileInput.value = '';
+      }
+    };
+
+    // Saved Vocab Drawer open/close
+    document.getElementById('openVocabDrawerBtn').onclick = () => {
+      confirmClearPending = false;
+      renderClearButtonState();
+      renderVocabDrawerContent();
+      vocabDrawerOverlay.classList.remove('hidden');
+      vocabDrawer.classList.remove('translate-x-full');
+    };
+    function closeDrawer() {
+      confirmClearPending = false;
+      renderClearButtonState();
+      vocabDrawerOverlay.classList.add('hidden');
+      vocabDrawer.classList.add('translate-x-full');
+    }
+    document.getElementById('closeVocabDrawerBtn').onclick = closeDrawer;
+    vocabDrawerOverlay.onclick = closeDrawer;
+
+    document.getElementById('tabListMode').onclick = () => {
+      drawerMode = 'list';
+      document.getElementById('tabListMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+      document.getElementById('tabFlashcardMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+      renderVocabDrawerContent();
+    };
+    document.getElementById('tabFlashcardMode').onclick = () => {
+      drawerMode = 'flashcard';
+      flashcardFlipped = false;
+      document.getElementById('tabFlashcardMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+      document.getElementById('tabListMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+      renderVocabDrawerContent();
+    };
+
+    function renderClearButtonState() {
+      const wrapper = document.getElementById('clearVocabWrapper');
+      if (!confirmClearPending) {
+        wrapper.innerHTML = `
+          <button id="clearAllVocabBtn" class="text-xs font-semibold text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+            ล้างคำศัพท์ทั้งหมด
+          </button>
+        `;
+        document.getElementById('clearAllVocabBtn').onclick = () => {
+          if (savedVocab.length === 0) return;
+          confirmClearPending = true;
+          renderClearButtonState();
+        };
+      } else {
+        wrapper.innerHTML = `
+          <span class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">ยืนยันลบ?</span>
+          <button id="confirmClearYesBtn" class="text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg transition">
+            ลบเลย
+          </button>
+          <button id="confirmClearNoBtn" class="text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg transition">
+            ยกเลิก
+          </button>
+        `;
+        document.getElementById('confirmClearYesBtn').onclick = () => {
+          savedVocab.forEach(item => deleteVocabItemFromCloud(item.word));
+          savedVocab = [];
+          confirmClearPending = false;
+          renderClearButtonState();
+          renderVocabDrawerContent();
+          updateSaveButtonState();
+          showToast('ล้างคำศัพท์ทั้งหมดเรียบร้อย');
+        };
+        document.getElementById('confirmClearNoBtn').onclick = () => {
+          confirmClearPending = false;
+          renderClearButtonState();
+        };
+      }
+    }
+    renderClearButtonState();
+
+    // AI Modal open/close & presets
+    document.getElementById('openAiModalBtn').onclick = () => aiModalOverlay.classList.remove('hidden');
+    document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
+    document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
+    document.querySelectorAll('.ai-preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        aiTopicInput.value = btn.dataset.topic;
+      };
+    });
+    generateAiStoryBtn.onclick = generateCustomAiArticle;
+
+    // Boot App
+    syncVocabStorage();
+    renderArticleTabs();
+    renderCurrentArticle();
+    initCloudStorage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Local secrets / environment files
+.env
+.env.*
+.firebase/
+node_modules/
+.DS_Store
