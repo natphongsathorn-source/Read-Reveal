@@ -10,5 +10,4 @@ export const firebaseConfig = {
 };
 
 // Public Firebase App Check reCAPTCHA Enterprise site key.
-// Replace this placeholder after registering the web app in Firebase App Check.
-export const appCheckSiteKey = "REPLACE_WITH_RECAPTCHA_ENTERPRISE_SITE_KEY";
+export const appCheckSiteKey = "6LdMVEguAAAAAJjvGkGOGQFDoZGWqobmuTAxMXAL";
