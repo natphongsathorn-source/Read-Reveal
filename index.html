@@ -1888,7 +1888,7 @@ Return JSON with:
       aiGenerationProgress.classList.remove('hidden');
       let estimatedProgress = 5;
       const updateProgress = (value, label) => {
-        estimatedProgress = Math.max(estimatedProgress, Math.min(95, value));
+        estimatedProgress = Math.max(estimatedProgress, Math.min(100, value));
         aiProgressBar.style.width = estimatedProgress + '%';
         aiProgressPercent.textContent = estimatedProgress + '%';
         aiProgressLabel.textContent = label;
