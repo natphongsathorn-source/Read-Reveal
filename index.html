@@ -162,14 +162,14 @@
         </button>
 
         <!-- Google Account Sign In -->
-        <button id="googleLoginBtn" type="button" class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วย Google และอนุญาตให้ Read & Reveal ใช้ Gemini ส่วนตัวของคุณ">
+        <button id="googleLoginBtn" type="button" class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วยบัญชี Google">
           <svg aria-hidden="true" viewBox="0 0 48 48" class="w-4 h-4 shrink-0">
             <path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
             <path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.2A20 20 0 0 0 24 44Z"/>
             <path fill="#4CAF50" d="M12.8 27.7a12 12 0 0 1 0-7.4v-5.2H5.9a20 20 0 0 0 0 17.8l6.9-5.2Z"/>
             <path fill="#1976D2" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 15.1l6.9 5.2c1.6-4.7 6-8.2 11.2-8.2Z"/>
           </svg>
-          <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบและเชื่อม Gemini</span>
+          <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบด้วย Google</span>
           <span class="sm:hidden">Google</span>
           <span id="googleLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
         </button>
@@ -199,7 +199,7 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <div id="guestAccessNotice" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
       <strong>โหมดทดลองอ่าน</strong>
-      <p class="mt-1 text-xs leading-relaxed">ขณะยังไม่ได้เข้าสู่ระบบ คุณสามารถอ่านเรื่องแรกได้เท่านั้น หากต้องการเปิดคลังศัพท์ ฟังเสียงอ่าน เลือกเรื่องอื่น หรือสร้างเรื่องด้วย AI กรุณาเข้าสู่ระบบและอนุญาตการเชื่อมต่อ Gemini</p>
+      <p class="mt-1 text-xs leading-relaxed">ขณะยังไม่ได้เข้าสู่ระบบ คุณสามารถอ่านเรื่องแรกได้เท่านั้น หากต้องการเปิดคลังศัพท์ ฟังเสียงอ่าน เลือกเรื่องอื่น หรือสร้างเรื่องด้วย AI กรุณาเข้าสู่ระบบด้วย Google</p>
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
@@ -462,15 +462,6 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
         <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
-      <section class="rounded-2xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/20 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Gemini ส่วนตัวของคุณ</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ใช้ Google Cloud Project ของคุณและโควตาของโปรเจกต์นั้น</p></div>
-          <span id="geminiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่เชื่อมต่อ</span></div>
-        <div class="space-y-1.5"><label for="geminiProjectIdInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Google Cloud Project ID</label>
-          <input id="geminiProjectIdInput" type="text" autocomplete="off" placeholder="เช่น my-learning-project" class="w-full px-3 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">ต้องเปิด Vertex AI API, เปิด Billing และมีสิทธิ์เรียกใช้ Vertex AI ในโปรเจกต์นี้</p></div>
-        <button id="connectGeminiBtn" type="button" class="w-full px-4 py-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">บันทึก Google Cloud Project</button>
-        <p id="geminiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">Access token ใช้ในหน่วยความจำชั่วคราวเท่านั้น ไม่บันทึกลงเครื่องหรือ Firestore ส่วน Project ID จะซิงก์ในบัญชี Read & Reveal</p>
-      </section>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
@@ -497,14 +488,15 @@
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
           <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
       </div>
-      <p class="text-[10px] text-center text-slate-400">ต้องเชื่อม Google Cloud Project ก่อนใช้งาน · เรื่องที่สร้างจะถูกบันทึกในคลังส่วนตัวของคุณ</p>
+      <p class="text-[10px] text-center text-slate-400">ต้องเข้าสู่ระบบด้วย Google ก่อนใช้งาน · Story จะถูกบันทึกในคลังส่วนตัวของคุณ</p>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-functions.js";
     import { firebaseConfig } from "./firebase-config.js";
 
     // =========================================================================
@@ -757,22 +749,23 @@
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'read-reveal-default';
     let db = null;
     let auth = null;
+    let functionsClient = null;
+    let generateStoryRequest = null;
     let currentUser = null;
+
+    function isGoogleSignedIn() {
+      return Boolean(currentUser?.providerData?.some(provider => provider.providerId === 'google.com'));
+    }
 
     async function initCloudStorage() {
       try {
-        // GitHub Pages does not inject __firebase_config; use the project config module.
-        // This is public client config, not a server secret. Secure data with Firestore Rules.
         const fbApp = initializeApp(firebaseConfig);
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
-
-        // Keep the Firebase session in this browser across refreshes and restarts.
+        functionsClient = getFunctions(fbApp, 'asia-southeast1');
+        generateStoryRequest = httpsCallable(functionsClient, 'generateStory');
         await setPersistence(auth, browserLocalPersistence);
 
-        // Wait until Firebase restores its persisted session before deciding
-        // whether an anonymous session is needed. Checking currentUser too early
-        // can create a second anonymous user and race with the Google session.
         let unsubscribeAuth = () => {};
         const restoredUser = await new Promise((resolve) => {
           unsubscribeAuth = onAuthStateChanged(auth, (user) => {
@@ -786,14 +779,12 @@
         });
 
         currentUser = restoredUser || auth.currentUser || null;
+        const signedIn = isGoogleSignedIn();
+        setGuestMode(!signedIn);
         updateGoogleButtonState();
-        setGuestMode(true);
-        if (currentUser?.providerData?.some(p => p.providerId === 'google.com')) {
-          await loadGeminiProjectId();
-          subscribeUserCloudData();
-        }
+        if (signedIn) subscribeUserCloudData();
       } catch (e) {
-        console.error('Cloud storage init fallback:', e);
+        console.error('Cloud storage init error:', e);
         setGuestMode(true);
       }
     }
@@ -802,8 +793,8 @@
       document.body.classList.toggle('guest-mode', Boolean(isGuest));
       const label = document.getElementById('googleLoginText');
       const button = document.getElementById('googleLoginBtn');
-      if (label && !googleSignInInProgress) label.textContent = isGuest ? 'เข้าสู่ระบบและเชื่อม Gemini' : 'เชื่อมต่อ Gemini แล้ว';
-      if (button) button.disabled = Boolean(!isGuest && geminiAccessToken);
+      if (label && !googleSignInInProgress) label.textContent = isGuest ? 'เข้าสู่ระบบด้วย Google' : 'เข้าสู่ระบบแล้ว';
+      if (button) button.disabled = Boolean(!isGuest || googleSignInInProgress);
     }
 
     function subscribeUserCloudData() {
@@ -863,36 +854,27 @@
       const logoutButton = document.getElementById('googleLogoutBtn');
       if (!button || !label) return;
 
-      const isGoogleSignedIn = !!currentUser?.providerData?.some(
-        provider => provider.providerId === 'google.com'
-      );
-
-      const hasGeminiPermission = Boolean(geminiAccessToken);
-      label.textContent = googleSignInInProgress
-        ? 'กำลังเชื่อมต่อ...'
-        : (hasGeminiPermission ? 'เชื่อมต่อ Gemini แล้ว' : 'เข้าสู่ระบบและเชื่อม Gemini');
-      button.title = hasGeminiPermission
-        ? 'บัญชี Google และ Gemini เชื่อมต่อแล้ว'
-        : 'เข้าสู่ระบบด้วย Google และอนุญาตให้ Read & Reveal ใช้ Gemini';
-      button.disabled = hasGeminiPermission || googleSignInInProgress;
+      const signedIn = isGoogleSignedIn();
+      label.textContent = googleSignInInProgress ? 'กำลังเข้าสู่ระบบ...' : (signedIn ? 'เข้าสู่ระบบแล้ว' : 'เข้าสู่ระบบด้วย Google');
+      button.title = signedIn ? 'เข้าสู่ระบบแล้วด้วยบัญชี Google' : 'เข้าสู่ระบบด้วยบัญชี Google';
+      button.disabled = signedIn || googleSignInInProgress;
       button.classList.toggle('opacity-70', button.disabled);
       button.classList.toggle('cursor-not-allowed', button.disabled);
       if (spinner) spinner.classList.toggle('hidden', !googleSignInInProgress);
 
-      // Show the real account name when Google is authenticated.
       if (accountStatus && accountUserName) {
         const displayName = currentUser?.displayName?.trim();
         const email = currentUser?.email?.trim();
         accountUserName.textContent = displayName || email || 'บัญชี Google';
         accountUserName.title = email || displayName || 'บัญชี Google';
-        accountStatus.classList.toggle('hidden', !isGoogleSignedIn);
-        accountStatus.classList.toggle('sm:flex', isGoogleSignedIn);
-        accountStatus.classList.toggle('flex', isGoogleSignedIn);
+        accountStatus.classList.toggle('hidden', !signedIn);
+        accountStatus.classList.toggle('sm:flex', signedIn);
+        accountStatus.classList.toggle('flex', signedIn);
       }
       if (logoutButton) {
-        logoutButton.classList.toggle('hidden', !isGoogleSignedIn);
-        logoutButton.classList.toggle('inline-flex', isGoogleSignedIn);
-        logoutButton.disabled = !isGoogleSignedIn || googleSignInInProgress;
+        logoutButton.classList.toggle('hidden', !signedIn);
+        logoutButton.classList.toggle('inline-flex', signedIn);
+        logoutButton.disabled = !signedIn || googleSignInInProgress;
       }
     }
 
@@ -903,12 +885,9 @@
       try {
         await signOut(auth);
         currentUser = null;
-        showToast('ออกจากระบบเรียบร้อยแล้ว');
-        // Start a fresh anonymous session on reload. Google account data stays
-        // safely stored under its original UID and is not deleted.
-        geminiAccessToken = null;
         setGuestMode(true);
         updateGoogleButtonState();
+        showToast('ออกจากระบบเรียบร้อยแล้ว');
       } catch (error) {
         console.error('Google sign-out error:', error);
         showToast('ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
@@ -917,47 +896,30 @@
     }
 
     async function linkGoogleAccount() {
-      if (googleSignInInProgress || !auth) return;
+      if (googleSignInInProgress || !auth || isGoogleSignedIn()) return;
       googleSignInInProgress = true;
       updateGoogleButtonState();
       const label = document.getElementById('googleLoginText');
-      if (label) label.textContent = 'กำลังขออนุญาต Google...';
+      if (label) label.textContent = 'กำลังเข้าสู่ระบบ...';
       try {
         const provider = new GoogleAuthProvider();
-        provider.addScope('https://www.googleapis.com/auth/cloud-platform');
-        provider.setCustomParameters({ prompt: 'consent select_account' });
-        const isGoogleUser = currentUser?.providerData?.some(p => p.providerId === 'google.com');
-        const result = isGoogleUser
-          ? await reauthenticateWithPopup(currentUser, provider)
-          : await signInWithPopup(auth, provider);
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
         currentUser = result.user;
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        if (!credential?.accessToken) throw new Error('Google ไม่ได้ส่งสิทธิ์ Gemini กลับมา กรุณาตรวจสอบ OAuth consent configuration');
-        geminiAccessToken = credential.accessToken;
-        updateGoogleButtonState();
-        await loadGeminiProjectId();
         subscribeUserCloudData();
         setGuestMode(false);
-        if (!geminiProjectId) {
-          aiModalOverlay.classList.remove('hidden');
-          document.getElementById('geminiHelpText').textContent = 'อนุญาต Google แล้ว ขั้นตอนสุดท้ายคือใส่ Google Cloud Project ID ของคุณหนึ่งครั้ง';
-          showToast('เข้าสู่ระบบและอนุญาต Gemini แล้ว กรุณาระบุ Project ID');
-        } else {
-          setGeminiStatus('เชื่อมต่อแล้ว', true);
-          showToast('เข้าสู่ระบบและเชื่อมต่อ Gemini สำเร็จ');
-        }
+        updateGoogleButtonState();
+        showToast('เข้าสู่ระบบ Google สำเร็จ พร้อมใช้งาน Read & Reveal');
       } catch (error) {
-        console.error('Google + Gemini sign-in error:', error);
-        geminiAccessToken = null;
+        console.error('Google sign-in error:', error);
         setGuestMode(true);
-        if (error.code === 'auth/popup-closed-by-user') showToast('คุณปิดหน้าต่างก่อนอนุญาต ระบบจึงยังอยู่ในโหมดทดลองอ่าน');
+        if (error.code === 'auth/popup-closed-by-user') showToast('คุณปิดหน้าต่างเข้าสู่ระบบก่อนดำเนินการเสร็จ');
         else if (error.code === 'auth/popup-blocked') showToast('เบราว์เซอร์บล็อกหน้าต่าง Google กรุณาอนุญาต Pop-up');
         else if (error.code === 'auth/unauthorized-domain') showToast('โดเมนเว็บไซต์ยังไม่ได้รับอนุญาตใน Firebase Authentication');
-        else showToast(error.message || 'เข้าสู่ระบบหรือเชื่อมต่อ Gemini ไม่สำเร็จ');
+        else showToast(error.message || 'เข้าสู่ระบบ Google ไม่สำเร็จ');
       } finally {
         googleSignInInProgress = false;
         updateGoogleButtonState();
-        if (label && !geminiAccessToken) label.textContent = 'เข้าสู่ระบบและเชื่อม Gemini';
       }
     }
 
@@ -1308,103 +1270,15 @@
     }
 
     // =========================================================================
-    // 4B. PERSONAL GEMINI CONNECTION (Google OAuth + Vertex AI)
+    // 4B. AUTHENTICATED USER ACCESS
+    // Story generation is handled by the authenticated Firebase backend.
     // =========================================================================
-    let geminiAccessToken = null;
-    let geminiProjectId = '';
-
-    function setGeminiStatus(label, connected) {
-      const badge = document.getElementById('geminiStatusBadge');
-      if (!badge) return;
-      badge.textContent = label;
-      badge.className = connected
-        ? 'px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-bold'
-        : 'px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold';
-    }
-
-    async function loadGeminiProjectId() {
-      if (!db || !currentUser) return;
-      try {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'aiConnections', 'gemini');
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          geminiProjectId = snap.data().projectId || '';
-          document.getElementById('geminiProjectIdInput').value = geminiProjectId;
-        }
-      } catch (error) { console.error('Gemini settings load error:', error); }
-      setGeminiStatus(geminiAccessToken ? 'เชื่อมต่อแล้ว' : 'ต้องอนุญาตใหม่', Boolean(geminiAccessToken));
-    }
-
-    async function connectGeminiAccount() {
-      if (!auth || !currentUser?.providerData?.some(p => p.providerId === 'google.com')) {
-        showToast('กรุณาเข้าสู่ระบบด้วย Google ก่อน'); return;
-      }
-      const projectId = document.getElementById('geminiProjectIdInput').value.trim();
-      if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId)) {
-        showToast('กรุณากรอก Google Cloud Project ID ให้ถูกต้อง'); return;
-      }
-      const button = document.getElementById('connectGeminiBtn');
-      button.disabled = true; button.textContent = 'กำลังบันทึกการเชื่อมต่อ...';
-      try {
-        if (!geminiAccessToken) throw new Error('กรุณากดเข้าสู่ระบบและอนุญาต Gemini ใหม่อีกครั้ง');
-        await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'aiConnections', 'gemini'), {
-          projectId, provider: 'vertex-ai', updatedAt: Date.now()
-        }, { merge: true });
-        geminiProjectId = projectId;
-        setGeminiStatus('เชื่อมต่อแล้ว', true);
-        document.getElementById('geminiHelpText').textContent = 'เชื่อมต่อแล้ว Token อยู่ในหน่วยความจำของแท็บนี้เท่านั้น หากรีเฟรชหน้าให้กดเข้าสู่ระบบและอนุญาตใหม่';
-        setGuestMode(false);
-        showToast('ตั้งค่า Gemini ส่วนตัวเรียบร้อยแล้ว');
-      } catch (error) {
-        console.error('Gemini OAuth/config error:', error);
-        showToast(error.message || 'ตั้งค่า Gemini ไม่สำเร็จ');
-        setGeminiStatus('ยังไม่เชื่อมต่อ', false);
-      } finally { button.disabled = false; button.textContent = 'บันทึก Google Cloud Project'; }
-    }
-
     function extractJsonObject(rawText) {
-      const fence = String.fromCharCode(96).repeat(3);
-      let cleaned = String(rawText || '').trim();
-      if (cleaned.startsWith(fence)) {
-        const firstNewline = cleaned.indexOf('\n');
-        const lastFence = cleaned.lastIndexOf(fence);
-        if (firstNewline >= 0 && lastFence > firstNewline) cleaned = cleaned.slice(firstNewline + 1, lastFence).trim();
-      }
+      const cleaned = String(rawText || '').trim();
       const firstBrace = cleaned.indexOf('{');
       const lastBrace = cleaned.lastIndexOf('}');
       if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('Gemini ไม่ได้ส่ง JSON ที่ถูกต้อง');
       return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
-    }
-
-    async function generateGeminiStory(promptText, maxTokens) {
-      if (!geminiAccessToken || !geminiProjectId) throw new Error('กรุณาเชื่อมต่อ Gemini และระบุ Project ID ก่อน');
-      const endpoint = 'https://aiplatform.googleapis.com/v1/projects/' +
-        encodeURIComponent(geminiProjectId) +
-        '/locations/global/publishers/google/models/gemini-3.8-flash:generateContent';
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + geminiAccessToken, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: 'You are an expert English-learning fiction writer and CEFR language teacher. Return only valid JSON.' }] },
-          contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          generationConfig: { temperature: 0.8, topP: 0.9, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
-        })
-      });
-      if (response.status === 401) {
-        geminiAccessToken = null;
-        setGeminiStatus('ต้องเชื่อมต่อใหม่', false);
-        throw new Error('สิทธิ์ Google หมดอายุ กรุณาเชื่อมต่อ Gemini อีกครั้ง');
-      }
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const message = payload?.error?.message || 'Vertex AI request failed';
-        if (response.status === 403) throw new Error('ไม่มีสิทธิ์ใช้ Vertex AI หรือยังไม่ได้เปิด API / Billing: ' + message);
-        if (response.status === 404) throw new Error('ไม่พบ Project ID หรือโมเดล กรุณาตรวจสอบ Google Cloud');
-        throw new Error(message);
-      }
-      const raw = payload?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('');
-      if (!raw) throw new Error('Gemini ไม่ได้ส่งเนื้อหากลับมา');
-      return extractJsonObject(raw);
     }
 
     // =========================================================================
@@ -1420,7 +1294,7 @@
           : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
         btn.textContent = art.tabLabel;
         btn.onclick = () => {
-          if (!geminiAccessToken) return;
+          if (!isGoogleSignedIn()) return;
           stopFullReading();
           currentArticleId = art.id;
           resetInspector();
@@ -1464,7 +1338,7 @@
             span.className = `word-token ${isKeyVocab ? 'key-vocab' : ''}`;
             span.dataset.word = token;
             span.dataset.sentence = paragraphText;
-            span.onclick = () => { if (geminiAccessToken) handleWordClick(span, token, paragraphText, article); };
+            span.onclick = () => { if (isGoogleSignedIn()) handleWordClick(span, token, paragraphText, article); };
             p.appendChild(span);
           } else {
             p.appendChild(document.createTextNode(token));
@@ -1942,36 +1816,28 @@ Return JSON with:
     // 9. AI CUSTOM ARTICLE GENERATOR
     // =========================================================================
     async function generateCustomAiArticle() {
-      if (!geminiAccessToken || !currentUser?.providerData?.some(p => p.providerId === 'google.com')) { showToast('กรุณาเข้าสู่ระบบและอนุญาต Gemini ก่อน'); return; }
-      const topic = aiTopicInput.value.trim(), genre = aiGenreSelect.value;
-      const level = aiLevelSelect.value, length = aiLengthSelect.value;
-      if (!currentUser?.providerData?.some(p => p.providerId === 'google.com')) {
-        showToast('ฟีเจอร์นี้ต้องเข้าสู่ระบบด้วย Google ก่อน'); return;
+      if (!isGoogleSignedIn()) {
+        showToast('กรุณาเข้าสู่ระบบด้วย Google ก่อนสร้าง Story');
+        return;
       }
-      if (!geminiAccessToken || !geminiProjectId) {
-        aiModalOverlay.classList.remove('hidden');
-        showToast('กรุณาเชื่อมต่อ Gemini และระบุ Google Cloud Project ID ก่อน'); return;
+      if (!generateStoryRequest) {
+        showToast('ระบบ AI ยังตั้งค่าไม่เสร็จ กรุณาลองใหม่ภายหลัง');
+        return;
       }
-      const guide = {
-        Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
-        Medium: { words: '500-600', paragraphs: '5-7', tokens: 3000 },
-        Long: { words: '800-900', paragraphs: '7-9', tokens: 3500 }
-      }[length];
+
+      const genre = aiGenreSelect.value;
+      const level = aiLevelSelect.value;
+      const length = aiLengthSelect.value;
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
       aiGenBtnText.textContent = 'Gemini กำลังเขียนเรื่อง...';
       try {
-        const prompt = [
-          'Create an original, engaging English ' + genre + ' story for an English learner.',
-          'CEFR level: ' + level + '. Story length: ' + length + ' (' + guide.words + ' words, ' + guide.paragraphs + ' paragraphs).',
-          'Story idea: ' + (topic || 'Invent a surprising original premise suitable for the genre.'),
-          'A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.',
-          'Write a complete story with a coherent plot and satisfying ending.',
-          'Return valid JSON with keys: tabLabel, category, title, thaiSubtitle, paragraphs, vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).',
-          'Vocabulary must appear in the story and match CEFR ' + level + '. Return JSON only.'
-        ].join('\n');
-        const generated = await generateGeminiStory(prompt, guide.tokens);
-        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
+        const result = await generateStoryRequest({ genre, level, length });
+        const generated = result.data?.story || result.data;
+        if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) {
+          throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
+        }
+
         const vocabDict = {};
         (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach(v => {
           if (v?.word) vocabDict[String(v.word).toLowerCase()] = {
@@ -1981,25 +1847,37 @@ Return JSON with:
         const title = generated.title || 'A New Story';
         const story = {
           id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-          storageType: 'generated', tabLabel: generated.tabLabel || ('📖 ' + title.slice(0, 24)),
-          category: generated.category || genre, level: 'ระดับ ' + level + ' (Gemini)',
-          title, thaiSubtitle: generated.thaiSubtitle || '',
-          paragraphs: generated.paragraphs.map(p => String(p)), vocab: vocabDict,
+          storageType: 'generated',
+          tabLabel: generated.tabLabel || ('📖 ' + title.slice(0, 24)),
+          category: generated.category || genre,
+          level: 'ระดับ ' + level + ' (Gemini)',
+          title,
+          thaiSubtitle: generated.thaiSubtitle || '',
+          paragraphs: generated.paragraphs.map(p => String(p)),
+          vocab: vocabDict,
           quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
-          genre, cefrLevel: level, storyLength: length, storyIdea: topic,
-          aiProvider: 'vertex-ai-gemini-3.8-flash', createdAt: Date.now()
+          genre,
+          cefrLevel: level,
+          storyLength: length,
+          storyIdea: '',
+          aiProvider: 'gemini-backend',
+          createdAt: Date.now()
         };
+
         const saved = await saveGeneratedStoryToCloud(story);
         generatedStories.unshift(story);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = story.id;
-        resetInspector(); renderArticleTabs(); renderCurrentArticle();
+        resetInspector();
+        renderArticleTabs();
+        renderCurrentArticle();
         aiModalOverlay.classList.add('hidden');
-        showToast(saved ? 'สร้าง Story ด้วย Gemini และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
+        showToast(saved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (error) {
         console.error('Gemini story generation error:', error);
-        showToast(error.message || 'สร้าง Story ไม่สำเร็จ');
+        const message = error?.message || 'สร้าง Story ไม่สำเร็จ';
+        showToast(message.includes('functions/') ? 'ระบบสร้าง Story ขัดข้องชั่วคราว กรุณาลองใหม่' : message);
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
@@ -2018,7 +1896,7 @@ Return JSON with:
     }
 
     document.getElementById('readFullArticleBtn').onclick = () => {
-      if (!geminiAccessToken) return;
+      if (!isGoogleSignedIn()) return;
       if (isSpeakingFull) {
         stopFullReading();
         return;
@@ -2130,7 +2008,7 @@ Return JSON with:
 
     // Saved Vocab Drawer open/close
     document.getElementById('openVocabDrawerBtn').onclick = () => {
-      if (!geminiAccessToken) return;
+      if (!isGoogleSignedIn()) return;
       confirmClearPending = false;
       renderClearButtonState();
       renderVocabDrawerContent();
@@ -2212,7 +2090,6 @@ Return JSON with:
       };
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
-    document.getElementById('connectGeminiBtn').addEventListener('click', connectGeminiAccount);
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
