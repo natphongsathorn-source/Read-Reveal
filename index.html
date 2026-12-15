@@ -467,7 +467,7 @@
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
           <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">ลองสร้างอีกครั้ง ✨</span></button>
       </div>
-      <p class="text-[10px] text-center text-slate-400">ไม่ต้องตั้งค่าอะไรเพิ่มเติม · เรื่องที่สร้างจะถูกบันทึกในคลังส่วนตัวของคุณ</p>
+      <p class="text-[10px] text-center text-slate-400">ต้องเชื่อม Google Cloud Project ก่อนใช้งาน · เรื่องที่สร้างจะถูกบันทึกในคลังส่วนตัวของคุณ</p>
     </div>
   </div>
 
@@ -1336,7 +1336,7 @@
       const fence = String.fromCharCode(96).repeat(3);
       let cleaned = String(rawText || '').trim();
       if (cleaned.startsWith(fence)) {
-        const firstNewline = cleaned.indexOf('\\n');
+        const firstNewline = cleaned.indexOf('\n');
         const lastFence = cleaned.lastIndexOf(fence);
         if (firstNewline >= 0 && lastFence > firstNewline) cleaned = cleaned.slice(firstNewline + 1, lastFence).trim();
       }
@@ -1350,7 +1350,7 @@
       if (!geminiAccessToken || !geminiProjectId) throw new Error('กรุณาเชื่อมต่อ Gemini และระบุ Project ID ก่อน');
       const endpoint = 'https://aiplatform.googleapis.com/v1/projects/' +
         encodeURIComponent(geminiProjectId) +
-        '/locations/global/publishers/google/models/gemini-2.5-flash:generateContent';
+        '/locations/global/publishers/google/models/gemini-3.8-flash:generateContent';
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + geminiAccessToken, 'Content-Type': 'application/json' },
@@ -1938,7 +1938,7 @@ Return JSON with:
           'Write a complete story with a coherent plot and satisfying ending.',
           'Return valid JSON with keys: tabLabel, category, title, thaiSubtitle, paragraphs, vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).',
           'Vocabulary must appear in the story and match CEFR ' + level + '. Return JSON only.'
-        ].join('\\n');
+        ].join('\n');
         const generated = await generateGeminiStory(prompt, guide.tokens);
         if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
         const vocabDict = {};
@@ -1956,7 +1956,7 @@ Return JSON with:
           paragraphs: generated.paragraphs.map(p => String(p)), vocab: vocabDict,
           quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
           genre, cefrLevel: level, storyLength: length, storyIdea: topic,
-          aiProvider: 'vertex-ai-gemini-2.5-flash', createdAt: Date.now()
+          aiProvider: 'vertex-ai-gemini-3.8-flash', createdAt: Date.now()
         };
         const saved = await saveGeneratedStoryToCloud(story);
         generatedStories.unshift(story);
