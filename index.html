@@ -458,7 +458,7 @@
   <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
-        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">กำลังสร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
+        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">สร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
         <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
@@ -471,26 +471,32 @@
         <button id="connectGeminiBtn" type="button" class="w-full px-4 py-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">บันทึก Google Cloud Project</button>
         <p id="geminiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">Access token ใช้ในหน่วยความจำชั่วคราวเท่านั้น ไม่บันทึกลงเครื่องหรือ Firestore ส่วน Project ID จะซิงก์ในบัญชี Read & Reveal</p>
       </section>
-      <div class="hidden">
-        <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
-          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="Mystery" selected>Mystery</option><option value="Horror">Horror</option><option value="Science Fiction">Science Fiction</option><option value="Historical Fiction">Historical Fiction</option><option value="Psychological Thriller">Psychological Thriller</option><option value="Adventure">Adventure</option><option value="Fantasy">Fantasy</option><option value="Slice of Life">Slice of Life</option>
-          </select></div>
-        <div class="space-y-1.5"><label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">02 / English Level</label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
           <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option>
-          </select></div>
-        <div class="space-y-1.5 sm:col-span-2"><label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">03 / Story Length</label>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">แนวเรื่อง</label>
+          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Mystery" selected>Mystery · ลึกลับ</option><option value="Horror">Horror · สยองขวัญ</option><option value="Science Fiction">Science Fiction · ไซไฟ</option><option value="Historical Fiction">Historical Fiction · อิงประวัติศาสตร์</option><option value="Psychological Thriller">Psychological Thriller · จิตวิทยาระทึกขวัญ</option><option value="Adventure">Adventure · ผจญภัย</option><option value="Fantasy">Fantasy · แฟนตาซี</option><option value="Slice of Life">Slice of Life · ชีวิตประจำวัน</option><option value="Romance">Romance · โรแมนติก</option><option value="Comedy">Comedy · ตลก</option>
+          </select>
+        </div>
+        <div class="space-y-1.5 sm:col-span-2">
+          <label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ความยาวของเรื่อง</label>
           <select id="aiLengthSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="Short">Short · 250–300 words</option><option value="Medium" selected>Medium · 500–600 words</option><option value="Long">Long · 800–900 words</option>
-          </select></div>
-        <div class="space-y-1.5 sm:col-span-2"><label for="aiTopicInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">04 / Story Idea <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
-          <textarea id="aiTopicInput" rows="3" placeholder="A mysterious letter found in an abandoned library." class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500">A mysterious letter found in an abandoned library.</textarea></div>
+            <option value="Short">สั้น · 250–300 คำ</option><option value="Medium" selected>กลาง · 500–600 คำ</option><option value="Long">ยาว · 800–900 คำ</option>
+          </select>
+        </div>
+        <input id="aiTopicInput" type="hidden" value="" />
+      </div>
       </div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
         <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
-          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">ลองสร้างอีกครั้ง ✨</span></button>
+          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
       </div>
       <p class="text-[10px] text-center text-slate-400">ต้องเชื่อม Google Cloud Project ก่อนใช้งาน · เรื่องที่สร้างจะถูกบันทึกในคลังส่วนตัวของคุณ</p>
     </div>
@@ -2198,7 +2204,6 @@ Return JSON with:
     // AI Modal open/close & presets
     document.getElementById('openAiModalBtn').onclick = () => {
       aiModalOverlay.classList.remove('hidden');
-      if (geminiAccessToken && geminiProjectId) generateCustomAiArticle();
     };
     document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
     document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
