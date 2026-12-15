@@ -120,6 +120,12 @@
           <span id="savedVocabCount" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold rounded-full bg-amber-500 text-white">0</span>
         </button>
 
+        <!-- Google Account Linking -->
+        <button id="googleLoginBtn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition shadow-sm whitespace-nowrap" title="เชื่อมบัญชี Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์">
+          <span>G</span>
+          <span id="googleLoginText" class="hidden sm:inline">เชื่อม Google</span>
+        </button>
+
         <!-- Dark Mode Toggle -->
         <button id="themeToggleBtn" title="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           <span id="themeIcon">🌙</span>
@@ -434,7 +440,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, linkWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
@@ -698,13 +704,18 @@
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        // Reuse an existing session. In particular, do not replace a Google-linked
+        // account with a new anonymous user on every page load.
+        if (!auth.currentUser) {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
         }
         currentUser = auth.currentUser;
         if (!currentUser) return;
+        updateGoogleButtonState();
 
         // Subscribe to user's private custom AI articles
         const articlesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles');
@@ -745,6 +756,63 @@
         });
       } catch (e) {
         console.error('Cloud storage init fallback:', e);
+      }
+    }
+
+    function updateGoogleButtonState() {
+      const button = document.getElementById('googleLoginBtn');
+      const label = document.getElementById('googleLoginText');
+      if (!button || !label) return;
+
+      const isGoogleLinked = !!currentUser?.providerData?.some(
+        provider => provider.providerId === 'google.com'
+      );
+
+      label.textContent = isGoogleLinked ? '✓ Google' : 'เชื่อม Google';
+      button.title = isGoogleLinked
+        ? 'บัญชี Google เชื่อมต่อแล้ว'
+        : 'เชื่อมบัญชี Google เพื่อใช้คลังศัพท์ข้ามอุปกรณ์';
+      button.disabled = isGoogleLinked;
+      button.classList.toggle('opacity-60', isGoogleLinked);
+      button.classList.toggle('cursor-not-allowed', isGoogleLinked);
+    }
+
+    async function linkGoogleAccount() {
+      if (!auth?.currentUser) {
+        showToast('ระบบบัญชียังเริ่มต้นไม่เสร็จ กรุณาลองใหม่');
+        return;
+      }
+
+      currentUser = auth.currentUser;
+      const alreadyLinked = currentUser.providerData.some(
+        provider => provider.providerId === 'google.com'
+      );
+      if (alreadyLinked) {
+        updateGoogleButtonState();
+        showToast('บัญชี Google เชื่อมต่ออยู่แล้ว');
+        return;
+      }
+
+      const button = document.getElementById('googleLoginBtn');
+      if (button) button.disabled = true;
+
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await linkWithPopup(currentUser, provider);
+        currentUser = result.user;
+        updateGoogleButtonState();
+        showToast('เชื่อมบัญชี Google สำเร็จ! คลังศัพท์เดิมยังอยู่ครบ');
+      } catch (error) {
+        console.error('Google account linking error:', error);
+        if (error.code === 'auth/credential-already-in-use' ||
+            error.code === 'auth/account-exists-with-different-credential') {
+          showToast('บัญชี Google นี้ถูกใช้กับบัญชีอื่นแล้ว ยังไม่ได้รวมข้อมูล');
+        } else if (error.code === 'auth/popup-closed-by-user') {
+          showToast('ปิดหน้าต่าง Google ก่อนเชื่อมบัญชีเสร็จ');
+        } else {
+          showToast('เชื่อม Google ไม่สำเร็จ กรุณาลองอีกครั้ง');
+        }
+        updateGoogleButtonState();
       }
     }
 
@@ -1944,6 +2012,9 @@ Also provide:
       };
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
+
+    // Google account linking keeps the current anonymous UID and its Firestore data.
+    document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
 
     // Boot App
     syncVocabStorage();
