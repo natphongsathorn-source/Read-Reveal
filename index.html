@@ -444,7 +444,7 @@
           <input id="geminiProjectIdInput" type="text" autocomplete="off" placeholder="เช่น my-learning-project" class="w-full px-3 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
           <p class="text-[10px] text-slate-500 dark:text-slate-400">ต้องเปิด Vertex AI API, เปิด Billing และมีสิทธิ์เรียกใช้ Vertex AI ในโปรเจกต์นี้</p></div>
         <button id="connectGeminiBtn" type="button" class="w-full px-4 py-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">เชื่อมต่อ Gemini ด้วย Google</button>
-        <p id="geminiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">Access token อยู่ชั่วคราวในแท็บนี้ ส่วน Project ID จะซิงก์ในบัญชี Read & Reveal ของคุณ</p>
+        <p id="geminiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">Access token ใช้ในหน่วยความจำชั่วคราวเท่านั้น ไม่บันทึกลงเครื่องหรือ Firestore ส่วน Project ID จะซิงก์ในบัญชี Read & Reveal</p>
       </section>
       <div class="hidden">
         <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
@@ -1294,7 +1294,6 @@
           geminiProjectId = snap.data().projectId || '';
           document.getElementById('geminiProjectIdInput').value = geminiProjectId;
         }
-        geminiAccessToken = sessionStorage.getItem('rr_gemini_token_' + currentUser.uid);
       } catch (error) { console.error('Gemini settings load error:', error); }
       setGeminiStatus(geminiAccessToken ? 'เชื่อมต่อแล้ว' : 'ต้องเชื่อมต่อใหม่', Boolean(geminiAccessToken));
     }
@@ -1317,13 +1316,12 @@
         const credential = GoogleAuthProvider.credentialFromResult(result);
         if (!credential?.accessToken) throw new Error('Google ไม่ได้ส่ง Access Token กลับมา ตรวจสอบ OAuth consent configuration');
         geminiAccessToken = credential.accessToken;
-        sessionStorage.setItem('rr_gemini_token_' + currentUser.uid, geminiAccessToken);
         await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'aiConnections', 'gemini'), {
           projectId, provider: 'vertex-ai', updatedAt: Date.now()
         }, { merge: true });
         geminiProjectId = projectId;
         setGeminiStatus('เชื่อมต่อแล้ว', true);
-        document.getElementById('geminiHelpText').textContent = 'เชื่อมต่อแล้ว หากสิทธิ์หมดอายุให้กดเชื่อมต่อใหม่';
+        document.getElementById('geminiHelpText').textContent = 'เชื่อมต่อแล้ว Token อยู่ในหน่วยความจำของแท็บนี้เท่านั้น หากรีเฟรชหน้าให้เชื่อมต่อใหม่';
         showToast('เชื่อมต่อ Gemini สำเร็จ');
       } catch (error) {
         console.error('Gemini OAuth error:', error);
@@ -1362,7 +1360,6 @@
       });
       if (response.status === 401) {
         geminiAccessToken = null;
-        sessionStorage.removeItem('rr_gemini_token_' + currentUser.uid);
         setGeminiStatus('ต้องเชื่อมต่อใหม่', false);
         throw new Error('สิทธิ์ Google หมดอายุ กรุณาเชื่อมต่อ Gemini อีกครั้ง');
       }
