@@ -1256,41 +1256,10 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    async function callGeminiJSON(promptText, responseSchema) {
-      // Gemini lookup is intentionally disabled in the no-API version.
-      const apiKey = "";
-      if (!apiKey) {
-        throw new Error('NO_API_KEY');
-      }
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: responseSchema
-        }
-      };
-
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const result = await response.json();
-          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) throw new Error('Empty response');
-          return JSON.parse(rawText);
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise(res => setTimeout(res, delays[attempt]));
-        }
-      }
+    async function callGeminiJSON() {
+      // Word lookup uses the public dictionary fallback when no external AI service is configured.
+      throw new Error('NO_EXTERNAL_AI_CONFIGURED');
     }
-
 
     // =========================================================================
     // 4B. LOCAL AI ENGINE (WebLLM / WebGPU)
