@@ -122,6 +122,7 @@
     body.guest-mode .word-token { cursor:text; pointer-events:none; }
     #guestAccessNotice { display:none; }
     body.guest-mode #guestAccessNotice { display:block; }
+    body.guest-mode #learningDashboard { display:none !important; }
   </style>
 </head>
 <body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
@@ -219,6 +220,17 @@
       <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
         <!-- Populated dynamically -->
       </div>
+    </section>
+
+    <section id="learningDashboard" class="mb-6 rounded-3xl border border-indigo-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500 dark:text-indigo-300">YOUR LEARNING SNAPSHOT</p><h2 class="text-base font-bold text-slate-900 dark:text-white mt-1">เส้นทางการเรียนรู้ของคุณ</h2></div><div class="text-xs text-slate-500 dark:text-slate-400">🔥 <strong id="learningStreakStat">0</strong> วันต่อเนื่อง</div></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/25 p-3"><div class="text-[10px] text-amber-700 dark:text-amber-300">คำศัพท์ของฉัน</div><div id="learningWordsStat" class="text-2xl font-bold text-amber-900 dark:text-amber-100 tabular-nums">0</div></div>
+        <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/25 p-3"><div class="text-[10px] text-rose-700 dark:text-rose-300">ถึงเวลาทบทวน</div><div id="learningDueStat" class="text-2xl font-bold text-rose-900 dark:text-rose-100 tabular-nums">0</div></div>
+        <div class="rounded-2xl bg-sky-50 dark:bg-sky-950/25 p-3"><div class="text-[10px] text-sky-700 dark:text-sky-300">เปิดอ่านเรื่อง</div><div id="learningReadsStat" class="text-2xl font-bold text-sky-900 dark:text-sky-100 tabular-nums">0</div></div>
+        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/25 p-3"><div class="text-[10px] text-emerald-700 dark:text-emerald-300">ความแม่นยำ Quiz</div><div id="learningAccuracyStat" class="text-2xl font-bold text-emerald-900 dark:text-emerald-100 tabular-nums">—</div></div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4"><button id="openSmartReviewBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">🧠 ทบทวนคำศัพท์ <span id="reviewDueButtonCount" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20">0</span></button><button id="openLearningProgressBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">📈 ดูพัฒนาการ</button></div>
     </section>
 
     <!-- Two-Column Workspace: Left = Reader, Right = Instant Vocab Inspector -->
@@ -423,6 +435,11 @@
       </button>
     </div>
 
+    <div id="vocabBankTools" class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <input id="vocabSearchInput" type="search" placeholder="ค้นหาคำศัพท์หรือความหมาย..." class="w-full min-w-0 px-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      <select id="vocabFilterSelect" class="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="all">คำศัพท์ทั้งหมด</option><option value="due">ถึงเวลาทบทวน</option><option value="learning">กำลังเรียนรู้</option><option value="mastered">จำได้คล่องแล้ว</option></select>
+    </div>
+
     <!-- Drawer Body -->
     <div class="flex-1 overflow-y-auto p-5">
       <!-- List View -->
@@ -486,6 +503,7 @@
           <textarea id="aiCustomPrompt" rows="3" maxlength="800" placeholder="เช่น A student discovers a hidden room beneath an old library. Make the atmosphere mysterious, with an unexpected twist..." class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
           <p class="text-[10px] text-slate-400">บอกตัวละคร ฉาก เหตุการณ์ หรือบรรยากาศที่อยากได้ สูงสุด 800 ตัวอักษร</p>
         </div>
+        <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" checked class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">ระบบจะเลือกคำที่คุณบันทึกไว้ โดยเฉพาะคำที่ถึงเวลาทบทวน แล้วนำกลับมาใช้ในบริบทใหม่เพื่อช่วยให้จำได้ดีขึ้น</p></div>
         <input id="aiTopicInput" type="hidden" value="" />
       </div>
       <div id="aiGenerationProgress" class="hidden rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-4 space-y-2" role="status" aria-live="polite">
@@ -508,10 +526,26 @@
     </div>
   </div>
 
+  <div id="learningProgressOverlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">LEARNING ANALYTICS</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">พัฒนาการของฉัน</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สรุปกิจกรรมจากการอ่าน การทำ Quiz และการทบทวนคำศัพท์</p></div><button id="closeLearningProgressBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/30"><div class="text-[10px] text-sky-700 dark:text-sky-300">กิจกรรมอ่าน</div><div id="progressTotalReads" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30"><div class="text-[10px] text-indigo-700 dark:text-indigo-300">ทบทวนแล้ว</div><div id="progressTotalReviews" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30"><div class="text-[10px] text-emerald-700 dark:text-emerald-300">Quiz ที่ทำ</div><div id="progressTotalQuizzes" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30"><div class="text-[10px] text-amber-700 dark:text-amber-300">Story ที่สร้าง</div><div id="progressTotalStories" class="text-2xl font-bold tabular-nums">0</div></div></div>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4"><div class="flex items-center justify-between gap-2 mb-3"><h3 class="text-sm font-bold">กิจกรรม 7 วันล่าสุด</h3><span class="text-[10px] text-slate-400">อ่าน + Quiz + ทบทวน</span></div><div id="learningWeeklyChart" class="grid grid-cols-7 gap-2 items-end min-h-32"></div></div>
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-800 dark:text-white">หมายเหตุ:</strong> ตัวเลขนี้สะท้อนกิจกรรมที่ระบบบันทึกไว้ในบัญชีนี้ ไม่ใช่ผลสอบวัดระดับ CEFR อย่างเป็นทางการ</div>
+    </div>
+  </div>
+  <div id="smartReviewOverlay" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-violet-500">SMART REVIEW</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">ทบทวนคำศัพท์</h2><p id="reviewProgressLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เตรียมคำศัพท์ของคุณ...</p></div><button id="closeSmartReviewBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button></div>
+      <div id="reviewEmptyState" class="hidden py-10 text-center space-y-3"><div class="text-4xl">🌱</div><p id="reviewEmptyText" class="text-sm font-semibold text-slate-800 dark:text-white">ยังไม่มีคำศัพท์ที่ถึงเวลาทบทวน</p><p class="text-xs text-slate-500 dark:text-slate-400">บันทึกคำศัพท์จากบทอ่าน แล้วกลับมาทบทวนได้ที่นี่</p><button id="reviewAllWordsBtn" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">ฝึกคำศัพท์ทั้งหมดตอนนี้</button></div>
+      <div id="reviewCardPanel" class="space-y-4"><div class="rounded-3xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/70 p-6 sm:p-8 text-center min-h-56 flex flex-col items-center justify-center gap-3"><span class="text-[10px] font-bold tracking-wider uppercase text-violet-500">คำศัพท์ภาษาอังกฤษ</span><div id="reviewWord" class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">word</div><div class="flex items-center gap-2"><span id="reviewPhonetic" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span><button id="reviewSpeakBtn" type="button" class="text-sm" title="ฟังเสียงอ่าน">🔊</button></div><div id="reviewAnswerPanel" class="hidden w-full border-t border-violet-200 dark:border-slate-700 pt-4 mt-2 space-y-2"><div id="reviewMeaning" class="text-lg font-bold text-emerald-700 dark:text-emerald-300"></div><p id="reviewExplanation" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p><p id="reviewSentence" class="text-[11px] italic text-slate-500 dark:text-slate-400"></p></div></div><button id="reviewRevealBtn" type="button" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">แสดงความหมาย</button><div id="reviewRatings" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"><button type="button" data-rating="again" class="review-rating-btn px-2 py-3 rounded-xl bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-xs font-bold">อีกครั้ง<br><span class="text-[10px] font-normal">10 นาที</span></button><button type="button" data-rating="hard" class="review-rating-btn px-2 py-3 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold">ยาก<br><span class="text-[10px] font-normal">ประมาณ 1 วัน</span></button><button type="button" data-rating="good" class="review-rating-btn px-2 py-3 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">จำได้<br><span class="text-[10px] font-normal">ตามรอบที่คำนวณ</span></button><button type="button" data-rating="easy" class="review-rating-btn px-2 py-3 rounded-xl bg-sky-100 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200 text-xs font-bold">ง่ายมาก<br><span class="text-[10px] font-normal">เว้นช่วงนานขึ้น</span></button></div></div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app-check.js";
     import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-ai.js";
     import { firebaseConfig, appCheckSiteKey } from "./firebase-config.js";
@@ -867,6 +901,7 @@
           });
           loadedVocab.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           savedVocab = loadedVocab;
+          renderLearningDashboard();
           savedVocabCountEl.textContent = savedVocab.length;
           drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
           updateSaveButtonState();
@@ -875,6 +910,15 @@
           }
         }, (err) => {
           console.error('Vocab sync error:', err);
+        });
+        const activityCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'learningActivity');
+        onSnapshot(activityCol, (snapshot) => {
+          learningActivity = [];
+          snapshot.forEach((docSnap) => learningActivity.push({ dateKey: docSnap.id, ...docSnap.data() }));
+          learningActivity.sort((a, b) => String(a.dateKey).localeCompare(String(b.dateKey)));
+          renderLearningDashboard();
+        }, (err) => {
+          console.error('Learning activity sync error:', err);
         });
     }
 
@@ -1024,8 +1068,10 @@
         const safeId = item.word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
         await setDoc(ref, item);
+        return true;
       } catch (e) {
         console.error('Save vocab error:', e);
+        return false;
       }
     }
 
@@ -1048,6 +1094,12 @@
     let highlightMode = true;
     let fontScale = 100; // percentage
     let savedVocab = [];
+    let learningActivity = [];
+    let reviewQueue = [];
+    let reviewSessionTotal = 0;
+    let reviewSessionDone = 0;
+    let vocabSearchTerm = '';
+    let vocabFilter = 'all';
     let currentInspectedData = null;
     let activeWordEl = null;
     let isSpeakingFull = false;
@@ -1089,6 +1141,11 @@
     const vocabFlashcardView = document.getElementById('vocabFlashcardView');
     const flashcardContainer = document.getElementById('flashcardContainer');
     const drawerTotalText = document.getElementById('drawerTotalText');
+    const vocabBankTools = document.getElementById('vocabBankTools');
+    const vocabSearchInput = document.getElementById('vocabSearchInput');
+    const vocabFilterSelect = document.getElementById('vocabFilterSelect');
+    const learningProgressOverlay = document.getElementById('learningProgressOverlay');
+    const smartReviewOverlay = document.getElementById('smartReviewOverlay');
 
     // AI Modal elements
     const aiModalOverlay = document.getElementById('aiModalOverlay');
@@ -1391,6 +1448,7 @@
         btn.onclick = () => {
           if (!isGoogleSignedIn()) return;
           stopFullReading();
+          if (currentArticleId !== art.id) recordLearningActivity({ reads: 1 });
           currentArticleId = art.id;
           resetInspector();
           renderArticleTabs();
@@ -1591,6 +1649,7 @@ Return JSON with:
       quizScoreBadgeEl.classList.add('hidden');
       const quizList = article.quiz || [];
       const userAnswers = new Array(quizList.length).fill(null);
+      let quizActivityRecorded = false;
 
       quizList.forEach((q, qIdx) => {
         const qCard = document.createElement('div');
@@ -1644,6 +1703,10 @@ Return JSON with:
             const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizList[idx].answerIndex ? 1 : 0), 0);
             quizScoreBadgeEl.textContent = `คะแนน: ${score}/${quizList.length}`;
             quizScoreBadgeEl.classList.remove('hidden');
+            if (!quizActivityRecorded && userAnswers.every(answer => answer !== null)) {
+              quizActivityRecorded = true;
+              recordLearningActivity({ quizAttempts: 1, quizCorrect: score, quizQuestions: quizList.length });
+            }
           };
 
           optionsWrap.appendChild(btn);
@@ -1660,7 +1723,229 @@ Return JSON with:
     // =========================================================================
     function syncVocabStorage() {
       savedVocabCountEl.textContent = savedVocab.length;
-      drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
+      drawerTotalText.textContent = 'ทั้งหมด ' + savedVocab.length + ' คำ';
+      renderLearningDashboard();
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
+    }
+
+    function getVocabDueAt(item) {
+      if (item && item.nextReviewAt != null && Number.isFinite(Number(item.nextReviewAt))) return Number(item.nextReviewAt);
+      return Number(item && item.createdAt || 0);
+    }
+
+    function getVocabStatus(item) {
+      const due = getVocabDueAt(item) <= Date.now();
+      const repetitions = Number(item && item.reviewRepetitions || 0);
+      if (due) return item && item.lastReviewedAt ? 'due' : 'new';
+      if (repetitions >= 4) return 'mastered';
+      return 'learning';
+    }
+
+    function getVocabStatusLabel(item) {
+      const status = getVocabStatus(item);
+      return status === 'due' ? 'ถึงเวลาทบทวน' : status === 'new' ? 'คำใหม่' : status === 'mastered' ? 'จำได้คล่อง' : 'กำลังเรียน';
+    }
+
+    function getDueVocab() {
+      return savedVocab.filter(item => getVocabDueAt(item) <= Date.now()).sort((a, b) => getVocabDueAt(a) - getVocabDueAt(b));
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+    }
+
+    function recordLearningActivity(metrics) {
+      if (!db || !currentUser || !metrics || typeof metrics !== 'object') return;
+      const dateKey = getLocalDateKey();
+      const payload = { dateKey: dateKey, updatedAt: Date.now() };
+      ['reads', 'quizAttempts', 'quizCorrect', 'quizQuestions', 'reviews', 'storiesCreated'].forEach(key => {
+        const amount = Number(metrics[key] || 0);
+        if (amount > 0) payload[key] = increment(amount);
+      });
+      if (Object.keys(payload).length <= 2) return;
+      const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'learningActivity', dateKey);
+      setDoc(ref, payload, { merge: true }).catch(error => console.error('Learning activity save error:', error));
+    }
+
+    function getLearningTotals() {
+      return learningActivity.reduce((totals, day) => {
+        ['reads', 'quizAttempts', 'quizCorrect', 'quizQuestions', 'reviews', 'storiesCreated'].forEach(key => {
+          totals[key] += Number(day[key] || 0);
+        });
+        return totals;
+      }, { reads: 0, quizAttempts: 0, quizCorrect: 0, quizQuestions: 0, reviews: 0, storiesCreated: 0 });
+    }
+
+    function getLearningStreak() {
+      const activeDays = new Set(learningActivity.filter(day =>
+        Number(day.reads || 0) + Number(day.quizAttempts || 0) + Number(day.reviews || 0) + Number(day.storiesCreated || 0) > 0
+      ).map(day => day.dateKey));
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+      const todayKey = getLocalDateKey(today);
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      let offset = activeDays.has(todayKey) ? 0 : 1;
+      if (offset === 1 && !activeDays.has(getLocalDateKey(yesterday))) return 0;
+      let streak = 0;
+      while (offset < 366) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - offset);
+        if (!activeDays.has(getLocalDateKey(date))) break;
+        streak++;
+        offset++;
+      }
+      return streak;
+    }
+
+    function renderLearningDashboard() {
+      const totals = getLearningTotals();
+      const dueCount = getDueVocab().length;
+      const values = {
+        learningWordsStat: savedVocab.length,
+        learningDueStat: dueCount,
+        learningReadsStat: totals.reads,
+        learningAccuracyStat: totals.quizQuestions ? Math.round(totals.quizCorrect / totals.quizQuestions * 100) + '%' : '—',
+        learningStreakStat: getLearningStreak(),
+        reviewDueButtonCount: dueCount
+      };
+      Object.keys(values).forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = String(values[id]);
+      });
+    }
+
+    function renderLearningProgress() {
+      const totals = getLearningTotals();
+      const values = { progressTotalReads: totals.reads, progressTotalReviews: totals.reviews, progressTotalQuizzes: totals.quizAttempts, progressTotalStories: totals.storiesCreated };
+      Object.keys(values).forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = String(values[id]);
+      });
+      const chart = document.getElementById('learningWeeklyChart');
+      if (!chart) return;
+      const days = [];
+      for (let offset = 6; offset >= 0; offset--) {
+        const date = new Date();
+        date.setHours(12, 0, 0, 0);
+        date.setDate(date.getDate() - offset);
+        const record = learningActivity.find(day => day.dateKey === getLocalDateKey(date)) || {};
+        const count = Number(record.reads || 0) + Number(record.quizAttempts || 0) + Number(record.reviews || 0);
+        days.push({ label: date.toLocaleDateString('th-TH', { weekday: 'short' }), count: count });
+      }
+      const maxValue = Math.max(1, ...days.map(day => day.count));
+      chart.innerHTML = days.map(day => {
+        const height = day.count ? Math.max(8, Math.round(day.count / maxValue * 100)) : 4;
+        return '<div class="flex h-28 flex-col items-center justify-end gap-1 min-w-0"><div class="text-[10px] text-slate-500 tabular-nums">' + day.count + '</div><div class="w-full max-w-8 rounded-t-lg bg-indigo-500/80" style="height:' + height + '%"></div><div class="text-[10px] text-slate-400">' + day.label + '</div></div>';
+      }).join('');
+    }
+
+    function openLearningProgress() {
+      renderLearningProgress();
+      learningProgressOverlay.classList.remove('hidden');
+      learningProgressOverlay.classList.add('flex');
+    }
+
+    function closeLearningProgress() {
+      learningProgressOverlay.classList.add('hidden');
+      learningProgressOverlay.classList.remove('flex');
+    }
+
+    function renderSmartReviewCard() {
+      document.querySelectorAll('.review-rating-btn').forEach(button => { button.disabled = false; });
+      const emptyState = document.getElementById('reviewEmptyState');
+      const cardPanel = document.getElementById('reviewCardPanel');
+      const allWordsButton = document.getElementById('reviewAllWordsBtn');
+      const progressLabel = document.getElementById('reviewProgressLabel');
+      if (!reviewQueue.length) {
+        cardPanel.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        const completed = reviewSessionTotal > 0 && reviewSessionDone >= reviewSessionTotal;
+        document.getElementById('reviewEmptyText').textContent = completed ? 'ทบทวนครบแล้ว ยอดเยี่ยมมาก!' : savedVocab.length ? 'วันนี้ยังไม่มีคำที่ถึงเวลาทบทวน' : 'คลังคำศัพท์ยังว่างอยู่';
+        allWordsButton.classList.toggle('hidden', completed || savedVocab.length === 0);
+        progressLabel.textContent = completed ? 'จบเซสชันแล้ว' : 'ยังไม่มีคำศัพท์ที่ถึงกำหนด';
+        return;
+      }
+      emptyState.classList.add('hidden');
+      cardPanel.classList.remove('hidden');
+      const item = reviewQueue[0];
+      document.getElementById('reviewWord').textContent = item.word || '';
+      document.getElementById('reviewPhonetic').textContent = item.phonetic || '';
+      document.getElementById('reviewMeaning').textContent = item.meaning || '';
+      document.getElementById('reviewExplanation').textContent = item.explanation || '';
+      document.getElementById('reviewSentence').textContent = item.sentence ? 'บริบท: ' + item.sentence : '';
+      document.getElementById('reviewAnswerPanel').classList.add('hidden');
+      document.getElementById('reviewRevealBtn').classList.remove('hidden');
+      document.getElementById('reviewRatings').classList.add('hidden');
+      progressLabel.textContent = 'คำที่ ' + (reviewSessionDone + 1) + ' / ' + reviewSessionTotal;
+    }
+
+    function openSmartReview() {
+      reviewQueue = getDueVocab();
+      reviewSessionTotal = reviewQueue.length;
+      reviewSessionDone = 0;
+      document.getElementById('reviewAllWordsBtn').classList.add('hidden');
+      renderSmartReviewCard();
+      smartReviewOverlay.classList.remove('hidden');
+      smartReviewOverlay.classList.add('flex');
+    }
+
+    function closeSmartReview() {
+      smartReviewOverlay.classList.add('hidden');
+      smartReviewOverlay.classList.remove('flex');
+      renderLearningDashboard();
+    }
+
+    async function applyReviewRating(rating) {
+      const current = reviewQueue[0];
+      if (!current) return;
+      document.querySelectorAll('.review-rating-btn').forEach(button => { button.disabled = true; });
+      const index = savedVocab.findIndex(item => String(item.word).toLowerCase() === String(current.word).toLowerCase());
+      if (index < 0) {
+        reviewQueue.shift();
+        reviewSessionDone += 1;
+        renderSmartReviewCard();
+        return;
+      }
+      const item = savedVocab[index];
+      const now = Date.now();
+      const previousInterval = Math.max(0, Number(item.reviewIntervalDays || 0));
+      let repetitions = Number(item.reviewRepetitions || 0);
+      let ease = Math.max(1.3, Number(item.reviewEase || 2.5));
+      let intervalDays = 1;
+      if (rating === 'again') {
+        repetitions = 0;
+        intervalDays = 10 / 1440;
+      } else if (rating === 'hard') {
+        intervalDays = Math.max(1, Math.round((previousInterval || 1) * 1.2));
+        repetitions += 1;
+        ease = Math.max(1.3, ease - 0.15);
+      } else if (rating === 'easy') {
+        intervalDays = repetitions === 0 ? 3 : Math.max(3, Math.round((previousInterval || 1) * (ease + 0.3)));
+        repetitions += 1;
+        ease = Math.min(3.2, ease + 0.15);
+      } else {
+        intervalDays = repetitions === 0 ? 1 : repetitions === 1 ? 3 : Math.max(1, Math.round((previousInterval || 1) * ease));
+        repetitions += 1;
+      }
+      const updatedItem = { ...item, reviewIntervalDays: intervalDays, reviewRepetitions: repetitions, reviewEase: ease, reviewCount: Number(item.reviewCount || 0) + 1, lastReviewedAt: now, nextReviewAt: now + intervalDays * 24 * 60 * 60 * 1000 };
+      const saved = await saveVocabItemToCloud(updatedItem);
+      if (!saved) {
+        showToast('บันทึกตารางทบทวนไม่สำเร็จ กรุณาลองอีกครั้ง');
+        renderSmartReviewCard();
+        return;
+      }
+      savedVocab[index] = updatedItem;
+      reviewQueue.shift();
+      reviewSessionDone += 1;
+      recordLearningActivity({ reviews: 1 });
+      syncVocabStorage();
+      renderVocabDrawerContent();
+      updateSaveButtonState();
+      renderSmartReviewCard();
     }
 
     function exportVocabularyAsJson() {
@@ -1747,7 +2032,13 @@ Return JSON with:
                 explanation: String(entry.explanation || ''),
                 sentence: String(entry.sentence || ''),
                 savedAt: entry.savedAt || new Date().toLocaleDateString('th-TH'),
-                createdAt: Date.now() + addedCount
+                createdAt: Date.now() + addedCount,
+                reviewIntervalDays: Number(entry.reviewIntervalDays || 0),
+                reviewRepetitions: Number(entry.reviewRepetitions || 0),
+                reviewEase: Number(entry.reviewEase || 2.5),
+                reviewCount: Number(entry.reviewCount || 0),
+                nextReviewAt: Number(entry.nextReviewAt || Date.now()),
+                lastReviewedAt: entry.lastReviewedAt || null
               };
               savedVocab.unshift(newItem);
               saveVocabItemToCloud(newItem);
@@ -1795,42 +2086,37 @@ Return JSON with:
 
     function renderVocabDrawerContent() {
       syncVocabStorage();
-
+      if (vocabBankTools) vocabBankTools.classList.toggle('hidden', drawerMode !== 'list');
       if (drawerMode === 'list') {
         vocabListView.classList.remove('hidden');
         vocabFlashcardView.classList.add('hidden');
-        
         if (savedVocab.length === 0) {
-          vocabListView.innerHTML = `
-            <div class="py-16 text-center space-y-2">
-              <div class="text-3xl">📭</div>
-              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p>
-              <p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกด "บันทึกเข้าคลังคำศัพท์" ได้เลย ระบบจะจำไว้ให้อัตโนมัติครับ</p>
-            </div>
-          `;
+          vocabListView.innerHTML = '<div class="py-16 text-center space-y-2"><div class="text-3xl">📭</div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p><p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกดบันทึกเข้าคลัง คำศัพท์จะถูกเก็บไว้ในบัญชีของคุณ</p></div>';
           return;
         }
-
+        const term = String(vocabSearchTerm || '').trim().toLowerCase();
+        let filteredVocab = savedVocab.filter(item => {
+          const matchesSearch = !term || [item.word, item.meaning, item.explanation, item.pos].some(value => String(value || '').toLowerCase().includes(term));
+          const status = getVocabStatus(item);
+          const matchesFilter = vocabFilter === 'all' || (vocabFilter === 'due' && (status === 'due' || status === 'new')) || (vocabFilter === 'learning' && status === 'learning') || (vocabFilter === 'mastered' && status === 'mastered');
+          return matchesSearch && matchesFilter;
+        });
+        filteredVocab.sort((a, b) => getVocabDueAt(a) - getVocabDueAt(b));
+        if (!filteredVocab.length) {
+          vocabListView.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl">🔎</div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ไม่พบคำศัพท์ที่ตรงกับตัวกรอง</p><p class="text-xs text-slate-500">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูนะ</p></div>';
+          return;
+        }
         vocabListView.innerHTML = '';
-        savedVocab.forEach((item, idx) => {
+        filteredVocab.forEach(item => {
+          const status = getVocabStatus(item);
+          const statusClass = status === 'due' || status === 'new' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : status === 'mastered' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300';
           const card = document.createElement('div');
           card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-start justify-between gap-3';
-          card.innerHTML = `
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-serif font-bold text-base text-slate-900 dark:text-white">${item.word}</span>
-                <span class="text-[11px] font-mono text-slate-400">${item.phonetic || ''}</span>
-                <button class="speak-saved-btn text-xs hover:scale-110 transition" title="ฟังเสียง">🔊</button>
-                ${item.savedAt ? `<span class="text-[10px] text-slate-400">• ${item.savedAt}</span>` : ''}
-              </div>
-              <div class="text-sm font-semibold text-amber-700 dark:text-amber-400">${item.meaning}</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${item.explanation}</p>
-            </div>
-            <button class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1" title="ลบคำนี้">🗑️</button>
-          `;
+          card.innerHTML = '<div class="min-w-0 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-serif font-bold text-base text-slate-900 dark:text-white">' + escapeHtml(item.word) + '</span><span class="text-[11px] font-mono text-slate-400">' + escapeHtml(item.phonetic || '') + '</span><button class="speak-saved-btn text-xs" title="ฟังเสียง">🔊</button>' + (item.savedAt ? '<span class="text-[10px] text-slate-400">• ' + escapeHtml(item.savedAt) + '</span>' : '') + '</div><span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold ' + statusClass + '">' + getVocabStatusLabel(item) + '</span><div class="text-sm font-semibold text-amber-700 dark:text-amber-400">' + escapeHtml(item.meaning) + '</div><p class="text-xs text-slate-500 dark:text-slate-400">' + escapeHtml(item.explanation || '') + '</p></div><button class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1 shrink-0" title="ลบคำนี้">🗑️</button>';
           card.querySelector('.speak-saved-btn').onclick = () => speakEnglish(item.word);
           card.querySelector('.delete-saved-btn').onclick = () => {
-            const removed = savedVocab.splice(idx, 1)[0];
+            const index = savedVocab.findIndex(entry => String(entry.word).toLowerCase() === String(item.word).toLowerCase());
+            const removed = index >= 0 ? savedVocab.splice(index, 1)[0] : null;
             if (removed) deleteVocabItemFromCloud(removed.word);
             renderVocabDrawerContent();
             updateSaveButtonState();
@@ -1838,72 +2124,27 @@ Return JSON with:
           vocabListView.appendChild(card);
         });
       } else {
-        // Flashcard Mode
         vocabListView.classList.add('hidden');
         vocabFlashcardView.classList.remove('hidden');
-
         if (savedVocab.length === 0) {
-          flashcardContainer.innerHTML = `
-            <div class="py-12 text-center space-y-2">
-              <div class="text-3xl">🃏</div>
-              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p>
-            </div>
-          `;
+          flashcardContainer.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl">🃏</div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p></div>';
           return;
         }
-
         if (flashcardIndex >= savedVocab.length) flashcardIndex = 0;
         const currentCard = savedVocab[flashcardIndex];
-
-        flashcardContainer.innerHTML = `
-          <div class="space-y-4">
-            <div class="text-xs font-semibold text-slate-400">ใบที่ ${flashcardIndex + 1} จาก ${savedVocab.length}</div>
-            <div id="theFlashcard" class="cursor-pointer min-h-[220px] p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-amber-300/80 dark:border-amber-700/50 shadow-sm flex flex-col items-center justify-center space-y-3 transition-transform active:scale-98">
-              ${!flashcardFlipped ? `
-                <span class="text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">คำศัพท์ภาษาอังกฤษ (แตะเพื่อดูคำแปล)</span>
-                <div class="font-serif text-3xl font-bold text-slate-900 dark:text-white">${currentCard.word}</div>
-                <div class="text-xs font-mono text-slate-500">${currentCard.phonetic || ''}</div>
-                <button id="fcSpeakBtn" class="mt-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 text-xs font-semibold shadow-xs">🔊 ฟังเสียง</button>
-              ` : `
-                <span class="text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">ความหมายภาษาไทย</span>
-                <div class="text-2xl font-bold text-slate-900 dark:text-white">${currentCard.meaning}</div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed">${currentCard.explanation}</p>
-              `}
-            </div>
-            <div class="flex items-center justify-center gap-3">
-              <button id="prevFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">← ก่อนหน้า</button>
-              <button id="flipFcBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white hover:bg-amber-600 transition">พลิกการ์ด 🔄</button>
-              <button id="nextFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">ถัดไป →</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById('theFlashcard').onclick = (e) => {
-          if (e.target.id === 'fcSpeakBtn') return;
+        flashcardContainer.innerHTML = '<div class="space-y-4"><div class="text-xs font-semibold text-slate-400">ใบที่ ' + (flashcardIndex + 1) + ' จาก ' + savedVocab.length + '</div><div id="theFlashcard" class="cursor-pointer min-h-[220px] p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-amber-300/80 dark:border-amber-700/50 shadow-sm flex flex-col items-center justify-center space-y-3 transition-transform active:scale-98">' +
+          (!flashcardFlipped ? '<span class="text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">คำศัพท์ภาษาอังกฤษ (แตะเพื่อดูคำแปล)</span><div class="font-serif text-3xl font-bold text-slate-900 dark:text-white">' + escapeHtml(currentCard.word) + '</div><div class="text-xs font-mono text-slate-500">' + escapeHtml(currentCard.phonetic || '') + '</div><button id="fcSpeakBtn" class="mt-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 text-xs font-semibold shadow-xs">🔊 ฟังเสียง</button>' : '<span class="text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">ความหมายภาษาไทย</span><div class="text-2xl font-bold text-slate-900 dark:text-white">' + escapeHtml(currentCard.meaning) + '</div><p class="text-xs text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed">' + escapeHtml(currentCard.explanation || '') + '</p>') +
+          '</div><div class="flex items-center justify-center gap-3"><button id="prevFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">← ก่อนหน้า</button><button id="flipFcBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white hover:bg-amber-600 transition">พลิกการ์ด 🔄</button><button id="nextFcBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">ถัดไป →</button></div></div>';
+        document.getElementById('theFlashcard').onclick = event => {
+          if (event.target.id === 'fcSpeakBtn') return;
           flashcardFlipped = !flashcardFlipped;
           renderVocabDrawerContent();
         };
         const speakBtn = document.getElementById('fcSpeakBtn');
-        if (speakBtn) {
-          speakBtn.onclick = (e) => {
-            e.stopPropagation();
-            speakEnglish(currentCard.word);
-          };
-        }
-        document.getElementById('flipFcBtn').onclick = () => {
-          flashcardFlipped = !flashcardFlipped;
-          renderVocabDrawerContent();
-        };
-        document.getElementById('prevFcBtn').onclick = () => {
-          flashcardIndex = (flashcardIndex - 1 + savedVocab.length) % savedVocab.length;
-          flashcardFlipped = false;
-          renderVocabDrawerContent();
-        };
-        document.getElementById('nextFcBtn').onclick = () => {
-          flashcardIndex = (flashcardIndex + 1) % savedVocab.length;
-          flashcardFlipped = false;
-          renderVocabDrawerContent();
-        };
+        if (speakBtn) speakBtn.onclick = event => { event.stopPropagation(); speakEnglish(currentCard.word); };
+        document.getElementById('flipFcBtn').onclick = () => { flashcardFlipped = !flashcardFlipped; renderVocabDrawerContent(); };
+        document.getElementById('prevFcBtn').onclick = () => { flashcardIndex = (flashcardIndex - 1 + savedVocab.length) % savedVocab.length; flashcardFlipped = false; renderVocabDrawerContent(); };
+        document.getElementById('nextFcBtn').onclick = () => { flashcardIndex = (flashcardIndex + 1) % savedVocab.length; flashcardFlipped = false; renderVocabDrawerContent(); };
       }
     }
 
@@ -1924,6 +2165,18 @@ Return JSON with:
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
       const customPrompt = (aiCustomPrompt?.value || '').trim().slice(0, 800);
+      const personalizeStory = Boolean(document.getElementById('aiPersonalizeToggle')?.checked);
+      const profileVocab = [];
+      if (personalizeStory) {
+        const seenProfileWords = new Set();
+        [...getDueVocab(), ...savedVocab].forEach(item => {
+          const key = String(item.word || '').toLowerCase();
+          if (key && !seenProfileWords.has(key) && profileVocab.length < 6) {
+            seenProfileWords.add(key);
+            profileVocab.push(item);
+          }
+        });
+      }
       const aiGenerationError = document.getElementById('aiGenerationError');
       aiGenerationError.classList.add('hidden');
       aiGenerationError.textContent = '';
@@ -1954,6 +2207,9 @@ Return JSON with:
           "Create an original, engaging English " + genre + " story for an English learner.",
           "CEFR level: " + level + ". Story length: " + length + " (" + wordGuide[length] + " words, " + paragraphGuide[length] + " paragraphs).",
           customPrompt ? "Learner's optional creative brief: " + customPrompt + ". Use it as story guidance while preserving the selected genre, CEFR level, length, JSON structure, and learning goals." : "Invent a surprising original premise suitable for the genre. Do not ask the learner for a story idea.",
+          personalizeStory && profileVocab.length
+            ? "PERSONAL VOCABULARY TO REINFORCE: " + profileVocab.map(item => item.word + " (Thai meaning: " + item.meaning + ")").join("; ") + ". Naturally include 3-5 of these terms in the story where they fit, and include those terms in vocabList with accurate explanations. Do not force words that do not fit the plot."
+            : personalizeStory ? "The learner's saved vocabulary bank is empty. Keep the vocabulary progression suitable for the selected CEFR level." : "Do not use any personal vocabulary profile; follow only the selected story settings.",
           "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
           "Write a complete story with a coherent plot and satisfying ending.",
           "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
@@ -2015,6 +2271,10 @@ Return JSON with:
             phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || ''
           };
         });
+        const generatedWordSet = new Set((generated.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []));
+        const usedProfileWords = profileVocab
+          .filter(item => generatedWordSet.has(String(item.word || '').toLowerCase()))
+          .map(item => item.word);
         const title = generated.title || 'A New Story';
         const story = {
           id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -2031,11 +2291,14 @@ Return JSON with:
           cefrLevel: level,
           storyLength: length,
           storyIdea: customPrompt,
+          learningProfileApplied: personalizeStory,
+          reinforcedWords: usedProfileWords,
           aiProvider: 'gemini-backend',
           createdAt: Date.now()
         };
 
         const saved = await saveGeneratedStoryToCloud(story);
+        recordLearningActivity({ storiesCreated: 1, reads: 1 });
         updateProgress(100, 'เรียบร้อย! กำลังเปิด Story ของคุณ...');
         generatedStories.unshift(story);
         customArticles = [...generatedStories, ...userCustomArticles];
@@ -2172,7 +2435,13 @@ Return JSON with:
           explanation: currentInspectedData.explanation,
           sentence: currentInspectedData.sentence || '',
           savedAt: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }),
-          createdAt: Date.now()
+          createdAt: Date.now(),
+          reviewIntervalDays: 0,
+          reviewRepetitions: 0,
+          reviewEase: 2.5,
+          reviewCount: 0,
+          nextReviewAt: Date.now(),
+          lastReviewedAt: null
         };
         savedVocab.unshift(newItem);
         saveVocabItemToCloud(newItem);
@@ -2270,6 +2539,28 @@ Return JSON with:
       }
     }
     renderClearButtonState();
+
+    if (vocabSearchInput) vocabSearchInput.addEventListener('input', () => { vocabSearchTerm = vocabSearchInput.value || ''; renderVocabDrawerContent(); });
+    if (vocabFilterSelect) vocabFilterSelect.addEventListener('change', () => { vocabFilter = vocabFilterSelect.value || 'all'; renderVocabDrawerContent(); });
+    document.getElementById('openLearningProgressBtn').onclick = openLearningProgress;
+    document.getElementById('closeLearningProgressBtn').onclick = closeLearningProgress;
+    learningProgressOverlay.addEventListener('click', event => { if (event.target === learningProgressOverlay) closeLearningProgress(); });
+    document.getElementById('openSmartReviewBtn').onclick = openSmartReview;
+    document.getElementById('closeSmartReviewBtn').onclick = closeSmartReview;
+    smartReviewOverlay.addEventListener('click', event => { if (event.target === smartReviewOverlay) closeSmartReview(); });
+    document.getElementById('reviewRevealBtn').onclick = () => {
+      document.getElementById('reviewAnswerPanel').classList.remove('hidden');
+      document.getElementById('reviewRevealBtn').classList.add('hidden');
+      document.getElementById('reviewRatings').classList.remove('hidden');
+    };
+    document.getElementById('reviewSpeakBtn').onclick = () => { const item = reviewQueue[0]; if (item) speakEnglish(item.word); };
+    document.querySelectorAll('.review-rating-btn').forEach(button => { button.onclick = () => applyReviewRating(button.dataset.rating); });
+    document.getElementById('reviewAllWordsBtn').onclick = () => {
+      reviewQueue = [...savedVocab].sort((a, b) => getVocabDueAt(a) - getVocabDueAt(b));
+      reviewSessionTotal = reviewQueue.length;
+      reviewSessionDone = 0;
+      renderSmartReviewCard();
+    };
 
     // AI Modal open/close & presets
     document.getElementById('openAiModalBtn').onclick = () => {
