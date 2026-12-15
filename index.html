@@ -436,6 +436,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
 
     // =========================================================================
     // 1. CURATED ENGAGING ARTICLES & VOCABULARY DICTIONARIES
@@ -691,8 +692,8 @@
 
     async function initCloudStorage() {
       try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
+        // GitHub Pages does not inject __firebase_config; use the project config module.
+        // This is public client config, not a server secret. Secure data with Firestore Rules.
         const fbApp = initializeApp(firebaseConfig);
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
