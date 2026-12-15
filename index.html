@@ -753,23 +753,28 @@
         if (!currentUser) throw new Error('Firebase authentication did not return a user.');
         updateGoogleButtonState();
 
-        // Subscribe to user's private custom AI articles
+        // Subscribe to user-created articles. These remain separate from AI-generated stories.
         const articlesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles');
         onSnapshot(articlesCol, (snapshot) => {
-          const loaded = [];
+          userCustomArticles = [];
           snapshot.forEach((docSnap) => {
-            loaded.push({ id: docSnap.id, ...docSnap.data() });
+            userCustomArticles.push({ id: docSnap.id, ...docSnap.data(), storageType: 'custom' });
           });
-          loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          customArticles = loaded;
-          articles = [...customArticles, ...INITIAL_ARTICLES];
-          if (!articles.some(a => a.id === currentArticleId)) {
-            currentArticleId = articles[0].id;
-          }
-          renderArticleTabs();
-          renderCurrentArticle();
+          refreshPersonalArticles();
         }, (err) => {
-          console.error('Articles sync error:', err);
+          console.error('Custom articles sync error:', err);
+        });
+
+        // Subscribe to this user's private AI-generated stories only.
+        const generatedStoriesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories');
+        onSnapshot(generatedStoriesCol, (snapshot) => {
+          generatedStories = [];
+          snapshot.forEach((docSnap) => {
+            generatedStories.push({ id: docSnap.id, ...docSnap.data(), storageType: 'generated' });
+          });
+          refreshPersonalArticles();
+        }, (err) => {
+          console.error('Generated stories sync error:', err);
         });
 
         // Subscribe to user's private saved vocabulary
@@ -910,7 +915,25 @@
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleObj.id);
         await setDoc(ref, articleObj);
       } catch (e) {
+        console.error('Save custom article error:', e);
         showToast('บันทึกบทความขึ้นคลาวด์ไม่สำเร็จ กรุณาลองใหม่ครับ');
+      }
+    }
+
+    async function saveGeneratedStoryToCloud(story) {
+      if (!db || !currentUser) {
+        showToast('ระบบบัญชียังไม่พร้อม จึงยังบันทึก Story ไม่ได้');
+        return false;
+      }
+      try {
+        // UID-scoped path ensures each account can only access its own stories.
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories', story.id);
+        await setDoc(ref, { ...story, ownerUid: currentUser.uid, storageType: 'generated' });
+        return true;
+      } catch (e) {
+        console.error('Save generated story error:', e);
+        showToast('บันทึก Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
+        return false;
       }
     }
 
@@ -922,6 +945,28 @@
       } catch (e) {
         showToast('ลบบทความจากคลาวด์ไม่สำเร็จ');
       }
+    }
+
+    async function deleteGeneratedStoryFromCloud(storyId) {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories', storyId);
+        await deleteDoc(ref);
+      } catch (e) {
+        console.error('Delete generated story error:', e);
+        showToast('ลบ Story จากคลาวด์ไม่สำเร็จ');
+      }
+    }
+
+    function refreshPersonalArticles() {
+      customArticles = [...generatedStories, ...userCustomArticles]
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      articles = [...customArticles, ...INITIAL_ARTICLES];
+      if (!articles.some(a => a.id === currentArticleId)) {
+        currentArticleId = articles[0].id;
+      }
+      renderArticleTabs();
+      renderCurrentArticle();
     }
 
     async function saveVocabItemToCloud(item) {
@@ -946,6 +991,8 @@
       }
     }
 
+    let userCustomArticles = [];
+    let generatedStories = [];
     let customArticles = [];
     let articles = [...INITIAL_ARTICLES];
     let currentArticleId = articles[0].id;
@@ -1268,11 +1315,11 @@
       articleTitleEl.textContent = article.title;
       articleThaiSubtitleEl.textContent = article.thaiSubtitle;
 
-      // Show delete button only for user-generated custom articles
+      // Both custom articles and AI stories belong to the signed-in user's private library.
       const deleteBtn = document.getElementById('deleteCustomArticleBtn');
-      const isCustom = customArticles.some(c => c.id === article.id);
+      const isPersonal = customArticles.some(c => c.id === article.id);
       if (deleteBtn) {
-        deleteBtn.classList.toggle('hidden', !isCustom);
+        deleteBtn.classList.toggle('hidden', !isPersonal);
       }
 
       // Render paragraphs with clickable word tokens
@@ -1845,7 +1892,8 @@ Also provide:
         });
 
         const newArticle = {
-          id: 'ai-' + Date.now(),
+          id: 'story-' + Date.now(),
+          storageType: 'generated',
           tabLabel: generated.tabLabel,
           category: generated.category,
           level: 'ระดับ B1–B2 (AI)',
@@ -1857,17 +1905,18 @@ Also provide:
           createdAt: Date.now()
         };
 
-        customArticles.unshift(newArticle);
-        articles.unshift(newArticle);
+        generatedStories.unshift(newArticle);
+        customArticles = [...generatedStories, ...userCustomArticles];
+        articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = newArticle.id;
-        await saveCustomArticleToCloud(newArticle);
+        const storySaved = await saveGeneratedStoryToCloud(newArticle);
         resetInspector();
         renderArticleTabs();
         renderCurrentArticle();
 
         aiModalOverlay.classList.add('hidden');
         aiTopicInput.value = '';
-        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
       } catch (err) {
         // Built-in smart fallback generator when offline or no API key is configured
         const lowerTopic = topic.toLowerCase();
@@ -1879,7 +1928,8 @@ Also provide:
         }
 
         const fallbackArticle = {
-          id: 'builtin-' + Date.now(),
+          id: 'story-' + Date.now(),
+          storageType: 'generated',
           tabLabel: matched.tabLabel,
           category: matched.category,
           level: 'ระดับ B1–B2',
@@ -1891,17 +1941,18 @@ Also provide:
           createdAt: Date.now()
         };
 
-        customArticles.unshift(fallbackArticle);
-        articles.unshift(fallbackArticle);
+        generatedStories.unshift(fallbackArticle);
+        customArticles = [...generatedStories, ...userCustomArticles];
+        articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = fallbackArticle.id;
-        await saveCustomArticleToCloud(fallbackArticle);
+        const storySaved = await saveGeneratedStoryToCloud(fallbackArticle);
         resetInspector();
         renderArticleTabs();
         renderCurrentArticle();
 
         aiModalOverlay.classList.add('hidden');
         aiTopicInput.value = '';
-        showToast('สร้างและบันทึกบทความเรื่องใหม่บนคลาวด์เรียบร้อยแล้ว!');
+        showToast(storySaved ? 'สร้าง Story และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ยังซิงก์คลาวด์ไม่สำเร็จ');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
@@ -1938,11 +1989,19 @@ Also provide:
       const idx = customArticles.findIndex(c => c.id === currentArticleId);
       if (idx === -1) return;
       stopFullReading();
+      const deletedArticle = customArticles[idx];
       const deletedId = currentArticleId;
-      customArticles.splice(idx, 1);
+      if (deletedArticle.storageType === 'generated') {
+        generatedStories = generatedStories.filter(story => story.id !== deletedId);
+        await deleteGeneratedStoryFromCloud(deletedId);
+      } else {
+        userCustomArticles = userCustomArticles.filter(article => article.id !== deletedId);
+        await deleteCustomArticleFromCloud(deletedId);
+      }
+      customArticles = [...generatedStories, ...userCustomArticles]
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       articles = [...customArticles, ...INITIAL_ARTICLES];
       currentArticleId = articles[0].id;
-      await deleteCustomArticleFromCloud(deletedId);
       resetInspector();
       renderArticleTabs();
       renderCurrentArticle();
