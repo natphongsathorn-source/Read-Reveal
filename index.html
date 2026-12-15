@@ -1932,12 +1932,16 @@ Return JSON with:
         repetitions += 1;
       }
       const updatedItem = { ...item, reviewIntervalDays: intervalDays, reviewRepetitions: repetitions, reviewEase: ease, reviewCount: Number(item.reviewCount || 0) + 1, lastReviewedAt: now, nextReviewAt: now + intervalDays * 24 * 60 * 60 * 1000 };
+      const saved = await saveVocabItemToCloud(updatedItem);
+      if (!saved) {
+        showToast('บันทึกตารางทบทวนไม่สำเร็จ กรุณาลองอีกครั้ง');
+        renderSmartReviewCard();
+        return;
+      }
       savedVocab[index] = updatedItem;
       reviewQueue.shift();
       reviewSessionDone += 1;
       recordLearningActivity({ reviews: 1 });
-      const saved = await saveVocabItemToCloud(updatedItem);
-      if (!saved) showToast('บันทึกตารางทบทวนไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ');
       syncVocabStorage();
       renderVocabDrawerContent();
       updateSaveButtonState();
@@ -2267,6 +2271,10 @@ Return JSON with:
             phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || ''
           };
         });
+        const generatedWordSet = new Set((generated.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []));
+        const usedProfileWords = profileVocab
+          .filter(item => generatedWordSet.has(String(item.word || '').toLowerCase()))
+          .map(item => item.word);
         const title = generated.title || 'A New Story';
         const story = {
           id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -2284,7 +2292,7 @@ Return JSON with:
           storyLength: length,
           storyIdea: customPrompt,
           learningProfileApplied: personalizeStory,
-          reinforcedWords: profileVocab.map(item => item.word),
+          reinforcedWords: usedProfileWords,
           aiProvider: 'gemini-backend',
           createdAt: Date.now()
         };
