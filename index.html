@@ -132,6 +132,19 @@
           <span id="googleLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
         </button>
 
+        <!-- Signed-in account status -->
+        <div id="accountStatus" class="hidden items-center gap-2 px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-100 dark:border-slate-700 max-w-[170px] sm:max-w-[220px]" title="บัญชีที่กำลังใช้งาน">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200 text-xs font-bold shrink-0">✓</span>
+          <div class="min-w-0 leading-tight">
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">เข้าสู่ระบบด้วย</div>
+            <div id="accountUserName" class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">Google</div>
+          </div>
+        </div>
+        <button id="googleLogoutBtn" type="button" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition whitespace-nowrap" title="ออกจากระบบ Google">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>ออกจากระบบ</span>
+        </button>
+
         <!-- Dark Mode Toggle -->
         <button id="themeToggleBtn" title="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           <span id="themeIcon">🌙</span>
@@ -446,7 +459,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
@@ -788,6 +801,9 @@
       const button = document.getElementById('googleLoginBtn');
       const label = document.getElementById('googleLoginText');
       const spinner = document.getElementById('googleLoginSpinner');
+      const accountStatus = document.getElementById('accountStatus');
+      const accountUserName = document.getElementById('accountUserName');
+      const logoutButton = document.getElementById('googleLogoutBtn');
       if (!button || !label) return;
 
       const isGoogleSignedIn = !!currentUser?.providerData?.some(
@@ -802,6 +818,40 @@
       button.classList.toggle('opacity-70', button.disabled);
       button.classList.toggle('cursor-not-allowed', button.disabled);
       if (spinner) spinner.classList.toggle('hidden', !googleSignInInProgress);
+
+      // Show the real account name when Google is authenticated.
+      if (accountStatus && accountUserName) {
+        const displayName = currentUser?.displayName?.trim();
+        const email = currentUser?.email?.trim();
+        accountUserName.textContent = displayName || email || 'บัญชี Google';
+        accountUserName.title = email || displayName || 'บัญชี Google';
+        accountStatus.classList.toggle('hidden', !isGoogleSignedIn);
+        accountStatus.classList.toggle('sm:flex', isGoogleSignedIn);
+        accountStatus.classList.toggle('flex', isGoogleSignedIn);
+      }
+      if (logoutButton) {
+        logoutButton.classList.toggle('hidden', !isGoogleSignedIn);
+        logoutButton.classList.toggle('inline-flex', isGoogleSignedIn);
+        logoutButton.disabled = !isGoogleSignedIn || googleSignInInProgress;
+      }
+    }
+
+    async function logoutGoogleAccount() {
+      if (!auth || !currentUser) return;
+      const logoutButton = document.getElementById('googleLogoutBtn');
+      if (logoutButton) logoutButton.disabled = true;
+      try {
+        await signOut(auth);
+        currentUser = null;
+        showToast('ออกจากระบบเรียบร้อยแล้ว');
+        // Start a fresh anonymous session on reload. Google account data stays
+        // safely stored under its original UID and is not deleted.
+        window.location.reload();
+      } catch (error) {
+        console.error('Google sign-out error:', error);
+        showToast('ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
+        if (logoutButton) logoutButton.disabled = false;
+      }
     }
 
     async function linkGoogleAccount() {
@@ -2053,6 +2103,7 @@ Also provide:
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
+    document.getElementById('googleLogoutBtn').addEventListener('click', logoutGoogleAccount);
 
     // Boot App
     syncVocabStorage();
