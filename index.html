@@ -1344,7 +1344,7 @@
           return extractJsonObject(rawText);
         } catch (error) {
           const errorText = String(error?.code || '') + ' ' + String(error?.message || error || '');
-          const canFallback = /GEMINI_DEVELOPER_OVERLOADED|overloaded|\\b429\\b|resource.exhausted|quota|rate.?limit|\\b503\\b|unavailable/i.test(errorText);
+          const canFallback = /GEMINI_DEVELOPER_OVERLOADED|overloaded|\b429\b|resource.exhausted|quota|rate.?limit|\b503\b|unavailable/i.test(errorText);
           failures.push(candidate.id + ': ' + errorText.slice(0, 260));
 
           // Only move to another model for capacity/quota/service availability errors.
