@@ -437,20 +437,14 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
         <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
       </div>
-      <section class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">กำลังเตรียม AI</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ครั้งแรกอาจใช้เวลาดาวน์โหลดโมเดล หลังจากนั้นจะเปิดใช้งานได้เร็วขึ้น</p></div>
-          <span id="localAiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่พร้อม</span></div>
-        <div class="hidden">
-          <select id="localAiModelSelect" class="min-w-0 w-full px-3 py-2.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC" selected>Qwen 2.5 · 3B (แนะนำ / ประมาณ 2.5 GB VRAM)</option>
-            <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 · 7B (คุณภาพสูง / ประมาณ 5.1 GB VRAM)</option>
-            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 1.5B (เครื่องสเปกเริ่มต้น)</option>
-          </select>
-          <button id="loadLocalAiBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition">ดาวน์โหลด / เปิดโมเดล</button>
-        </div>
-        <div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400"><span id="localAiProgressText">ยังไม่ได้ดาวน์โหลดโมเดล</span><span id="localAiProgressPercent">0%</span></div>
-          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="localAiProgressBar" class="h-full w-0 bg-emerald-500 rounded-full transition-all"></div></div></div>
-        <p id="localAiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">ต้องใช้ Browser ที่รองรับ WebGPU เช่น Chrome หรือ Edge รุ่นปัจจุบัน การดาวน์โหลดครั้งแรกอาจใช้เวลาหลายนาที</p>
+      <section class="rounded-2xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/20 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Gemini ส่วนตัวของคุณ</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">ใช้ Google Cloud Project ของคุณและโควตาของโปรเจกต์นั้น</p></div>
+          <span id="geminiStatusBadge" class="px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold">ยังไม่เชื่อมต่อ</span></div>
+        <div class="space-y-1.5"><label for="geminiProjectIdInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Google Cloud Project ID</label>
+          <input id="geminiProjectIdInput" type="text" autocomplete="off" placeholder="เช่น my-learning-project" class="w-full px-3 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">ต้องเปิด Vertex AI API, เปิด Billing และมีสิทธิ์เรียกใช้ Vertex AI ในโปรเจกต์นี้</p></div>
+        <button id="connectGeminiBtn" type="button" class="w-full px-4 py-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">เชื่อมต่อ Gemini ด้วย Google</button>
+        <p id="geminiHelpText" class="text-[11px] text-slate-500 dark:text-slate-400">Access token อยู่ชั่วคราวในแท็บนี้ ส่วน Project ID จะซิงก์ในบัญชี Read & Reveal ของคุณ</p>
       </section>
       <div class="hidden">
         <div class="space-y-1.5"><label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">01 / Genre</label>
@@ -479,8 +473,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
     // =========================================================================
@@ -772,6 +766,7 @@
         }
         if (!currentUser) throw new Error('Firebase authentication did not return a user.');
         updateGoogleButtonState();
+        await loadGeminiProjectId();
 
         // Subscribe to user-created articles. These remain separate from AI-generated stories.
         const articlesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles');
@@ -1283,102 +1278,96 @@
     }
 
     // =========================================================================
-    // 4B. LOCAL AI ENGINE (WebLLM / WebGPU)
+    // 4B. PERSONAL GEMINI CONNECTION (Google OAuth + Vertex AI)
     // =========================================================================
-    let localAiEngine = null;
-    let localAiEngineModelId = null;
-    let localAiLoading = false;
+    let geminiAccessToken = null;
+    let geminiProjectId = '';
 
-    function setLocalAiProgress(message, percent) {
-      const value = Math.max(0, Math.min(100, Math.round(percent || 0)));
-      localAiProgressText.textContent = message;
-      localAiProgressPercent.textContent = value + '%';
-      localAiProgressBar.style.width = value + '%';
+    function setGeminiStatus(label, connected) {
+      const badge = document.getElementById('geminiStatusBadge');
+      if (!badge) return;
+      badge.textContent = label;
+      badge.className = connected
+        ? 'px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-bold'
+        : 'px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-bold';
     }
 
-    async function loadLocalAiModel() {
-      if (localAiLoading) return;
-      const modelId = localAiModelSelect.value;
-      if (localAiEngine && localAiEngineModelId === modelId) {
-        showToast('Local AI พร้อมใช้งานแล้วครับ');
-        return;
-      }
-      if (!navigator.gpu) {
-        localAiStatusBadge.textContent = 'ไม่รองรับ WebGPU';
-        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
-        localAiHelpText.textContent = 'Browser นี้ยังไม่รองรับ WebGPU กรุณาใช้ Chrome หรือ Edge รุ่นปัจจุบัน';
-        showToast('อุปกรณ์หรือ Browser นี้ยังไม่รองรับ WebGPU');
-        return;
-      }
-      localAiLoading = true;
-      loadLocalAiBtn.disabled = true;
-      loadLocalAiBtn.textContent = 'กำลังเตรียมโมเดล...';
-      localAiStatusBadge.textContent = 'กำลังโหลด';
-      localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold';
-      setLocalAiProgress('กำลังตรวจสอบ GPU และดาวน์โหลดไฟล์โมเดล...', 1);
+    async function loadGeminiProjectId() {
+      if (!db || !currentUser) return;
       try {
-        const adapter = await navigator.gpu.requestAdapter();
-        if (!adapter) throw new Error('ไม่พบ WebGPU adapter');
-        const webllm = await import('https://esm.run/@mlc-ai/web-llm');
-        if (localAiEngine && typeof localAiEngine.unload === 'function') await localAiEngine.unload();
-        localAiEngine = await webllm.CreateMLCEngine(modelId, {
-          initProgressCallback: (report) => {
-            const progress = typeof report.progress === 'number' ? report.progress * 100 : 0;
-            setLocalAiProgress(report.text || 'กำลังโหลดโมเดล...', progress);
-          }
-        });
-        localAiEngineModelId = modelId;
-        localAiStatusBadge.textContent = 'พร้อมใช้งาน';
-        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-[10px] font-bold';
-        setLocalAiProgress('โมเดลพร้อมแล้ว ใช้งานได้โดยไม่ต้องดาวน์โหลดซ้ำบน Browser นี้', 100);
-        localAiHelpText.textContent = 'โมเดลทำงานในเครื่องของคุณ ข้อความ Story จะไม่ถูกส่งไปยัง Gemini หรือ AI API ภายนอก';
-        showToast('Local AI พร้อมสร้าง Story แล้ว');
-      } catch (error) {
-        console.error('Local AI model load error:', error);
-        localAiEngine = null;
-        localAiEngineModelId = null;
-        localAiStatusBadge.textContent = 'โหลดไม่สำเร็จ';
-        localAiStatusBadge.className = 'px-2 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold';
-        setLocalAiProgress('โหลดโมเดลไม่สำเร็จ', 0);
-        localAiHelpText.textContent = 'ลองใช้ Chrome หรือ Edge รุ่นล่าสุด ปิดแท็บที่ใช้ GPU มาก แล้วลองอีกครั้ง: ' + (error?.message || 'Unknown error');
-        showToast('โหลด Local AI ไม่สำเร็จ กรุณาตรวจสอบ WebGPU');
-      } finally {
-        localAiLoading = false;
-        loadLocalAiBtn.disabled = false;
-        loadLocalAiBtn.textContent = 'ดาวน์โหลด / เปิดโมเดล';
-      }
-    }
-
-    function extractJsonObject(rawText) {
-      const fence = String.fromCharCode(96).repeat(3);
-      let cleaned = String(rawText || '').trim();
-      if (cleaned.startsWith(fence)) {
-        const firstNewline = cleaned.indexOf('\n');
-        const lastFence = cleaned.lastIndexOf(fence);
-        if (firstNewline >= 0 && lastFence > firstNewline) {
-          cleaned = cleaned.slice(firstNewline + 1, lastFence).trim();
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'aiConnections', 'gemini');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          geminiProjectId = snap.data().projectId || '';
+          document.getElementById('geminiProjectIdInput').value = geminiProjectId;
         }
-      }
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('โมเดลไม่ได้ส่ง JSON ที่ถูกต้อง');
-      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        geminiAccessToken = sessionStorage.getItem('rr_gemini_token_' + currentUser.uid);
+      } catch (error) { console.error('Gemini settings load error:', error); }
+      setGeminiStatus(geminiAccessToken ? 'เชื่อมต่อแล้ว' : 'ต้องเชื่อมต่อใหม่', Boolean(geminiAccessToken));
     }
 
-    async function generateLocalStory(promptText, maxTokens) {
-      if (!localAiEngine) throw new Error('กรุณาดาวน์โหลด Local AI Model ก่อนสร้าง Story');
-      const response = await localAiEngine.chat.completions.create({
-        messages: [
-          { role: 'system', content: 'You are an expert English-learning fiction writer and CEFR language teacher. Follow the requested level precisely. Return only valid JSON. Never include markdown fences or text outside JSON.' },
-          { role: 'user', content: promptText }
-        ],
-        temperature: 0.8,
-        top_p: 0.9,
-        max_tokens: maxTokens,
-        response_format: { type: 'json_object' }
+    async function connectGeminiAccount() {
+      if (!auth || !currentUser?.providerData?.some(p => p.providerId === 'google.com')) {
+        showToast('กรุณาเข้าสู่ระบบด้วย Google ก่อนเชื่อม Gemini'); return;
+      }
+      const projectId = document.getElementById('geminiProjectIdInput').value.trim();
+      if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId)) {
+        showToast('กรุณากรอก Google Cloud Project ID ให้ถูกต้อง'); return;
+      }
+      const button = document.getElementById('connectGeminiBtn');
+      button.disabled = true; button.textContent = 'กำลังขอสิทธิ์ Google...';
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.addScope('https://www.googleapis.com/auth/cloud-platform');
+        provider.setCustomParameters({ prompt: 'consent select_account' });
+        const result = await reauthenticateWithPopup(currentUser, provider);
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        if (!credential?.accessToken) throw new Error('Google ไม่ได้ส่ง Access Token กลับมา ตรวจสอบ OAuth consent configuration');
+        geminiAccessToken = credential.accessToken;
+        sessionStorage.setItem('rr_gemini_token_' + currentUser.uid, geminiAccessToken);
+        await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'aiConnections', 'gemini'), {
+          projectId, provider: 'vertex-ai', updatedAt: Date.now()
+        }, { merge: true });
+        geminiProjectId = projectId;
+        setGeminiStatus('เชื่อมต่อแล้ว', true);
+        document.getElementById('geminiHelpText').textContent = 'เชื่อมต่อแล้ว หากสิทธิ์หมดอายุให้กดเชื่อมต่อใหม่';
+        showToast('เชื่อมต่อ Gemini สำเร็จ');
+      } catch (error) {
+        console.error('Gemini OAuth error:', error);
+        showToast(error.message || 'เชื่อมต่อ Gemini ไม่สำเร็จ');
+        setGeminiStatus('ยังไม่เชื่อมต่อ', false);
+      } finally { button.disabled = false; button.textContent = 'เชื่อมต่อ Gemini ด้วย Google'; }
+    }
+
+    async function generateGeminiStory(promptText, maxTokens) {
+      if (!geminiAccessToken || !geminiProjectId) throw new Error('กรุณาเชื่อมต่อ Gemini และระบุ Project ID ก่อน');
+      const endpoint = 'https://aiplatform.googleapis.com/v1/projects/' +
+        encodeURIComponent(geminiProjectId) +
+        '/locations/global/publishers/google/models/gemini-2.5-flash:generateContent';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + geminiAccessToken, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: 'You are an expert English-learning fiction writer and CEFR language teacher. Return only valid JSON.' }] },
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.8, topP: 0.9, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
+        })
       });
-      const raw = response?.choices?.[0]?.message?.content;
-      if (!raw) throw new Error('โมเดลไม่ส่งเนื้อหากลับมา');
+      if (response.status === 401) {
+        geminiAccessToken = null;
+        sessionStorage.removeItem('rr_gemini_token_' + currentUser.uid);
+        setGeminiStatus('ต้องเชื่อมต่อใหม่', false);
+        throw new Error('สิทธิ์ Google หมดอายุ กรุณาเชื่อมต่อ Gemini อีกครั้ง');
+      }
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message = payload?.error?.message || 'Vertex AI request failed';
+        if (response.status === 403) throw new Error('ไม่มีสิทธิ์ใช้ Vertex AI หรือยังไม่ได้เปิด API / Billing: ' + message);
+        if (response.status === 404) throw new Error('ไม่พบ Project ID หรือโมเดล กรุณาตรวจสอบ Google Cloud');
+        throw new Error(message);
+      }
+      const raw = payload?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('');
+      if (!raw) throw new Error('Gemini ไม่ได้ส่งเนื้อหากลับมา');
       return extractJsonObject(raw);
     }
 
@@ -1916,72 +1905,67 @@ Return JSON with:
     // 9. AI CUSTOM ARTICLE GENERATOR
     // =========================================================================
     async function generateCustomAiArticle() {
-      const topic = aiTopicInput.value.trim();
-      const genre = aiGenreSelect.value;
-      const level = aiLevelSelect.value;
-      const length = aiLengthSelect.value;
-      if (!localAiEngine) {
-        aiModalOverlay.classList.remove('hidden');
-        aiGenBtnText.textContent = 'กำลังเตรียม AI...';
-        await loadLocalAiModel();
-        if (!localAiEngine) {
-          aiGenBtnText.textContent = 'ลองสร้างอีกครั้ง ✨';
-          showToast('เตรียม AI ไม่สำเร็จ กรุณาลองกดสร้างเรื่องอีกครั้ง');
-          return;
-        }
+      const topic = aiTopicInput.value.trim(), genre = aiGenreSelect.value;
+      const level = aiLevelSelect.value, length = aiLengthSelect.value;
+      if (!currentUser?.providerData?.some(p => p.providerId === 'google.com')) {
+        showToast('ฟีเจอร์นี้ต้องเข้าสู่ระบบด้วย Google ก่อน'); return;
       }
-      if (!currentUser) { showToast('ระบบบัญชียังไม่พร้อม กรุณารอสักครู่แล้วลองใหม่'); return; }
-      const lengthGuide = {
+      if (!geminiAccessToken || !geminiProjectId) {
+        aiModalOverlay.classList.remove('hidden');
+        showToast('กรุณาเชื่อมต่อ Gemini และระบุ Google Cloud Project ID ก่อน'); return;
+      }
+      const guide = {
         Short: { words: '250-300', paragraphs: '3-4', tokens: 1800 },
         Medium: { words: '500-600', paragraphs: '5-7', tokens: 3000 },
         Long: { words: '800-900', paragraphs: '7-9', tokens: 3500 }
       }[length];
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
-      aiGenBtnText.textContent = 'Local AI กำลังเขียนเรื่อง...';
+      aiGenBtnText.textContent = 'Gemini กำลังเขียนเรื่อง...';
       try {
         const prompt = [
           'Create an original, engaging English ' + genre + ' story for an English learner.',
-          'CEFR level: ' + level + '. Story length: ' + length + ' (' + lengthGuide.words + ' words, ' + lengthGuide.paragraphs + ' paragraphs).',
+          'CEFR level: ' + level + '. Story length: ' + length + ' (' + guide.words + ' words, ' + guide.paragraphs + ' paragraphs).',
           'Story idea: ' + (topic || 'Invent a surprising original premise suitable for the genre.'),
-          'A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary and readable varied sentences. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary and sophisticated style. C2: precise idiomatic literary language.',
-          'Write a complete story with a coherent plot and satisfying ending. Do not mention CEFR or learning instructions inside the story.',
-          'Return one valid JSON object with keys: tabLabel (short Thai label with emoji), category (Thai genre label), title (English title), thaiSubtitle (one intriguing Thai sentence), paragraphs (array of story paragraphs), vocabList (8-10 objects with word, phonetic IPA, pos, meaning in Thai, explanation in Thai), quiz (3 objects with question in English, options array of exactly 3 strings, answerIndex 0-2, explanationThai).',
-          'Vocabulary must appear in the story and match CEFR ' + level + '. Return only valid JSON.'
-        ].join('\n');
-        const generated = await generateLocalStory(prompt, lengthGuide.tokens);
-        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณากดสร้างอีกครั้ง');
+          'A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.',
+          'Write a complete story with a coherent plot and satisfying ending.',
+          'Return valid JSON with keys: tabLabel, category, title, thaiSubtitle, paragraphs, vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).',
+          'Vocabulary must appear in the story and match CEFR ' + level + '. Return JSON only.'
+        ].join('\\n');
+        const generated = await generateGeminiStory(prompt, guide.tokens);
+        if (!Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2) throw new Error('Story ที่สร้างมีโครงสร้างไม่ครบ กรุณาลองอีกครั้ง');
         const vocabDict = {};
-        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach((v) => {
-          if (!v || !v.word) return;
-          vocabDict[String(v.word).toLowerCase()] = { phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || '' };
+        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach(v => {
+          if (v?.word) vocabDict[String(v.word).toLowerCase()] = {
+            phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || ''
+          };
         });
-        const safeTitle = generated.title || 'A New Story';
-        const newArticle = {
+        const title = generated.title || 'A New Story';
+        const story = {
           id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-          storageType: 'generated', tabLabel: generated.tabLabel || ('📖 ' + safeTitle.slice(0, 24)),
-          category: generated.category || genre, level: 'ระดับ ' + level + ' (Local AI)',
-          title: safeTitle, thaiSubtitle: generated.thaiSubtitle || '',
+          storageType: 'generated', tabLabel: generated.tabLabel || ('📖 ' + title.slice(0, 24)),
+          category: generated.category || genre, level: 'ระดับ ' + level + ' (Gemini)',
+          title, thaiSubtitle: generated.thaiSubtitle || '',
           paragraphs: generated.paragraphs.map(p => String(p)), vocab: vocabDict,
           quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
-          genre: genre, cefrLevel: level, storyLength: length, storyIdea: topic,
-          aiModel: localAiEngineModelId, createdAt: Date.now()
+          genre, cefrLevel: level, storyLength: length, storyIdea: topic,
+          aiProvider: 'vertex-ai-gemini-2.5-flash', createdAt: Date.now()
         };
-        const storySaved = await saveGeneratedStoryToCloud(newArticle);
-        generatedStories.unshift(newArticle);
+        const saved = await saveGeneratedStoryToCloud(story);
+        generatedStories.unshift(story);
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
-        currentArticleId = newArticle.id;
+        currentArticleId = story.id;
         resetInspector(); renderArticleTabs(); renderCurrentArticle();
         aiModalOverlay.classList.add('hidden');
-        showToast(storySaved ? 'สร้าง Story ด้วย Local AI และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
-      } catch (err) {
-        console.error('Local AI story generation error:', err);
-        showToast(err && err.message ? err.message : 'สร้าง Story ไม่สำเร็จ กรุณาลองอีกครั้ง');
+        showToast(saved ? 'สร้าง Story ด้วย Gemini และบันทึกในคลังส่วนตัวแล้ว' : 'สร้าง Story แล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
+      } catch (error) {
+        console.error('Gemini story generation error:', error);
+        showToast(error.message || 'สร้าง Story ไม่สำเร็จ');
       } finally {
         generateAiStoryBtn.disabled = false;
         aiGenSpinner.classList.add('hidden');
-        aiGenBtnText.textContent = 'สร้าง Story ด้วย Local AI ✨';
+        aiGenBtnText.textContent = 'สร้าง Story ด้วย Gemini ✨';
       }
     }
 
@@ -2179,7 +2163,7 @@ Return JSON with:
     // AI Modal open/close & presets
     document.getElementById('openAiModalBtn').onclick = () => {
       aiModalOverlay.classList.remove('hidden');
-      generateCustomAiArticle();
+      if (geminiAccessToken && geminiProjectId) generateCustomAiArticle();
     };
     document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
     document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
@@ -2189,6 +2173,7 @@ Return JSON with:
       };
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
+    document.getElementById('connectGeminiBtn').addEventListener('click', connectGeminiAccount);
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
