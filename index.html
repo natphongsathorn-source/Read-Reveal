@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Read & Reveal — ฝึกอ่านบทความภาษาอังกฤษสุดสนุก</title>
+  <title>Read & Reveal 2.0 — English learning workspace</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,7 +15,7 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Thai"', '"Inter"', 'sans-serif'],
-            serif: ['"Lora"', 'Georgia', 'serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
             thai: ['"Noto Sans Thai"', 'sans-serif'],
           },
           colors: {
@@ -34,7 +34,7 @@
       font-family: 'Noto Sans Thai', 'Inter', sans-serif;
     }
     .article-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       line-height: 1.9;
     }
     .word-token {
@@ -164,7 +164,7 @@
     .dark #learningDashboard, .dark #readerCard, .dark #quizSection, .dark #wordInspectorCard { background:#161617 !important; border-color:rgba(255,255,255,.1) !important; box-shadow:0 12px 40px rgba(0,0,0,.22) !important; }
     #readerCard { padding:clamp(24px,4vw,58px) !important; }
     #readerCard h1, #readerCard h2, #readerCard h3 { letter-spacing:-.045em !important; }
-    #articleContent { font-family: "Lora", Georgia, serif !important; font-size:clamp(18px,1.45vw,21px) !important; line-height:2 !important; color:#333336 !important; max-width:760px; margin-inline:auto; }
+    #articleContent { font-family: "Source Serif 4", Georgia, serif !important; font-size:clamp(18px,1.45vw,21px) !important; line-height:2 !important; color:#333336 !important; max-width:760px; margin-inline:auto; }
     .dark #articleContent { color:#e5e5e7 !important; }
     .word-token { border-radius:5px !important; }
     .word-token:hover { background:rgba(0,102,204,.10) !important; }
@@ -280,6 +280,41 @@
       #learningDashboard:hover, #quizSection:hover { transform:none; }
     }
 
+
+    /* 2.0 Quiet Editorial — extends the existing reader, not a separate app. */
+    :root { --rr-ink:#171717; --rr-canvas:#f8f8f6; --rr-muted:#626862; --rr-line:#deded7; --rr-accent:#526b5b; --rr-radius:20px; }
+    .dark { --rr-ink:#eee; --rr-canvas:#181b19; --rr-muted:#b8c0b9; --rr-line:#404940; --rr-surface:#242925; --rr-accent:#a5c5ac; }
+    body { font-family:Inter,"Noto Sans Thai",system-ui,sans-serif !important; color:var(--rr-ink); }
+    .dark body { background:var(--rr-canvas) !important; }
+    #rrWorkspace, #rrGoal, #rrCalendarPanel { border:1px solid var(--rr-line); background:var(--rr-surface); border-radius:20px; padding:clamp(16px,2.5vw,26px); margin-bottom:18px; }
+    #rrWorkspace h2 { font-size:clamp(24px,3vw,34px); font-weight:600; letter-spacing:-.04em; }
+    .rr-muted { color:var(--rr-muted); font-size:.83rem; }
+    .rr-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .rr-tile { border-top:1px solid var(--rr-line); padding-top:14px; min-width:0; }
+    .rr-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .rr-controls button,.rr-controls select,.rr-settings select { border:1px solid var(--rr-line); border-radius:10px; padding:8px 12px; background:var(--rr-surface); color:var(--rr-ink); min-height:40px; }
+    .rr-controls button:not(:disabled):hover { border-color:var(--rr-accent); }
+    .rr-controls button:disabled { opacity:.55; }
+    .rr-settings { border:1px solid var(--rr-line); padding:12px; border-radius:14px; margin-bottom:18px; }
+    .rr-settings summary { cursor:pointer; font-weight:600; }
+    .rr-settings label { display:flex; flex-direction:column; gap:4px; font-size:.82rem; }
+    #articleContent { font-family:var(--rr-reader-family,"Source Serif 4",Georgia,serif) !important; font-size:var(--rr-reader-size,19px) !important; line-height:var(--rr-reader-leading,1.9) !important; }
+    #readerCard[data-paper="paper"] { background:#fff !important; } #readerCard[data-paper="sepia"] { background:#f6efd9 !important; } #readerCard[data-paper="dark"] { background:#222722 !important; }
+    #readerCard[data-paper="paper"] #articleContent,#readerCard[data-paper="sepia"] #articleContent,#readerCard[data-paper="paper"] #articleTitle,#readerCard[data-paper="sepia"] #articleTitle { color:#282b26 !important; }
+    #readerCard[data-paper="dark"] #articleContent,#readerCard[data-paper="dark"] #articleTitle { color:#f0f1ec !important; }
+    #readerCard[data-paper="paper"] .key-vocab,#readerCard[data-paper="sepia"] .key-vocab { color:#0755a2 !important; }
+    #readerCard[data-paper="dark"] .key-vocab { color:#a8ceff !important; }
+    #readerCard .active-word { color:white !important; }
+    #rrCalendar { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px; }
+    .rr-day { min-height:32px; border:1px solid var(--rr-line);border-radius:7px;display:grid;place-items:center;font-size:.75rem; }
+    .rr-day[data-active="true"] { background:#526b5b;color:white;border-color:#526b5b; }
+    .rr-day[data-today="true"] { outline:2px solid var(--rr-accent);outline-offset:1px; }
+    #rrGoalBar {width:100%; height:10px;accent-color:#526b5b; }
+    body.guest-mode .rr-private { display:none !important; }
+    body.rr-focus #rrWorkspace,body.rr-focus #rrGoal,body.rr-focus #learningDashboard,body.rr-focus #rrStorySelector,body.rr-focus #rrCalendarPanel,body.rr-focus #quizSection { display:none !important; }
+    body.rr-focus header { position:static; }
+    #rrFooter { text-align:center; color:var(--rr-muted); padding:24px 12px; font-size:12px; border-top:1px solid var(--rr-line); }
+    @media(max-width:639px){.rr-tiles{grid-template-columns:1fr;} #rrCalendar{gap:3px;} .rr-controls{gap:6px;}}
   </style>
 </head>
 <body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
@@ -360,6 +395,12 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <section id="rrWorkspace" aria-label="Living workspace">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4"><div><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2></div><time id="rrClock" class="text-2xl font-semibold tabular-nums"></time></div>
+      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">Word of the Day</p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
+      <div class="rr-tile"><p class="rr-muted">Daily Quote</p><blockquote id="rrDailyQuote" class="text-lg font-serif"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p></div></div>
+    </section>
+    <section id="rrGoal" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
       <strong>เริ่มอ่านและทดลองได้ฟรี</strong>
       <p class="mt-1 text-xs leading-relaxed">อ่านเรื่องแรกและทดลองจิ้มคำศัพท์ได้ฟรี 3 คำแรก เพื่อดูคำแปลและความหมายตามบริบท เมื่อพร้อมใช้งานเต็มระบบ เข้าสู่ระบบด้วย Google ได้ฟรี ไม่มีค่าสมัคร</p>
@@ -367,7 +408,7 @@
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
-    <section class="mb-6">
+    <section id="rrStorySelector" class="mb-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
           <span>📚 เลือกเรื่องที่อยากอ่าน</span>
@@ -396,6 +437,11 @@
       <div class="flex flex-wrap gap-2 mt-4"><button id="openSmartReviewBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">🧠 ทบทวนคำศัพท์ <span id="reviewDueButtonCount" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20">0</span></button><button id="openLearningProgressBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">📈 ดูพัฒนาการ</button></div>
     </section>
 
+    <details id="rrCalendarPanel" class="rr-private">
+      <summary class="font-semibold cursor-pointer">ปฏิทินการเรียนรู้และรายงาน 7 วัน</summary>
+      <div class="rr-tiles mt-4"><div><h3 class="font-semibold mb-2">28 วันที่ผ่านมา</h3><div id="rrCalendar" aria-label="ปฏิทินกิจกรรม 28 วัน"></div></div><div><h3 class="font-semibold">Weekly Reading Report</h3><p id="rrWeekly" class="mt-2"></p><p id="rrInsight" class="rr-muted mt-2"></p><h3 class="font-semibold mt-4">Vocabulary Mastery</h3><p id="rrMastery" class="rr-muted"></p></div></div>
+      <h3 class="font-semibold mt-4">Activity Timeline · รายวัน</h3><div id="rrTimeline" class="rr-muted mt-2"></div>
+    </details>
     <!-- Two-Column Workspace: Left = Reader, Right = Instant Vocab Inspector -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
@@ -443,6 +489,15 @@
             </div>
           </div>
 
+          <div class="rr-controls mb-3"><button id="rrFocus" type="button" aria-pressed="false">Focus Mode</button></div>
+          <details class="rr-settings" id="rrTypeSettings"><summary>Reading Typography · Aa</summary><div class="rr-tiles mt-3">
+            <label>แบบตัวอักษร<select id="rrFont"><option value="editorial">Editorial · Source Serif 4</option><option value="modern">Modern · Inter</option><option value="classic">Classic · Georgia</option></select></label>
+            <label>พื้นหลัง<select id="rrPaper"><option value="auto">ตามธีมระบบ</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select></label>
+            <label>ขนาด <span id="rrFontValue">19 px</span><input type="range" id="rrSize" min="16" max="30" step="1" value="19"></label>
+            <label>ระยะบรรทัด <span id="rrLeadingValue">1.9</span><input type="range" id="rrLeading" min="1.4" max="2.2" step="0.1" value="1.9"></label>
+            <label>ความเร็วเสียง<select id="rrSpeech"><option value="0.75">0.75×</option><option value="0.92">0.92×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
+            <div class="rr-controls"><button id="rrResetType" type="button">คืนค่าเริ่มต้น</button></div>
+          </div></details>
           <!-- Interactive Paragraphs Container -->
           <div id="articleContent" class="article-body text-lg sm:text-[19px] text-slate-800 dark:text-slate-200 space-y-5 select-none">
             <!-- Interactive clickable tokens injected here -->
@@ -554,6 +609,8 @@
     </div>
   </main>
 
+  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
     <div class="w-full max-w-md my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5">
@@ -624,7 +681,7 @@
 
     <div id="vocabBankTools" class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
       <input id="vocabSearchInput" type="search" placeholder="ค้นหาคำศัพท์หรือความหมาย..." class="w-full min-w-0 px-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-      <select id="vocabFilterSelect" class="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="all">คำศัพท์ทั้งหมด</option><option value="due">ถึงเวลาทบทวน</option><option value="learning">กำลังเรียนรู้</option><option value="mastered">จำได้คล่องแล้ว</option></select>
+      <select id="vocabFilterSelect" class="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="all">คำศัพท์ทั้งหมด</option><option value="due">ถึงเวลาทบทวน</option><option value="learning">กำลังเรียนรู้</option><option value="mastered">จำได้คล่องแล้ว</option><option value="level0">Mastery: คำใหม่</option><option value="level1">Mastery: 1</option><option value="level2">Mastery: 2</option><option value="level3">Mastery: 3</option><option value="level4">Mastery: 4+</option></select>
     </div>
 
     <!-- Drawer Body -->
@@ -692,7 +749,7 @@
           <textarea id="aiCustomPrompt" rows="3" maxlength="800" placeholder="เช่น A student discovers a hidden room beneath an old library. Make the atmosphere mysterious, with an unexpected twist..." class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
           <p class="text-[10px] text-slate-400">บอกตัวละคร ฉาก เหตุการณ์ หรือบรรยากาศที่อยากได้ สูงสุด 800 ตัวอักษร</p>
         </div>
-        <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" checked class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">ระบบจะเลือกคำที่คุณบันทึกไว้ โดยเฉพาะคำที่ถึงเวลาทบทวน แล้วนำกลับมาใช้ในบริบทใหม่เพื่อช่วยให้จำได้ดีขึ้น</p></div>
+        <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">เมื่อเปิด ระบบจะส่งเฉพาะคำศัพท์ภาษาอังกฤษที่เลือก (ไม่ส่งความหมายหรือประโยคที่บันทึก) ไปยัง AI เพื่อใช้ในบริบทใหม่</p></div>
         <input id="aiTopicInput" type="hidden" value="" />
       </div>
         </div>
@@ -818,7 +875,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, increment, runTransaction } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app-check.js";
     import { firebaseConfig, appCheckSiteKey } from "./firebase-config.js";
 
@@ -1113,6 +1170,7 @@
 
     function resetAccountState() {
       // Invalidate work before disposing subscriptions or clearing UI.
+      rrResetPersonal();
       accountEpoch += 1;
       activeGeneration = null;
       lastGeneratedStoryId = null;
@@ -1178,6 +1236,7 @@
       authStateReady = true;
       setGuestMode(!isGoogleSignedIn());
       updateGoogleButtonState();
+      rrLoadPersonal();
       if (nextUser && (changed || cloudUnsubscribers.length === 0)) subscribeUserCloudData();
     }
 
@@ -1759,7 +1818,7 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = 0.92; // Slightly slower for comfortable learning
+      utterance.rate = rrType.speech; // Slightly slower for comfortable learning
       if (onEndCallback) {
         utterance.onend = onEndCallback;
         utterance.onerror = onEndCallback;
@@ -1988,6 +2047,9 @@
             span.dataset.word = token;
             span.dataset.sentence = paragraphText;
             span.onclick = () => handleWordClick(span, token, paragraphText, article);
+            span.tabIndex = 0;
+            span.setAttribute('role', 'button');
+            span.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); span.onclick(); } };
             p.appendChild(span);
           } else {
             p.appendChild(document.createTextNode(token));
@@ -1997,6 +2059,7 @@
       });
 
       renderQuiz(article);
+      rrReaderChanged();
     }
 
     // =========================================================================
@@ -2407,6 +2470,7 @@ Return JSON with:
         const element = document.getElementById(id);
         if (element) element.textContent = String(values[id]);
       });
+      rrRenderLearning();
     }
 
     const WELCOME_GUIDE_SEEN_KEY = 'readReveal.welcomeGuideSeen.v2';
@@ -2731,7 +2795,7 @@ Return JSON with:
         let filteredVocab = savedVocab.filter(item => {
           const matchesSearch = !term || [item.word, item.meaning, item.explanation, item.pos].some(value => String(value || '').toLowerCase().includes(term));
           const status = getVocabStatus(item);
-          const matchesFilter = vocabFilter === 'all' || (vocabFilter === 'due' && (status === 'due' || status === 'new')) || (vocabFilter === 'learning' && status === 'learning') || (vocabFilter === 'mastered' && status === 'mastered');
+          const matchesFilter = vocabFilter === 'all' || (vocabFilter === 'due' && (status === 'due' || status === 'new')) || (vocabFilter === 'learning' && status === 'learning') || (vocabFilter === 'mastered' && status === 'mastered') || (vocabFilter === 'level'+Math.min(4,Math.floor(rrCount(item,'reviewRepetitions'))));
           return matchesSearch && matchesFilter;
         });
         filteredVocab.sort((a, b) => getVocabDueAt(a) - getVocabDueAt(b));
@@ -2812,7 +2876,7 @@ Return JSON with:
         const seenProfileWords = new Set();
         [...getDueVocab(), ...savedVocab].forEach(item => {
           const key = String(item.word || '').toLowerCase();
-          if (key && !seenProfileWords.has(key) && profileVocab.length < 6) {
+          if (/^[a-z][a-z'-]{0,39}$/.test(key) && !seenProfileWords.has(key) && profileVocab.length < 6) {
             seenProfileWords.add(key);
             profileVocab.push(item);
           }
@@ -2837,7 +2901,7 @@ Return JSON with:
           "CEFR level: " + level + ". Story length: " + length + " (" + wordGuide[length] + " words, " + paragraphGuide[length] + " paragraphs).",
           customPrompt ? "Learner's optional creative brief: " + customPrompt + ". Use it as story guidance while preserving the selected genre, CEFR level, length, JSON structure, and learning goals." : "Invent a surprising original premise suitable for the genre. Do not ask the learner for a story idea.",
           personalizeStory && profileVocab.length
-            ? "PERSONAL VOCABULARY TO REINFORCE: " + profileVocab.map(item => item.word + " (Thai meaning: " + item.meaning + ")").join("; ") + ". Naturally include 3-5 of these terms in the story where they fit, and include those terms in vocabList with accurate explanations. Do not force words that do not fit the plot."
+            ? "PERSONAL VOCABULARY TO REINFORCE: " + profileVocab.map(item => String(item.word).toLowerCase()).join("; ") + ". Naturally include 3-5 of these terms in the story where they fit, and include those terms in vocabList with accurate explanations. Do not force words that do not fit the plot."
             : personalizeStory ? "The learner's saved vocabulary bank is empty. Keep the vocabulary progression suitable for the selected CEFR level." : "Do not use any personal vocabulary profile; follow only the selected story settings.",
           "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
           "Write a complete story with a coherent plot and satisfying ending.",
@@ -3013,8 +3077,9 @@ Return JSON with:
 
     // Font size controls
     function updateFontSize(delta) {
-      fontScale = Math.min(130, Math.max(85, fontScale + delta));
-      articleContentEl.style.fontSize = `${(19 * fontScale) / 100}px`;
+      fontScale = Math.min(158, Math.max(85, fontScale + delta));
+      rrType.size = Math.round(19 * fontScale / 100);
+      rrApplyType();
       document.getElementById('fontSizeLabel').textContent = `${fontScale}%`;
     }
     document.getElementById('fontDecreaseBtn').onclick = () => updateFontSize(-10);
@@ -3233,6 +3298,169 @@ Return JSON with:
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
     document.getElementById('googleLoginBtn').addEventListener('click', linkGoogleAccount);
     document.getElementById('googleLogoutBtn').addEventListener('click', logoutGoogleAccount);
+
+    // Integrated 2.0: local device preferences and account-scoped visible-reader time.
+    const rrEl = id => document.getElementById(id);
+    const rrDefaults = Object.freeze({font:'editorial', paper:'auto', size:19, leading:1.9, speech:0.92});
+    const rrRead = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+    const rrWrite = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } };
+    function rrValidType(value) {
+      return {font:['editorial','modern','classic'].includes(value?.font)?value.font:rrDefaults.font,
+        paper:['auto','paper','sepia','dark'].includes(value?.paper)?value.paper:rrDefaults.paper,
+        size:Number.isInteger(value?.size)&&value.size>=16&&value.size<=30?value.size:rrDefaults.size,
+        leading:[1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2].includes(value?.leading)?value.leading:rrDefaults.leading,
+        speech:[.75,.92,1,1.15].includes(value?.speech)?value.speech:rrDefaults.speech};
+    }
+    let rrType = rrValidType(rrRead('rr2.typography.v1',{}));
+    let rrPersonal = {goal:10,days:{}}, rrUid = null, rrLastTick = 0, rrDayKey = '', rrSavePending = null;
+    const rrDaily = [
+      ['curiosity','/ˌkjʊəriˈɒsəti/','noun','ความอยากรู้อยากเห็น','Curiosity led her to open the book.','Small discoveries make ordinary days extraordinary.','การค้นพบเล็ก ๆ ทำให้วันธรรมดากลายเป็นวันพิเศษ'],
+      ['linger','/ˈlɪŋɡər/','verb','อยู่ต่ออีกสักพัก','She decided to linger in the library.','Give yourself time to understand, not just to finish.','ให้เวลาตัวเองทำความเข้าใจ ไม่ใช่แค่ทำให้เสร็จ'],
+      ['glimpse','/ɡlɪmps/','noun','การเห็นเพียงแวบเดียว','He caught a glimpse of the sea.','A new word is a small window into another world.','คำใหม่หนึ่งคำคือหน้าต่างบานเล็กสู่โลกอีกใบ'],
+      ['unfold','/ʌnˈfəʊld/','verb','ค่อย ๆ เปิดเผยหรือคลี่คลาย','The mystery began to unfold.','Read slowly enough to notice what matters.','อ่านให้ช้าพอที่จะสังเกตสิ่งสำคัญ'],
+      ['wander','/ˈwɒndər/','verb','เดินไปเรื่อย ๆ','They wandered through the old town.','Progress begins with one page, not a perfect plan.','ความก้าวหน้าเริ่มจากหนึ่งหน้า ไม่ใช่แผนที่สมบูรณ์แบบ'],
+      ['resilient','/rɪˈzɪliənt/','adjective','ฟื้นตัวได้ดี','The resilient tree survived the storm.','Learning is the quiet art of beginning again.','การเรียนรู้คือศิลปะแห่งการเริ่มต้นใหม่อย่างเงียบ ๆ'],
+      ['subtle','/ˈsʌtəl/','adjective','ละเอียดอ่อน ไม่เด่นชัด','There was a subtle change in her voice.','Notice the little things; they often tell the whole story.','สังเกตสิ่งเล็ก ๆ เพราะมักบอกเล่าเรื่องราวทั้งหมด']
+    ];
+    function rrToday(now=new Date()) { return rrDaily[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%rrDaily.length]; }
+    function rrApplyType(save=true) {
+      rrType=rrValidType(rrType);
+      const fonts={editorial:'"Source Serif 4",Georgia,serif',modern:'Inter,"Noto Sans Thai",sans-serif',classic:'Georgia,serif'};
+      if (articleContentEl.style.setProperty) {
+        articleContentEl.style.setProperty('--rr-reader-family',fonts[rrType.font]);
+        articleContentEl.style.setProperty('--rr-reader-size',rrType.size+'px');
+        articleContentEl.style.setProperty('--rr-reader-leading',String(rrType.leading));
+      }
+      readerCardEl.dataset.paper=rrType.paper;
+      for (const [id,value] of Object.entries({rrFont:rrType.font,rrPaper:rrType.paper,rrSize:rrType.size,rrLeading:rrType.leading,rrSpeech:rrType.speech})) rrEl(id).value=String(value);
+      rrEl('rrFontValue').textContent=rrType.size+' px'; rrEl('rrLeadingValue').textContent=String(rrType.leading);
+      if(save) rrWrite('rr2.typography.v1',rrType);
+    }
+    function rrSetFocus(on) {
+      document.body.classList.toggle('rr-focus',on);
+      rrEl('rrFocus').setAttribute('aria-pressed',String(on));
+      rrEl('rrFocus').textContent=on?'ออกจาก Focus Mode':'Focus Mode';
+    }
+    function rrValidPersonal(raw) {
+      const days={};
+      if(raw && raw.days && typeof raw.days==='object') Object.entries(raw.days).filter(([key])=>/^\d{4}-\d{2}-\d{2}$/.test(key)).sort(([a],[b])=>b.localeCompare(a)).slice(0,90).forEach(([key,sec])=>{if(Number.isFinite(sec)&&sec>=0)days[key]=Math.min(86400,sec);});
+      return {goal:[5,10,15,20,30].includes(raw?.goal)?raw.goal:10,days};
+    }
+    function rrResetPersonal() {
+      rrUid=null;rrPersonal={goal:10,days:{}};rrLastTick=0;rrSavePending=null;
+      rrSetFocus(false);rrEl('rrDailySave').disabled=false;rrEl('rrGoalSelect').value='10';rrEl('rrClearStatus').textContent='';
+      rrRenderLearning();rrRenderGoal();
+      const adaptive=rrEl('aiPersonalizeToggle');if(adaptive)adaptive.checked=false;
+    }
+    function rrLoadPersonal() {
+      const session=captureSession();
+      const uid=session.uid && sessionIsCurrent(session)?session.uid:null;
+      if(uid!==rrUid){rrUid=uid;rrLastTick=0;rrPersonal=uid?rrValidPersonal(rrRead('rr2.reader.'+uid,{})):{goal:10,days:{}};}
+      rrEl('rrGoalSelect').value=String(rrPersonal.goal);rrRenderGoal();rrRenderLearning();
+    }
+    function rrPersist() {
+      return Boolean(rrUid && sessionIsCurrent(captureSession()) && rrUid===googleUid(currentUser) && rrWrite('rr2.reader.'+rrUid,rrPersonal));
+    }
+    function rrRenderGoal() {
+      const sec=rrPersonal.days[getLocalDateKey()]||0, minutes=Math.floor(sec/60);
+      rrEl('rrGoalText').textContent=minutes+' / '+rrPersonal.goal+' นาที'+(minutes>=rrPersonal.goal?' · สำเร็จแล้ว!':'');
+      rrEl('rrGoalBar').max=rrPersonal.goal;rrEl('rrGoalBar').value=Math.min(rrPersonal.goal,sec/60);
+    }
+    const rrCount=(row,key)=>Number.isFinite(Number(row?.[key]))?Math.max(0,Math.min(1000000,Number(row[key]))):0;
+    function rrRenderLearning() {
+      const session=captureSession();
+      const own=Boolean(session.uid&&sessionIsCurrent(session));
+      const rows=own?learningActivity:[]; const bank=own?savedVocab:[];
+      const days=[];const today=new Date();today.setHours(12,0,0,0);
+      for(let offset=27;offset>=0;offset--) {
+        const date=new Date(today);date.setDate(date.getDate()-offset);const key=getLocalDateKey(date);
+        const row=rows.find(x=>x.dateKey===key)||{};const sec=own?(rrPersonal.days[key]||0):0;
+        const reads=rrCount(row,'reads'),reviews=rrCount(row,'reviews'),quiz=rrCount(row,'quizAttempts'),stories=rrCount(row,'storiesCreated');
+        days.push({date,key,sec,reads,reviews,quiz,stories,questions:rrCount(row,'quizQuestions'),correct:rrCount(row,'quizCorrect'),active:sec>=60 || reads+reviews+quiz+stories>0});
+      }
+      const calendar=rrEl('rrCalendar');calendar.textContent='';
+      for(const day of days){const cell=document.createElement('span');cell.className='rr-day';cell.textContent=String(day.date.getDate());cell.dataset.active=String(day.active);cell.dataset.today=String(day.key===getLocalDateKey());cell.setAttribute('aria-label',day.key+(day.active?' มีกิจกรรม':' ไม่มีกิจกรรม'));calendar.appendChild(cell);}
+      const week=days.slice(-7);const total=key=>week.reduce((n,d)=>n+d[key],0);
+      const active=week.filter(d=>d.active).length;
+      rrEl('rrWeekly').textContent=`${active}/7 วัน · อ่าน ${Math.floor(total('sec')/60)} นาที (เครื่องนี้) · เปิดเรื่อง ${total('reads')} · ทบทวน ${total('reviews')} คำ · ควิซ ${total('quiz')} ครั้ง`;
+      const due=own?getDueVocab().length:0;
+      rrEl('rrInsight').textContent=due?('มี '+due+' คำรอทบทวน ลองเริ่ม Smart Review ก่อนอ่านเรื่องถัดไป'):active?'ลองรักษาความสม่ำเสมอด้วยเป้าหมายที่ตั้งไว้':'เริ่มอ่านเรื่องหรือทำควิซเพื่อสร้างประวัติการเรียนรู้';
+      const levels=[0,0,0,0,0];
+      for(const item of bank)levels[Math.min(4,Math.floor(rrCount(item,'reviewRepetitions')))]++;
+      rrEl('rrMastery').textContent=['ใหม่','ระดับ 1','ระดับ 2','ระดับ 3','ระดับ 4+'].map((label,i)=>label+': '+levels[i]).join(' · ');
+      const timeline=rrEl('rrTimeline');timeline.textContent='';
+      for(const day of days.filter(d=>d.active).reverse().slice(0,10)){const line=document.createElement('p');line.textContent=`${day.key} · อ่าน ${Math.floor(day.sec/60)} นาที · เปิดเรื่อง ${day.reads} · ทบทวน ${day.reviews} · ควิซ ${day.quiz} · สร้างเรื่อง ${day.stories}`;timeline.appendChild(line);}
+      if(!days.some(d=>d.active))timeline.textContent='ยังไม่มีกิจกรรม';
+      rrRenderDailySave();
+    }
+    function rrRenderDailySave() {
+      const word=rrToday()[0], btn=rrEl('rrDailySave');
+      const exists=savedVocab.some(item=>String(item.word).toLowerCase()===word);
+      btn.textContent=exists?'อยู่ในคลังแล้ว':'เก็บเข้าคลัง';btn.disabled=exists||Boolean(rrSavePending);
+    }
+    async function rrSaveDaily() {
+      const session=captureSession();if(!session.uid||!sessionIsCurrent(session)||rrSavePending)return;
+      const [word,phonetic,pos,meaning,sentence]=rrToday();
+      if(savedVocab.some(item=>String(item.word).toLowerCase()===word))return;
+      const op={session};rrSavePending=op;rrRenderDailySave();
+      const createdAt=Date.now(),item={word,phonetic,pos,meaning,sentence,explanation:meaning,createdAt,savedAt:new Date().toLocaleDateString('th-TH'),reviewIntervalDays:0,reviewRepetitions:0,reviewEase:2.5,reviewCount:0,nextReviewAt:createdAt,lastReviewedAt:null};
+      let ok=false;
+      try {
+        const ref=doc(db,'artifacts',appId,'users',session.uid,'savedVocab',word);
+        await runTransaction(db,async transaction=>{
+          assertSession(session);
+          const existing=await transaction.get(ref);
+          assertSession(session);
+          if(!existing.exists())transaction.set(ref,item);
+        });
+        ok=true;
+      } catch { /* preserve existing bank and retry explicitly */ }
+      if(rrSavePending!==op||!sessionIsCurrent(session))return;
+      rrSavePending=null;
+      if(ok){showToast('คำศัพท์พร้อมในคลังแล้ว');}
+      else showToast('บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง');
+      rrRenderDailySave();
+    }
+    function rrReaderChanged(){rrLastTick=0;}
+    function rrTick(now=new Date()) {
+      const key=getLocalDateKey(now), stamp=now.getTime();
+      rrEl('rrClock').textContent=now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+      if(key!==rrDayKey){
+        rrDayKey=key;rrLastTick=0;rrEl('rrDate').textContent=now.toLocaleDateString('th-TH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+        const [word,phonetic,pos,meaning,example,quote,thai]=rrToday(now);
+        rrEl('rrDailyWord').textContent=word+' '+phonetic;
+        rrEl('rrDailyMeaning').textContent=pos+' · '+meaning;rrEl('rrDailyExample').textContent=example;
+        rrEl('rrDailyQuote').textContent=quote;rrEl('rrDailyQuoteThai').textContent=thai;rrRenderDailySave();rrRenderLearning();
+      }
+      const hour=now.getHours();rrEl('rrGreeting').textContent=hour<12?'อรุณสวัสดิ์':hour<18?'สวัสดีตอนบ่าย':'สวัสดีตอนเย็น';
+      const session=captureSession(),rect=articleContentEl.getBoundingClientRect?.();
+      const blocked=['welcomeGuideOverlay','guestSignupOverlay','aiModalOverlay','learningProgressOverlay','smartReviewOverlay','vocabDrawerOverlay'].some(id=>{const node=rrEl(id);return node&&!node.classList.contains('hidden');});
+      const active=rrUid&&session.uid===rrUid&&sessionIsCurrent(session)&&!document.hidden&&!blocked&&rect&&rect.bottom>0&&rect.top<window.innerHeight;
+      if(active&&rrLastTick){
+        const elapsed=stamp-rrLastTick;if(elapsed>0&&elapsed<=6000){
+          rrPersonal.days[key]=Math.min(86400,(rrPersonal.days[key]||0)+elapsed/1000);
+          rrPersonal=rrValidPersonal(rrPersonal);rrPersist();rrRenderGoal();
+          if(Math.floor(stamp/60000)!==Math.floor(rrLastTick/60000))rrRenderLearning();
+        }
+      }
+      rrLastTick=active?stamp:0;
+    }
+    rrEl('rrFocus').onclick=()=>rrSetFocus(!document.body.classList.contains('rr-focus'));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('rr-focus'))rrSetFocus(false);});
+    for(const [id,key] of Object.entries({rrFont:'font',rrPaper:'paper',rrSize:'size',rrLeading:'leading',rrSpeech:'speech'}))rrEl(id).onchange=()=>{rrType[key]=['size','leading','speech'].includes(key)?Number(rrEl(id).value):rrEl(id).value;rrApplyType();if(key==='size'){fontScale=Math.round(rrType.size/19*100);rrEl('fontSizeLabel').textContent=fontScale+'%';}};
+    rrEl('rrResetType').onclick=()=>{rrType={...rrDefaults};fontScale=100;rrEl('fontSizeLabel').textContent='100%';rrApplyType();};
+    rrEl('rrGoalSelect').onchange=()=>{if(!rrUid||!sessionIsCurrent(captureSession()))return;rrPersonal.goal=rrValidPersonal({goal:Number(rrEl('rrGoalSelect').value)}).goal;rrPersist();rrRenderGoal();};
+    rrEl('rrClearLocal').onclick=()=>{
+      if(!rrUid||!sessionIsCurrent(captureSession()))return;
+      rrPersonal.days={};rrLastTick=0;const cleared=rrPersist();rrRenderGoal();rrRenderLearning();rrEl('rrClearStatus').textContent=cleared?'ล้างเวลาอ่านในเครื่องนี้แล้ว':'ล้างข้อมูลที่บันทึกไว้ไม่สำเร็จ โปรดลองอีกครั้ง';
+    };
+    rrEl('rrDailySpeak').onclick=()=>speakEnglish(rrToday()[0]);
+    rrEl('rrDailySave').onclick=rrSaveDaily;
+    rrApplyType(false);
+    fontScale=Math.round(rrType.size/19*100);rrEl("fontSizeLabel").textContent=fontScale+"%";
+    rrTick();
+    if(typeof window.setInterval==='function')window.setInterval(rrTick,5000);
+    document.addEventListener('visibilitychange',()=>{rrLastTick=0;});
 
     // Boot App
     document.body.classList.add('guest-mode');
