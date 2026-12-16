@@ -52,3 +52,23 @@ test("BYOK disabled or unauthenticated never forwards credentials; legacy route 
 test("daily feed is public read only and no auth token required",async()=>{
  const e=env();e.m.set("catalogue",JSON.stringify([{id:"daily-test"}]));const worker=createWorker({verify:async()=>{throw Error("not needed");}});assert.deepEqual(await (await worker.fetch(req("/daily",null,false),e)).json(),{stories:[{id:"daily-test"}],enabled:true});assert.equal((await worker.fetch(req("/daily",{data:"bad"}),e)).status,404);
 });
+
+test("scheduled handler awaits both generations and KV publication", async()=>{
+ const e=env(),ms=Date.parse("2026-12-16T23:00:00Z");let count=0;
+ const worker=createWorker({engine:{generate:async()=>{await new Promise(r=>setTimeout(r,5));return {text:JSON.stringify(sample("Scheduled "+(++count)))}}}});
+ await worker.scheduled({scheduledTime:ms},e,{waitUntil(){throw Error("must await directly");}});
+ assert.equal(count,2);assert.equal(JSON.parse(e.m.get("day:2026-12-17")).length,2);
+ assert.equal(JSON.parse(e.m.get("catalogue")).length,2);
+});
+test("scheduled reports incomplete safely, preserves partial and fills missing slot",async()=>{
+ const e=env(),ms=Date.parse("2026-12-16T23:00:00Z");let count=0;
+ const worker=createWorker({engine:{generate:async()=>{count++;if(count===2)throw Error("private provider detail");return {text:JSON.stringify(sample("Scheduled "+count))};}}});
+ await assert.rejects(worker.scheduled({scheduledTime:ms},e),{message:"DAILY_INCOMPLETE"});
+ assert.equal(JSON.parse(e.m.get("catalogue")).length,1);
+ await worker.scheduled({scheduledTime:ms},e);
+ assert.equal(count,3);assert.equal(JSON.parse(e.m.get("catalogue")).length,2);
+});
+test("scheduled disabled stays a no-op",async()=>{
+ const worker=createWorker({engine:{generate(){throw Error("must not generate");}}});
+ assert.equal(await worker.scheduled({scheduledTime:0},{}),undefined);
+});
