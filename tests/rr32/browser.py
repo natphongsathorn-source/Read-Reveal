@@ -29,11 +29,24 @@ with sync_playwright() as p:
   page.route('**/*',route)
   page.goto(url);page.wait_for_function("document.querySelector('#articleTitle').textContent.trim().length>0")
   page.locator('#startUsingReadRevealBtn').evaluate('(e)=>e.click()')
+  # Editorial route and layout smoke, using local CSS and a stubbed external CDN.
+  assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/editorial.css'))")
+  assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f5f2e9'
+  page.locator('#rrNavHome').click()
+  assert page.locator('#rr4DailyHeading').is_visible()
+  page.wait_for_function("document.querySelector('#rr4RecommendArt img')?.naturalWidth>0")
+  page.screenshot(path=f'/tmp/rr4-home-{width}.png')
   page.locator('#rrNavStudio').click()
   assert not page.locator('#rr32History').is_visible()
   page.locator('#googleLoginBtn').evaluate('(e)=>e.click()')
   page.wait_for_function("document.querySelectorAll('#rr32HistoryList article').length===3")
   assert page.locator('#rr32History .rr32-history-name').all_text_contents()==['New Robot City','Old Library','Unknown Fiction']
+  for nav in ('Home','Reader','Library','Vocabulary','Progress','Studio'):
+   page.locator('#rrNav'+nav).click()
+   assert page.locator('#rrNav'+nav).get_attribute('aria-current')=='page'
+   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),nav
+   page.screenshot(path=f'/tmp/rr4-{nav.lower()}-{width}.png')
+
   assert 'บันทึกแล้ว' in page.locator('#rr32HistoryList').inner_text()
   # Signed-in history search, bilingual genre filter and zero matches.
   page.locator('#rr32HistoryGenre').select_option('Science Fiction')
