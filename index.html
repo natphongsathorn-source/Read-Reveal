@@ -617,6 +617,54 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 @media(max-width:639px){header.sticky{position:relative!important;top:auto}#rrNavigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#rrNavigation button{font-size:12px;min-height:46px;gap:6px;line-height:1.2}#rrNavigation button::before{width:18px;height:18px;flex-basis:18px}#rrLibraryTools{grid-template-columns:1fr 1fr}#rrLibraryTools label:first-child{grid-column:1/-1}#rrLibraryClear{grid-column:1/-1}#rrHeaderBrand img{width:36px;height:36px}#rrReaderMeta{font-size:12px}}
 @media(forced-colors:active){#rrNavHome::before,#rrNavReader::before,#rrNavLibrary::before,#rrBrowseStories::before,#rrNavVocabulary::before,#rrNavProgress::before,#openLearningProgressBtn::before,#rrNavStudio::before,#openAiModalBtn::before,#generateAiStoryBtn::before,#openWelcomeGuideBtn::before,#toggleHighlightBtn::before,#pronounceWordBtn::before,#pronounceSentenceBtn::before,#rrDailySpeak::before,#reviewSpeakBtn::before,#openVocabDrawerBtn::before,#closeAiModalBtn::before,#closeVocabDrawerBtn::before,#closeGuestSignupBtn::before,#closeWelcomeGuideBtn::before,#closeLearningProgressBtn::before,#closeSmartReviewBtn::before,#exportJsonBtn::before,#exportCsvBtn::before,#importJsonBtn::before,#tabListMode::before,#tabFlashcardMode::before,#openSmartReviewBtn::before,#rrOpenReview::before,#deleteCustomArticleBtn::before,#rrBackToWord::before,#rrFocus::before,#rrContinue::before,#rrGuestRead::before,#googleLogoutBtn::before,.rr-line-icon{background:ButtonText;forced-color-adjust:none}}
 </style>
+
+<style id="rrDaily22Styles">
+#rrWorkspace .rr22-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:clamp(18px,4vw,32px);background:linear-gradient(120deg,#eaf3ea,#f5e9d4);color:#193b38;margin-bottom:16px;min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#rrWorkspace[data-part=morning] .rr22-hero{background:linear-gradient(120deg,#f5e5c6,#d7e7df)}
+#rrWorkspace[data-part=evening] .rr22-hero{background:linear-gradient(120deg,#654b69,#be876e);color:#fff}
+#rrWorkspace[data-part=night] .rr22-hero{background:linear-gradient(120deg,#142b46,#424c75);color:#fff}
+#rrWorkspace .rr22-hero .rr-muted{color:inherit;opacity:.85}
+.rr22-hero-copy{position:relative;z-index:1;min-width:0}
+.rr22-window{position:absolute;right:0;top:0;bottom:0;width:42%;overflow:hidden;opacity:.82;background:linear-gradient(90deg,transparent,#ffffff35),url('assets/story-warm.webp') center/cover;mask-image:linear-gradient(90deg,transparent,#000 38%);pointer-events:none}
+#rrWorkspace[data-part=morning] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-morning.webp)}
+#rrWorkspace[data-part=afternoon] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-afternoon.webp)}
+#rrWorkspace[data-part=evening] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-evening.webp)}
+#rrWorkspace[data-part=night] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-night.webp)}
+.rr22-window:before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:#fff4b6;right:27%;top:15%;box-shadow:0 0 34px #ffedac;animation:rr-breathe 7s infinite alternate}
+[data-part=night] .rr22-window:before{background:#c9e2ff;box-shadow:0 0 30px #a9c5ef}
+.rr22-window:after{content:"";position:absolute;inset:20% 0 0;background:radial-gradient(ellipse at 20% 38%,#fff8 0 8%,transparent 10%),radial-gradient(ellipse at 68% 53%,#fff5 0 12%,transparent 14%);animation:rr-drift 10s infinite alternate}
+.rr22-time{position:relative;z-index:1;background:#ffffff32;padding:8px 12px;border-radius:14px;white-space:nowrap;font-size:clamp(20px,4vw,30px)}
+.rr22-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.rr22-week span{text-align:center;display:grid;gap:5px;font-size:12px;color:var(--rr-muted)}
+.rr22-week b{display:grid;place-items:center;min-height:30px;border:1px solid var(--rr-line);border-radius:10px;font-size:13px}
+.rr22-week [data-active=true] b{background:#246b54;color:white;border-color:#246b54}
+.rr22-week [data-today=true] b{outline:2px solid #56a689;outline-offset:2px}
+.rr22-list{display:grid;gap:10px;margin-top:12px}
+.rr22-task{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rr-line);padding:8px 0}
+.rr22-task progress{width:76px;max-width:25%;accent-color:#3c9278}
+.rr22-challenge button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--rr-line);border-radius:12px;min-height:44px}
+.rr22-challenge button[data-correct=true]{border:2px solid #32956d}.rr22-challenge button[data-wrong=true]{border:2px solid #cb765c}
+.rr22-label{font-size:12px;color:var(--rr-muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rr22-label select{border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-surface);color:inherit;padding:6px}
+#rrScene{height:clamp(150px,28vw,260px);background:linear-gradient(120deg,#244652,#5f817a)}
+#rrScene .rr-art{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;animation:rr-art-breathe 18s ease-in-out infinite alternate;transform-origin:center}
+@keyframes rr-art-breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+#rrScene[data-art=lighthouse] .rr-art{background-image:url('assets/story-lighthouse.webp')}
+#rrScene[data-art=town] .rr-art{background-image:url('assets/story-town.webp')}
+#rrScene[data-art=manuscript] .rr-art{background-image:url('assets/story-manuscript.webp')}
+#rrScene[data-art=cat] .rr-art{background-image:url('assets/story-cat.webp')}
+#rrScene[data-art=ship] .rr-art{background-image:url('assets/story-ship.webp')}
+#rrScene[data-art=ocean] .rr-art{background-image:url('assets/story-ocean.webp')}
+#rrScene[data-art=plane] .rr-art{background-image:url('assets/story-plane.webp')}
+#rrScene[data-art=warm] .rr-art{background-image:url('assets/story-warm.webp')}
+#rrScene[data-art=city] .rr-art{background-image:url('assets/story-city.webp')}
+#rrScene[data-art=sea] .rr-art{background-image:url('assets/story-lighthouse.webp')}
+#rrScene[data-art=generic] .rr-art{background-image:none;background:linear-gradient(120deg,#233c49,#6b8b83)}
+#rrScene[data-art=generic] .rr-art:after{content:"";position:absolute;left:35%;right:35%;top:26%;bottom:22%;border-radius:10px 36px 36px 10px;background:linear-gradient(90deg,#e6dbc4 48%,#a9a58f 49% 51%,#e6dbc4 52%);box-shadow:0 12px 24px #13292b88;transform:rotate(-5deg)}
+#rrScene[data-motion=off] .rr-art,#rrWorkspace[data-motion=off] .rr22-window:before,#rrWorkspace[data-motion=off] .rr22-window:after,body:not([data-rr-page=home]) .rr22-window:before,body:not([data-rr-page=home]) .rr22-window:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.rr22-window:before,.rr22-window:after,#rrScene .rr-art{animation:none!important}}
+@media(max-width:480px){#rrWorkspace .rr22-hero{padding:16px;min-height:130px}.rr22-time{padding:5px 8px}.rr22-task{font-size:13px}}
+</style>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -700,15 +748,18 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
   <!-- Main Content -->
   <a id="rrSkipContent" href="#rrMain">ข้ามไปยังเนื้อหา</a>
   <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <div id="rrHome" data-rr-pages="home">
-      <div class="rr-page-head"><h2>เริ่มเรียนวันนี้</h2><p>อ่านภาษาอังกฤษ เปิดโลกคำศัพท์ใหม่ และสร้างนิสัยการเรียนในทุกวัน</p></div>
-      <div class="rr-panel"><div class="rr-muted">เรื่องที่กำลังอ่าน</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div>
-    </div>
-    <section id="rrWorkspace" data-rr-pages="home" aria-label="Living workspace">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4"><div><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2></div><time id="rrClock" class="text-2xl font-semibold tabular-nums"></time></div>
-      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">คำศัพท์ประจำวัน</p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
-      <div class="rr-tile"><p class="rr-muted">ประโยคประจำวัน</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p></div></div>
+    <section id="rrWorkspace" data-rr-pages="home" aria-label="บทเรียนประจำวัน" data-part="afternoon" data-motion="on">
+      <div class="rr22-hero"><div class="rr22-window" aria-hidden="true"></div><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
+      <div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div>
+      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">คำศัพท์ประจำวัน · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
+      <div class="rr-tile"><p class="rr-muted">ประโยคประจำวัน</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>
+      <div class="rr-tiles mt-4"><div class="rr-tile"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
+      <div class="rr-tile rr22-challenge"><h3 class="font-semibold">Daily Challenge</h3><p id="rr22Question"></p><div id="rr22Options"></div><p id="rr22Feedback" role="status" class="rr-muted"></p></div></div>
     </section>
+    <div id="rrHome" data-rr-pages="home">
+      
+      <div class="rr-panel"><div class="rr-muted">เรื่องที่กำลังอ่าน</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div><div class="rr-panel"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div>
+    </div>
     <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>พัฒนาการของฉัน</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
     <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
@@ -857,7 +908,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
             <!-- Thai Subtitle -->
           </p>
 
-          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div class="rr-orb"></div><div class="rr-hills"></div><div class="rr-hills rr-near"></div><div class="rr-front"></div><div class="rr-mist"></div><div class="rr-particles"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
+          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div class="rr-art"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
           <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
           <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
@@ -989,7 +1040,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 2.1 · v2.1.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 2.2 · v2.2.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -1816,7 +1867,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
       if (!articles.some(a => a.id === currentArticleId)) {
         currentArticleId = articles[0].id;
       }
-      renderArticleTabs();
+      renderArticleTabs();rrRenderLearning();
       if (previous !== articles.find(article => article.id === currentArticleId)) {
         resetInspector();
         renderCurrentArticle();
@@ -2336,7 +2387,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
         btn.onclick = () => {
           if (!isGoogleSignedIn()) return;
           stopFullReading();
-          if (currentArticleId !== art.id) recordLearningActivity({ reads: 1 });
+          if (currentArticleId !== art.id) {recordLearningActivity({ reads: 1 });rrResume={id:art.id,y:0};if(rrUid&&sessionIsCurrent(captureSession()))rrWrite('rr22.resume.'+rrUid,rrResume);}
           currentArticleId = art.id;
           resetInspector();
           renderArticleTabs();
@@ -3660,7 +3711,61 @@ Return JSON with:
       ['resilient','/rɪˈzɪliənt/','adjective','ฟื้นตัวได้ดี','The resilient tree survived the storm.','Learning is the quiet art of beginning again.','การเรียนรู้คือศิลปะแห่งการเริ่มต้นใหม่อย่างเงียบ ๆ'],
       ['subtle','/ˈsʌtəl/','adjective','ละเอียดอ่อน ไม่เด่นชัด','There was a subtle change in her voice.','Notice the little things; they often tell the whole story.','สังเกตสิ่งเล็ก ๆ เพราะมักบอกเล่าเรื่องราวทั้งหมด']
     ];
-    function rrToday(now=new Date()) { return rrDaily[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%rrDaily.length]; }
+    const rrLevelWords={
+ A1:[['book','/bʊk/','noun','หนังสือ','I read a book every day.','I like reading.','ฉันชอบอ่านหนังสือ','like + กริยาเติม -ing'],['happy','/ˈhæpi/','adjective','มีความสุข','She is happy today.','The sky is blue.','ท้องฟ้าเป็นสีฟ้า','be + คำคุณศัพท์'],['walk','/wɔːk/','verb','เดิน','We walk to school.','We walk together.','เราเดินด้วยกัน','Present simple ใช้บอกกิจวัตร']],
+ A2:[['borrow','/ˈbɒrəʊ/','verb','ยืม','Can I borrow your pen?','Can you help me?','คุณช่วยฉันได้ไหม','Can + ประธาน + กริยารูปเดิม'],['quiet','/ˈkwaɪət/','adjective','เงียบ','The room is quiet.','It is quieter here.','ที่นี่เงียบกว่า','-er ใช้เปรียบเทียบ'],['arrive','/əˈraɪv/','verb','มาถึง','They arrive at noon.','We arrived yesterday.','เรามาถึงเมื่อวาน','Past simple ใช้บอกอดีต']],
+ B1:rrDaily.slice(0,5), B2:[rrDaily[5],rrDaily[6],['perspective','/pəˈspektɪv/','noun','มุมมอง','Travel changed her perspective.','Try to see things from another perspective.','ลองมองสิ่งต่าง ๆ จากมุมมองอื่น','Try to + กริยารูปเดิม']],
+ C1:[['nuance','/ˈnjuːɑːns/','noun','ความแตกต่างเล็กน้อย','The translation missed a nuance.','Although the idea is simple, its nuances matter.','แม้แนวคิดจะเรียบง่าย รายละเอียดก็สำคัญ','Although เชื่อมข้อความที่ขัดแย้ง'],['ambiguous','/æmˈbɪɡjuəs/','adjective','กำกวม','His reply was ambiguous.','What she meant remains unclear.','สิ่งที่เธอหมายถึงยังไม่ชัดเจน','What-clause ทำหน้าที่ประธาน'],['coherent','/kəʊˈhɪərənt/','adjective','สอดคล้องเป็นเหตุเป็นผล','He gave a coherent explanation.','A coherent argument requires evidence.','ข้อโต้แย้งที่เป็นเหตุเป็นผลต้องมีหลักฐาน','requires เป็นกริยาเอกพจน์']],
+ C2:[['ephemeral','/ɪˈfemərəl/','adjective','ชั่วครู่ ไม่ยั่งยืน','The beauty of the moment was ephemeral.','However fleeting it may be, beauty matters.','แม้ความงามจะอยู่เพียงชั่วครู่ แต่ก็มีความหมาย','However + adjective แสดงการยอมรับเงื่อนไข'],['incongruous','/ɪnˈkɒŋɡruəs/','adjective','ไม่เข้ากัน','The modern lamp looked incongruous.','Had we noticed earlier, we might have acted.','หากเราสังเกตก่อนหน้านี้ เราอาจลงมือทำแล้ว','Had + ประธาน + past participle เป็น inversion'],['meticulous','/məˈtɪkjələs/','adjective','พิถีพิถัน','Her meticulous notes helped us.','Not only was she meticulous, but she was also patient.','เธอไม่เพียงพิถีพิถัน แต่ยังอดทนด้วย','Not only ที่ขึ้นต้นประโยคใช้ inversion']]
+ };
+ const rrAdditionalWords={
+ A1:[['window','/ˈwɪndəʊ/','noun','หน้าต่าง','Open the window, please.','Please sit here.','กรุณานั่งตรงนี้','Please + กริยารูปเดิม ใช้ขอร้อง'],['drink','/drɪŋk/','verb','ดื่ม','I drink water.','She drinks tea.','เธอดื่มชา','ประธานเอกพจน์บุรุษที่สามเติม -s'],['small','/smɔːl/','adjective','เล็ก','It is a small room.','This is my room.','นี่คือห้องของฉัน','This is + คำนาม'],['friend','/frend/','noun','เพื่อน','She is my friend.','We are friends.','พวกเราเป็นเพื่อนกัน','We + are']],
+ A2:[['choose','/tʃuːz/','verb','เลือก','Choose a story you like.','I chose a blue bag.','ฉันเลือกกระเป๋าสีฟ้า','chose เป็นอดีตของ choose'],['usually','/ˈjuːʒuəli/','adverb','โดยปกติ','I usually read at night.','She usually wakes up early.','เธอมักตื่นแต่เช้า','usually วางก่อนกริยาหลัก'],['journey','/ˈdʒɜːni/','noun','การเดินทาง','The journey took two hours.','It takes an hour to get there.','ใช้เวลาหนึ่งชั่วโมงกว่าจะถึง','It takes + เวลา + to-infinitive'],['instead','/ɪnˈsted/','adverb','แทน','We stayed home instead.','I drank tea instead of coffee.','ฉันดื่มชาแทนกาแฟ','instead of + คำนาม']],
+ B1:[['discover','/dɪˈskʌvə/','verb','ค้นพบ','They discovered a hidden room.','I have discovered a new hobby.','ฉันค้นพบงานอดิเรกใหม่','have + past participle คือ present perfect'],['confident','/ˈkɒnfɪdənt/','adjective','มั่นใจ','He felt confident before the exam.','I am getting more confident.','ฉันกำลังมั่นใจมากขึ้น','get + adjective บอกการเปลี่ยนแปลง']],
+ B2:[['remarkable','/rɪˈmɑːkəbl/','adjective','โดดเด่น','She made remarkable progress.','What a remarkable discovery!','เป็นการค้นพบที่น่าทึ่งจริง ๆ','What a + adjective + noun แสดงอุทาน'],['anticipate','/ænˈtɪsɪpeɪt/','verb','คาดการณ์','We anticipate some delays.','I did not anticipate meeting her.','ฉันไม่ได้คาดว่าจะพบเธอ','anticipate + gerund'],['reluctant','/rɪˈlʌktənt/','adjective','ลังเล ไม่เต็มใจ','He was reluctant to leave.','She seemed reluctant to answer.','เธอดูเหมือนไม่เต็มใจตอบ','reluctant to + กริยารูปเดิม'],['emerge','/ɪˈmɜːdʒ/','verb','ปรากฏขึ้น','A pattern began to emerge.','New details have emerged.','รายละเอียดใหม่ปรากฏขึ้นแล้ว','present perfect เชื่อมอดีตกับปัจจุบัน']],
+ C1:[['plausible','/ˈplɔːzəbl/','adjective','มีความเป็นไปได้','Her explanation sounded plausible.','It seems plausible that she forgot.','ดูเป็นไปได้ว่าเธอลืม','It seems + adjective + that-clause'],['scrutinize','/ˈskruːtɪnaɪz/','verb','ตรวจสอบอย่างละเอียด','They scrutinized the evidence.','The evidence should be scrutinized.','หลักฐานควรได้รับการตรวจสอบอย่างละเอียด','should be + past participle คือ passive'],['undermine','/ˌʌndəˈmaɪn/','verb','บั่นทอน','The delay undermined their confidence.','Repeated errors can undermine trust.','ความผิดซ้ำ ๆ อาจบั่นทอนความไว้วางใจ','can + กริยารูปเดิม'],['profound','/prəˈfaʊnd/','adjective','ลึกซึ้ง','The book had a profound impact.','Rarely have I read such a moving story.','น้อยครั้งที่ฉันได้อ่านเรื่องที่ซาบซึ้งเช่นนี้','Rarely ขึ้นต้นประโยคใช้ inversion']],
+ C2:[['equivocal','/ɪˈkwɪvəkl/','adjective','คลุมเครือ สองแง่สองง่าม','His statement was equivocal.','Were the evidence clearer, we could decide.','หากหลักฐานชัดเจนกว่านี้ เราคงตัดสินใจได้','Were + ประธาน ใช้แทน if ในเงื่อนไขสมมติ'],['ubiquitous','/juːˈbɪkwɪtəs/','adjective','พบเห็นได้ทุกที่','Smartphones are ubiquitous.','So ubiquitous are these devices that we barely notice them.','อุปกรณ์เหล่านี้พบได้ทั่วไปจนแทบไม่สังเกต','So + adjective + inversion + that'],['intractable','/ɪnˈtræktəbl/','adjective','แก้ไขได้ยาก','They faced an intractable problem.','Were it not for her help, we would still be struggling.','หากไม่ได้ความช่วยเหลือจากเธอ เราคงยังลำบาก','Were it not for ใช้สร้างเงื่อนไขสมมติ'],['perfunctory','/pəˈfʌŋktəri/','adjective','ทำอย่างขอไปที','He gave a perfunctory reply.','Little did we know how much it mattered.','เราแทบไม่รู้เลยว่ามันสำคัญเพียงใด','Little ขึ้นต้นประโยคใช้ inversion']]
+ };
+ for(const level of Object.keys(rrAdditionalWords))rrLevelWords[level].push(...rrAdditionalWords[level]);
+ const rrGrammar=['คำคุณศัพท์ ordinary และ extraordinary ขยายคำนาม days','to understand และ to finish เป็น infinitive','into another world เป็นบุพบทบอกทิศทาง','enough to + กริยา แสดงระดับที่เพียงพอ','begins with + คำนาม บอกจุดเริ่มต้น','of beginning again ใช้ gerund หลังบุพบท','often เป็น adverb บอกความถี่'];
+ let rrLearningLevel='B1',rrChallenge={},rrRecommendation=null;
+ function rrToday(now=new Date()) { const pool=rrLevelWords[rrLearningLevel]||rrDaily;return pool[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%pool.length]; }
+ function rr22Key(){return 'rr22.daily.'+(rrUid||'guest');}
+ function rr22Load(){const raw=rrRead(rr22Key(),{});rrLearningLevel=Object.hasOwn(rrLevelWords,raw?.level)?raw.level:'B1';rrChallenge=raw?.challenge&&typeof raw.challenge==='object'?raw.challenge:{};rrEl('rrDailyLevel').value=rrLearningLevel;rr22RenderDaily();}
+ function rr22Persist(){rrWrite(rr22Key(),{level:rrLearningLevel,challenge:rrChallenge});}
+ function rr22RenderDaily(now=new Date()){
+   const row=rrToday(now),[word,phonetic,pos,meaning,example,quote,thai,grammar]=row;
+   rrEl('rrDailyWord').textContent=word+' '+phonetic;rrEl('rrDailyBadge').textContent=rrLearningLevel;
+   rrEl('rrDailyMeaning').textContent=pos+' · '+meaning;rrEl('rrDailyExample').textContent=example;
+   rrEl('rrDailyQuote').textContent=quote;rrEl('rrDailyQuoteThai').textContent=thai;rrEl('rrDailyGrammar').textContent='Grammar: '+(grammar||rrGrammar[rrDaily.indexOf(row)]||'');
+   const key=getLocalDateKey(now)+'|'+rrLearningLevel+'|'+word,opts=rrLevelWords[rrLearningLevel].filter(x=>x!==row).slice(0,2).map(x=>x[3]);opts.splice(Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%3,0,meaning);
+   rrEl('rr22Question').textContent='คำว่า “'+word+'” หมายถึงอะไร?';const box=rrEl('rr22Options');box.textContent='';
+   const answer=rrChallenge.key===key?rrChallenge.answer:null;
+   for(const option of opts){const b=document.createElement('button');b.type='button';b.textContent=option;b.disabled=answer===meaning;if(answer===option)b.dataset[answer===meaning?'correct':'wrong']='true';b.onclick=()=>{rrChallenge={key,answer:option};rr22Persist();rr22RenderDaily(now);rrRenderLearning();};box.appendChild(b);}
+   rrEl('rr22Feedback').textContent=answer===meaning?'ถูกต้อง! ทำภารกิจสำเร็จ':answer?'ยังไม่ถูก ลองอีกครั้งนะ':'เลือกคำตอบหนึ่งข้อ';
+   rrRenderDailySave();
+ }
+ function rr22Progress(days,own,bank){
+   const week=days.slice(-7),box=rrEl('rr22Week');box.textContent='';
+   for(const day of week){const cell=document.createElement('span');cell.dataset.active=String(day.active);cell.dataset.today=String(day.key===getLocalDateKey());cell.setAttribute('aria-label',day.key+(day.active?' มีกิจกรรม':' ไม่มีกิจกรรม'));cell.textContent=day.date.toLocaleDateString('th-TH',{weekday:'short'});const mark=document.createElement('b');mark.textContent=day.active?'✓':String(day.date.getDate());cell.appendChild(mark);box.appendChild(cell);}
+   let streak=0;const reverse=[...days].reverse();if(!reverse[0]?.active)reverse.shift();for(const d of reverse){if(!d.active)break;streak++;}
+   rrEl('rr22Streak').textContent=own?'เรียนต่อเนื่อง '+Math.max(streak,getLearningStreak())+' วัน':'เริ่มสร้างนิสัยการเรียนของคุณ';
+   const today=days[days.length-1],saved=bank.filter(x=>Number.isFinite(x.createdAt)&&getLocalDateKey(new Date(x.createdAt))===today.key).length;
+   const challenge=rrChallenge.key===today.key+'|'+rrLearningLevel+'|'+rrToday()[0]&&rrChallenge.answer===rrToday()[3];
+   const tasks=[['เปิดหรืออ่านบทอ่าน',today.reads||today.sec>=60?1:0,1],['บันทึกคำศัพท์ใหม่',saved,5],['ทบทวนคำศัพท์',today.reviews,3],['Daily Challenge',challenge?1:0,1]];
+   const list=rrEl('rr22Tasks');list.textContent='';for(const [label,n,max] of tasks){const line=document.createElement('div');line.className='rr22-task';const text=document.createElement('span');text.textContent=label+' · '+Math.min(n,max)+'/'+max;const bar=document.createElement('progress');bar.max=max;bar.value=Math.min(n,max);bar.setAttribute('aria-label',label);line.appendChild(text);line.appendChild(bar);list.appendChild(line);}
+   rrEl('rr22GuestHint').hidden=own;rrEl('rr22Review').textContent=own&&getDueVocab().length?'ทบทวนคำศัพท์ · '+getDueVocab().length+' คำถึงกำหนด':'ทบทวนคำศัพท์';
+   const candidates=own?articles:INITIAL_ARTICLES.slice(0,1);
+   const levels=Object.keys(rrLevelWords),chosen=levels.indexOf(rrLearningLevel);
+   const recent=days.slice(-7),questions=recent.reduce((n,d)=>n+d.questions,0),correct=recent.reduce((n,d)=>n+d.correct,0);
+   const targetLevel=own&&questions>=6&&correct/questions<.5?levels[Math.max(0,chosen-1)]:rrLearningLevel;
+   const match=candidates.filter(x=>String(x.level||'').includes(targetLevel)&&x.id!==currentArticleId);
+   rrRecommendation=(match.length?match:candidates.filter(x=>x.id!==currentArticleId))[0]||candidates[0];
+   rrEl('rr22Recommend').textContent=rrRecommendation?.title||'ยังไม่มีบทอ่าน';
+   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved)rrEl('rrContinueTitle').textContent=saved.title;}
+   rrEl('rr22RecommendWhy').textContent=match.length?(targetLevel!==rrLearningLevel?'แนะนำระดับ '+targetLevel+' เพื่อฝึกพื้นฐานจากผลควิซในสัปดาห์นี้':'ตรงกับระดับ '+rrLearningLevel):own?'บทอ่านที่มีในคลัง · '+(rrRecommendation?.level||''):'เรื่องทดลองอ่านฟรี';
+ }
+
     function rrApplyType(save=true) {
       rrType=rrValidType(rrType);
       const fonts={editorial:'"Source Serif 4","Noto Sans Thai",Georgia,serif',modern:'var(--rr-font-ui)',classic:'Georgia,"Noto Sans Thai",serif'};
@@ -3686,14 +3791,14 @@ Return JSON with:
     }
     function rrResetPersonal() {
       rrUid=null;rrPersonal={goal:10,days:{}};rrLastTick=0;rrSavePending=null;
-      rrSetFocus(false);rrEl('rrDailySave').disabled=false;rrEl('rrGoalSelect').value='10';rrEl('rrClearStatus').textContent='';
+      rr22Load();rrSetFocus(false);rrEl('rrDailySave').disabled=false;rrEl('rrGoalSelect').value='10';rrEl('rrClearStatus').textContent='';
       rrRenderLearning();rrRenderGoal();
       const adaptive=rrEl('aiPersonalizeToggle');if(adaptive)adaptive.checked=false;
     }
     function rrLoadPersonal() {
       const session=captureSession();
       const uid=session.uid && sessionIsCurrent(session)?session.uid:null;
-      if(uid!==rrUid){rrUid=uid;rrLastTick=0;rrPersonal=uid?rrValidPersonal(rrRead('rr2.reader.'+uid,{})):{goal:10,days:{}};}
+      if(uid!==rrUid){rrUid=uid;rrLastTick=0;rrPersonal=uid?rrValidPersonal(rrRead('rr2.reader.'+uid,{})):{goal:10,days:{}};rr22Load();}
       rrEl('rrGoalSelect').value=String(rrPersonal.goal);rrRenderGoal();rrRenderLearning();
     }
     function rrPersist() {
@@ -3729,6 +3834,7 @@ Return JSON with:
       const timeline=rrEl('rrTimeline');timeline.textContent='';
       for(const day of days.filter(d=>d.active).reverse().slice(0,10)){const line=document.createElement('p');line.textContent=`${day.key} · อ่าน ${Math.floor(day.sec/60)} นาที · เปิดเรื่อง ${day.reads} · ทบทวน ${day.reviews} · ควิซ ${day.quiz} · สร้างเรื่อง ${day.stories}`;timeline.appendChild(line);}
       if(!days.some(d=>d.active))timeline.textContent='ยังไม่มีกิจกรรม';
+      rr22Progress(days,own,bank);
       rrRenderDailySave();
     }
     function rrRenderDailySave() {
@@ -3765,12 +3871,10 @@ Return JSON with:
       rrEl('rrClock').textContent=now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
       if(key!==rrDayKey){
         rrDayKey=key;rrLastTick=0;rrEl('rrDate').textContent=now.toLocaleDateString('th-TH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-        const [word,phonetic,pos,meaning,example,quote,thai]=rrToday(now);
-        rrEl('rrDailyWord').textContent=word+' '+phonetic;
-        rrEl('rrDailyMeaning').textContent=pos+' · '+meaning;rrEl('rrDailyExample').textContent=example;
-        rrEl('rrDailyQuote').textContent=quote;rrEl('rrDailyQuoteThai').textContent=thai;rrRenderDailySave();rrRenderLearning();
+        rr22RenderDaily(now);rrRenderLearning();
       }
-      const hour=now.getHours();rrEl('rrGreeting').textContent=hour<12?'อรุณสวัสดิ์':hour<18?'สวัสดีตอนบ่าย':'สวัสดีตอนเย็น';
+      const hour=now.getHours(),part=hour>=5&&hour<12?'morning':hour>=12&&hour<17?'afternoon':hour>=17&&hour<20?'evening':'night';
+      rrEl('rrWorkspace').dataset.part=part;rrEl('rrGreeting').textContent={morning:'อรุณสวัสดิ์',afternoon:'สวัสดีตอนบ่าย',evening:'สวัสดีตอนเย็น',night:'สวัสดีตอนค่ำ'}[part];
       const session=captureSession(),rect=articleContentEl.getBoundingClientRect?.();
       const blocked=['welcomeGuideOverlay','guestSignupOverlay','aiModalOverlay','learningProgressOverlay','smartReviewOverlay','vocabDrawerOverlay'].some(id=>{const node=rrEl(id);return node&&!node.classList.contains('hidden');});
       const active=document.body.dataset.rrPage==='reader'&&rrUid&&session.uid===rrUid&&sessionIsCurrent(session)&&!document.hidden&&!blocked&&rect&&rect.bottom>0&&rect.top<window.innerHeight;
@@ -3794,6 +3898,12 @@ Return JSON with:
     };
     rrEl('rrDailySpeak').onclick=()=>speakEnglish(rrToday()[0]);
     rrEl('rrDailySave').onclick=rrSaveDaily;
+    rrEl('rrDailyLevel').onchange=()=>{if(!Object.hasOwn(rrLevelWords,rrEl('rrDailyLevel').value))return;rrLearningLevel=rrEl('rrDailyLevel').value;rr22Persist();rr22RenderDaily();rrRenderLearning();};
+    rrEl('rrSentenceSpeak').onclick=()=>speakEnglish(rrToday()[5]);
+    rrEl('rr22Start').onclick=()=>rrEl('rrContinue').click();
+    rrEl('rr22Review').onclick=()=>rrEl('openSmartReviewBtn').click();
+    rrEl('rr22OpenRecommend').onclick=()=>{if(!rrRecommendation)return;if(!isGoogleSignedIn()){rrNavigate('reader');return;}if(!sessionIsCurrent(captureSession()))return;const target=articles.find(a=>a.id===rrRecommendation.id);if(!target)return;stopFullReading();if(target.id!==currentArticleId){recordLearningActivity({reads:1});rrResume={id:target.id,y:0};if(rrUid)rrWrite('rr22.resume.'+rrUid,rrResume);}currentArticleId=target.id;resetInspector();renderArticleTabs();renderCurrentArticle();rrNavigate('reader');};
+    rr22Load();
     rrApplyType(false);
     fontScale=Math.round(rrType.size/19*100);rrEl("fontSizeLabel").textContent=fontScale+"%";
     rrTick();
@@ -3817,7 +3927,7 @@ Return JSON with:
       if (!rrRoutes.includes(page)) return;
       if (document.body.dataset.rrPage===page && page==='reader') scroll=false;
       if (page !== 'reader') {
-        if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};
+        if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) {rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};if(rrUid&&sessionIsCurrent(captureSession()))rrWrite('rr22.resume.'+rrUid,rrResume);}
         rrSetFocus(false); stopFullReading();
       }
       document.body.dataset.rrPage=page;
@@ -3829,20 +3939,34 @@ Return JSON with:
       if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:page==='reader'&&rrResume?.id===currentArticleId?rrResume.y:0,behavior:'auto'});
     }
     function rrSceneFor(article) {
-      const text=[article.category,article.title].join(' ').toLowerCase();
-      if(/ทะเล|เรือ|ocean|lighthouse|sea|ship|island|beach/.test(text))return 'sea';
+      const title=String(article.title||'').toLowerCase(),text=[article.category,title,...(Array.isArray(article.paragraphs)?article.paragraphs.slice(0,2):[])].join(' ').toLowerCase();
+      if(/lighthouse|ประภาคาร/.test(title))return 'lighthouse';
+      if(/dancing plague|strasbourg/.test(title))return 'town';
+      if(/voynich|manuscript|library|ห้องสมุด/.test(title))return 'manuscript';
+      if(/\bcats?\b|แมว/.test(title))return 'cat';
+      if(/mary celeste|ghost ship/.test(title))return 'ship';
+      if(/octopus|octopuses|ปลาหมึก/.test(title))return 'ocean';
+      if(/d\.b\. cooper|airplane|aircraft|เครื่องบิน/.test(title))return 'plane';
+      if(/\boctopus(?:es)?\b|ปลาหมึก/.test(text))return 'ocean';
+      if(/\b(?:cat|cats|kitten|kittens)\b|แมว/.test(text))return 'cat';
+      if(/\b(?:airplane|aircraft|aviation)\b|เครื่องบิน/.test(text))return 'plane';
+      if(/ทะเล|ocean|\bsea\b|island|beach|coast/.test(text))return 'sea';
+      if(/\bship\b|sailboat|เรือ/.test(text))return 'ship';
       if(/ไซไฟ|วิทยาศาสตร์|science|cyber|space|technology|robot|city/.test(text))return 'city';
       if(/ชีวิต|รัก|ตลก|romance|comedy|slice of life|cafe|coffee/.test(text))return 'warm';
-      if(/ปริศนา|สยอง|ลึกลับ|mystery|horror|thriller|historical/.test(text))return 'night';
-      return 'forest';
+      if(/historical|ประวัติศาสตร์|medieval|village|old town/.test(text))return 'town';
+      if(/library|manuscript|bookshop|ห้องสมุด/.test(text))return 'manuscript';
+      return 'generic';
     }
     function rrRenderScene(article) {
       rrEl('rrContinueTitle').textContent=article.title;
       const wordCount=(article.paragraphs.join(' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
       rrEl('rrReadingEstimate').textContent=wordCount+' คำ · เวลาอ่านประมาณ '+Math.max(1,Math.ceil(wordCount/140))+' นาที';
       const scene=rrSceneFor(article);
-      rrEl('rrScene').dataset.scene=scene;
-      rrEl('rrSceneLabel').textContent='Living Story · '+({sea:'ทะเล',city:'เมืองและไซไฟ',warm:'บรรยากาศอบอุ่น',night:'ค่ำคืนลึกลับ',forest:'ธรรมชาติและแฟนตาซี'}[scene])+' (ภาพบรรยากาศประกอบ)';
+      const labels={lighthouse:'ประภาคาร',town:'เมืองประวัติศาสตร์',manuscript:'หนังสือและห้องสมุด',cat:'แมว',ship:'เรือกลางทะเล',ocean:'ใต้ทะเล',plane:'การเดินทางทางอากาศ',warm:'ชีวิตประจำวัน',city:'เมืองและเทคโนโลยี',sea:'ชายฝั่งทะเล',generic:'บทอ่าน'};
+      const el=rrEl('rrScene');el.dataset.scene=scene;el.dataset.art=scene;
+      rrEl('rrSceneLabel').textContent='ภาพประกอบ · '+labels[scene];
+      rrRenderLearning();
     }
     let rrMotion=rrRead('rr2.livingMotion.v1',true)!==false;
     function rrApplyMotion(){
@@ -3851,9 +3975,10 @@ Return JSON with:
       rrEl('rrMotionToggle').setAttribute('aria-pressed',String(rrMotion&&!reduced));
       rrEl('rrMotionToggle').textContent=reduced?'ลดการเคลื่อนไหวตามระบบ':rrMotion?'หยุดภาพเคลื่อนไหว':'เล่นภาพเคลื่อนไหว';
       rrEl('rrMotionToggle').disabled=Boolean(reduced);
+      rrEl('rrWorkspace').dataset.motion=rrMotion&&!reduced?'on':'off';rrEl('rrHomeMotion').setAttribute('aria-pressed',String(rrMotion&&!reduced));rrEl('rrHomeMotion').textContent=rrEl('rrMotionToggle').textContent;rrEl('rrHomeMotion').disabled=Boolean(reduced);
     }
     rrNavIds.forEach((id,index)=>rrEl(id).onclick=()=>rrNavigate(rrRoutes[index]));
-    rrEl('rrContinue').onclick=()=>rrNavigate('reader');
+    rrEl('rrContinue').onclick=()=>{if(!rrResume&&rrUid&&sessionIsCurrent(captureSession())){const saved=rrRead('rr22.resume.'+rrUid,null);const target=saved&&articles.find(a=>a.id===saved.id);if(target&&Number.isFinite(saved.y)&&saved.y>=0){rrResume={id:target.id,y:Math.min(saved.y,100000)};currentArticleId=target.id;resetInspector();renderArticleTabs();renderCurrentArticle();}}rrNavigate('reader');};
     rrEl('rrBrowseStories').onclick=()=>rrNavigate('library');
     rrEl('rrGuestRead').onclick=()=>rrNavigate('reader');
     rrEl('rrOpenBank').onclick=()=>rrEl('openVocabDrawerBtn').click();
@@ -3863,7 +3988,7 @@ Return JSON with:
     rrEl('rrLibrarySource').onchange=renderArticleTabs;
     rrEl('rrLibraryClear').onclick=()=>{rrEl('rrLibrarySearch').value='';rrEl('rrLibraryLevel').value='all';rrEl('rrLibrarySource').value='all';renderArticleTabs();};
     rrEl('rrBackToWord').onclick=()=>{if(activeWordEl){activeWordEl.scrollIntoView?.({block:'center',behavior:'auto'});activeWordEl.focus?.({preventScroll:true});}};
-    rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};
+    rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};rrEl('rrHomeMotion').onclick=rrEl('rrMotionToggle').onclick;
     if(typeof window.matchMedia==='function')window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',rrApplyMotion);
     rrApplyMotion();
     rrNavigate('reader',false);
