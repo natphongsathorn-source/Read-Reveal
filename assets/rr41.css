@@ -1,0 +1,22 @@
+/* RR4.1 — consistent editorial forms and real illustrated motion */
+#rr41DailyPanel[hidden]{display:none!important}
+#rr41DailyPanel{margin:22px 0;padding:20px;border-top:3px solid var(--rr4-green)}
+#rr41DailyTitle,#rr41ConnectTitle{font-family:var(--rr4-head);font-size:1.4rem}
+#rr41DailyList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rr41-daily-story{display:grid;grid-template-columns:100px minmax(0,1fr);text-align:left;align-items:center;gap:12px;background:var(--rr4-white);border:1px solid var(--rr4-border);padding:10px;border-radius:8px;min-height:72px;color:var(--rr4-ink)}
+.rr41-daily-story .rr31-cover{aspect-ratio:16/9;overflow:hidden}
+.rr41-connect{display:grid;gap:10px;padding:16px;border:1px solid var(--rr4-border);border-radius:10px;background:var(--rr31-ai-bg);margin-bottom:18px}
+.rr41-connect label{font-size:13px;font-weight:600}
+.rr41-connect input:not([type=checkbox]),.rr41-connect select{width:100%;min-height:44px;border:1px solid var(--rr4-border);border-radius:8px;padding:9px;min-width:0}
+.rr41-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.rr41-consent input{flex:none;margin-top:4px}
+#rr41Manual{max-width:min(600px,94vw);max-height:85vh;overflow:auto;border-radius:14px;border:1px solid var(--rr4-border);padding:24px;background:var(--rr4-white);color:var(--rr4-ink)}
+#rr41Manual::backdrop{background:#14271cb0}
+#rr41Manual h3{font-size:1.6rem}#rr41Manual h4{font-weight:700;margin-top:16px}#rr41Manual ol{list-style:decimal;padding-left:24px;line-height:1.7}#rr41Manual a{text-decoration:underline;color:var(--rr4-green)}#rr41Manual .rr-action{margin-top:16px}
+#rrScene .rr-art{animation:none!important;transform:none!important;background:none!important;opacity:1!important}
+#rrScene::before,#rrScene::after,#rrScene .rr32-scene-effects{display:none!important;animation:none!important}
+.rr41-art{width:100%;height:100%;object-fit:cover;display:block}
+#rrScene .rr41-art{position:absolute;inset:0}
+#rrScene[data-motion=off] .rr41-art{animation:none!important}
+.rr31-cover img[hidden]{display:none!important}
+@media(max-width:600px){#rr41DailyList{grid-template-columns:1fr}.rr41-connect{padding:12px}}

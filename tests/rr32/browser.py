@@ -34,7 +34,7 @@ with sync_playwright() as p:
   assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f5f2e9'
   page.locator('#rrNavHome').click()
   assert page.locator('#rr4DailyHeading').is_visible()
-  page.wait_for_function("document.querySelector('#rr4RecommendArt img')?.naturalWidth>0")
+  assert page.locator('#rr4RecommendArt canvas').is_visible()
   page.screenshot(path=f'/tmp/rr4-home-{width}.png')
   page.locator('#rrNavStudio').click()
   assert not page.locator('#rr32History').is_visible()
@@ -56,29 +56,27 @@ with sync_playwright() as p:
   page.locator('#rr32HistorySearch').fill('')
   page.locator('#rr32HistoryGenre').select_option('all')
   page.locator('#rr32History').scroll_into_view_if_needed()
-  page.wait_for_function("Array.from(document.querySelectorAll('#rr32HistoryList img')).every(i=>i.complete && i.naturalWidth>0)")
+  assert page.locator('#rr32HistoryList canvas').count()==3
   assert not page.locator('#rr32History').evaluate('(e)=>e.scrollWidth>e.clientWidth+3')
   page.locator('#rr32History').screenshot(path=f'/tmp/rr32-history-{width}.png')
-  # Open a previous story; static art remains at rest, independently animated effect moves.
+  # Real illustrated movement: a canvas frame changes while running, pauses on request.
   page.get_by_role('button',name='เปิดอ่าน New Robot City').click()
   assert page.locator('#articleTitle').inner_text()=='New Robot City'
-  page.wait_for_function("document.querySelector('#rr32SceneArt img')?.naturalWidth>0")
-  assert 'story-city.webp' in page.locator('#rr32SceneArt img').get_attribute('src')
-  assert page.locator('#rrScene .rr-art').evaluate("(e)=>getComputedStyle(e).animationName")=='none'
-  effect=page.locator('#rrScene .rr32-effect-a')
-  assert effect.evaluate("(e)=>getComputedStyle(e).animationPlayState")=='running'
-  before=effect.evaluate("(e)=>getComputedStyle(e).transform")
-  page.wait_for_function("(v)=>getComputedStyle(document.querySelector('#rrScene .rr32-effect-a')).transform!==v",arg=before)
-  shot1=page.locator('#rrScene').screenshot(animations='allow')
-  page.wait_for_timeout(420)
-  shot2=page.locator('#rrScene').screenshot(animations='allow')
-  assert shot1 != shot2, 'rendered frames should differ'
+  canvas=page.locator('#rr32SceneArt canvas')
+  assert canvas.is_visible()
+  before=canvas.evaluate("(e)=>e.toDataURL()")
+  page.wait_for_function("(v)=>document.querySelector('#rr32SceneArt canvas').toDataURL()!==v",arg=before)
+  assert page.locator('#rrScene .rr32-scene-effects').count()==0
   page.locator('#rrMotionToggle').click()
-  assert effect.evaluate("(e)=>getComputedStyle(e).animationPlayState")=='paused'
-  assert page.locator('#rrScene .rr32-scene-effects').evaluate("(e)=>getComputedStyle(e).visibility")=='hidden'
+  paused=canvas.evaluate("(e)=>e.toDataURL()")
+  page.wait_for_timeout(300)
+  assert canvas.evaluate("(e)=>e.toDataURL()")==paused
   page.locator('#rrMotionToggle').click()
   page.emulate_media(reduced_motion='reduce')
-  assert page.locator('#rrScene .rr32-scene-effects').evaluate("(e)=>getComputedStyle(e).display")=='none'
+  page.wait_for_timeout(100)
+  paused=canvas.evaluate("(e)=>e.toDataURL()")
+  page.wait_for_timeout(300)
+  assert canvas.evaluate("(e)=>e.toDataURL()")==paused
   page.emulate_media(reduced_motion='no-preference')
   # Combined filters plus all card covers load and generic cover uses a local fallback.
   page.locator('#rrNavLibrary').click()
@@ -90,9 +88,7 @@ with sync_playwright() as p:
   page.locator('#rrLibraryClear').click()
   assert page.locator('#rrLibraryGenre').input_value()=='all'
   page.locator('#rrLibrarySearch').fill('Unknown Fiction')
-  page.locator('#articleTabs img').scroll_into_view_if_needed()
-  page.wait_for_function("document.querySelector('#articleTabs img')?.naturalWidth>0")
-  assert 'story-manuscript.webp' in page.locator('#articleTabs img').get_attribute('src')
+  assert page.locator('#articleTabs canvas').is_visible()
   page.locator('#rrNavStudio').click()
   # Account switch must wipe all records of A, including history search and genre selections.
   page.locator('#rr32HistorySearch').fill('New')

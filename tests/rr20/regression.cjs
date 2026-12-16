@@ -33,7 +33,7 @@ function fixture(initialUid=null){
 let results=[];
 async function test(name,fn){if(process.env.QA40_TARGETED==='1' && name.startsWith('R02 storage blocked'))return;try{const detail=await fn();results.push({name,result:'PASS',detail:detail||''});}catch(e){results.push({name,result:'FAIL',detail:e.message});}}
 const make=async(uid=null)=>{const f=fixture(uid);await pause();assert.equal(f.q.state.authStateReady,true);return f};
-const signed=async()=>{const f=await make();await f.q.linkGoogleAccount();await pause();return f};
+const signed=async()=>{const f=await make();await f.q.linkGoogleAccount();await pause();f.E("rr41Provider").value="gemini";f.E("rr41Model").value="gemini-3.5-flash-lite";f.E("rr41Key").value="fixture-key-only-123";f.E("rr41Consent").checked=true;return f};
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
 (async()=>{
  await test('RR2 daily content is populated and guest cannot save', async()=>{const f=await make();assert(f.E('rrDailyWord').textContent);assert(f.E('rrDailyQuote').textContent);await f.q.rrSaveDaily();assert.equal(f.writes.length,0)});

@@ -1,4 +1,5 @@
 import { createRouter, failure } from "./router.mjs";
+import { rr41Byok, rr41Daily } from "./rr41.mjs";
 
 const ALLOWED_ORIGINS = new Set([
   "https://natphongsathorn-source.github.io",
@@ -12,7 +13,7 @@ const router = createRouter();
 function headers(origin) {
   return {
     ...(ALLOWED_ORIGINS.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin",
     "Cache-Control": "no-store"
@@ -84,14 +85,24 @@ async function readBody(request) {
   finally { reader.releaseLock(); }
 }
 
-export function createWorker({ engine = router, verify = verifyFirebaseToken } = {}) {
+export function createWorker({ engine = router, verify = verifyFirebaseToken, byok = rr41Byok } = {}) {
+  const activeByok = new Set();
   return {
+    async scheduled(event, env, ctx) { ctx.waitUntil(rr41Daily(env, engine, event.scheduledTime)); },
     async fetch(request, env) {
       const origin = request.headers.get("Origin");
       const respond = (data, status = 200) => json(data, status, origin);
       if (!ALLOWED_ORIGINS.has(origin)) return respond({ error: "ORIGIN_NOT_ALLOWED" }, 403);
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: headers(origin) });
-      if (new URL(request.url).pathname !== "/generate" || request.method !== "POST") return respond({ error: "NOT_FOUND" }, 404);
+      const url=new URL(request.url),path=url.pathname;
+      if(path==="/daily" && request.method==="GET"){
+        if(env.ENABLE_DAILY_STORIES!=="true"||!env.RR_DAILY)return respond({stories:[],enabled:false});
+        const day=url.searchParams.get("day");
+        if(day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))return respond({error:"INVALID_DAY"},400);
+        try {const stories=await env.RR_DAILY.get(day?"day:"+day:"catalogue","json")||[];return respond({stories,enabled:true});}
+        catch{return respond({error:"DAILY_UNAVAILABLE"},503);}
+      }
+      if (!["/generate","/byok","/byok/test"].includes(path) || request.method !== "POST") return respond({ error: "NOT_FOUND" }, 404);
       const token = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
       if (!token) return respond({ error: "AUTH_REQUIRED" }, 401);
       let identity;
@@ -100,16 +111,25 @@ export function createWorker({ engine = router, verify = verifyFirebaseToken } =
       // The current reader signs in with Google; anonymous identities cannot spend AI quota.
       try {
         const data = await readBody(request);
+        if(path!=="/generate") {
+          if(env.ENABLE_BYOK!=="true")throw failure(503,"BYOK_DISABLED",false);
+          if(activeByok.has(identity.sub)||activeByok.size>=16)throw failure(429,"AI_QUOTA",false);
+          if(path==="/byok/test"){
+            activeByok.add(identity.sub);try{return respond(await byok(data?.credential,null,undefined,true));}finally{activeByok.delete(identity.sub);}
+          }
+        }
         const prompt = data?.prompt;
         const schema = data?.schema ?? null;
         const maxOutputTokens = Number(data?.maxOutputTokens || 1200);
         if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 30000) throw failure(400, "INVALID_PROMPT", false);
         if (schema !== null && (typeof schema !== "object" || Array.isArray(schema) || JSON.stringify(schema).length > 20000)) throw failure(400, "INVALID_SCHEMA", false);
         if (!Number.isInteger(maxOutputTokens) || maxOutputTokens < 1 || maxOutputTokens > 4096) throw failure(400, "INVALID_OUTPUT_LIMIT", false);
-        const result = await engine.generate(env, identity.sub, { prompt, schema, maxOutputTokens, allowExternalFallback: data?.allowExternalFallback === true });
+        let result;
+        if(path==="/byok"){activeByok.add(identity.sub);try{result=await byok(data?.credential,{prompt,schema,maxOutputTokens});}finally{activeByok.delete(identity.sub);}}
+        else result = await engine.generate(env, identity.sub, { prompt, schema, maxOutputTokens, allowExternalFallback: data?.allowExternalFallback === true });
         return respond({ success: true, ...result });
       } catch (error) {
-        const known = ["INVALID_REQUEST_BODY", "INVALID_JSON", "REQUEST_TOO_LARGE", "INVALID_PROMPT", "INVALID_SCHEMA", "INVALID_OUTPUT_LIMIT", "AI_CONFIGURATION", "AI_QUOTA", "AI_WORKER_TIMEOUT", "AI_BUSY", "AI_PROVIDER", "AI_RESPONSE_INVALID"];
+        const known = ["INVALID_REQUEST_BODY", "INVALID_JSON", "REQUEST_TOO_LARGE", "INVALID_PROMPT", "INVALID_SCHEMA", "INVALID_OUTPUT_LIMIT", "AI_CONFIGURATION", "AI_QUOTA", "AI_WORKER_TIMEOUT", "AI_BUSY", "AI_PROVIDER", "AI_RESPONSE_INVALID","BYOK_REQUIRED","BYOK_KEY_INVALID","BYOK_MODEL_INVALID","BYOK_DISABLED"];
         const safe = known.includes(error?.code) && [400, 413, 429, 500, 502, 503, 504].includes(error.status);
         return respond({ success: false, error: safe ? error.code : "AI_PROVIDER" }, safe ? error.status : 502);
       }
