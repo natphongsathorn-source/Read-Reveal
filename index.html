@@ -1074,6 +1074,110 @@
     let auth = null;
     let currentUser = null;
     let authStateReady = false;
+    let accountEpoch = 0;
+    let cloudUnsubscribers = [];
+    let logoutInProgress = false;
+    let activeGeneration = null;
+    const pendingAiControllers = new Set();
+
+    function googleUid(user) {
+      return user?.providerData?.some(provider => provider.providerId === 'google.com') ? user.uid : null;
+    }
+
+    function captureSession() {
+      return { epoch: accountEpoch, uid: googleUid(currentUser), user: currentUser };
+    }
+
+    function sessionIsCurrent(session) {
+      return Boolean(session && session.epoch === accountEpoch &&
+        session.uid === googleUid(currentUser) &&
+        session.uid === googleUid(auth?.currentUser));
+    }
+
+    function assertSession(session) {
+      if (!sessionIsCurrent(session)) {
+        const error = new Error('ACCOUNT_SESSION_CHANGED');
+        error.code = 'ACCOUNT_SESSION_CHANGED';
+        throw error;
+      }
+    }
+
+    function disposeCloudSubscriptions() {
+      const unsubscribers = cloudUnsubscribers;
+      cloudUnsubscribers = [];
+      unsubscribers.forEach(unsubscribe => {
+        try { unsubscribe(); } catch (error) { console.warn('Cloud listener cleanup failed'); }
+      });
+    }
+
+    function resetAccountState() {
+      // Invalidate work before disposing subscriptions or clearing UI.
+      accountEpoch += 1;
+      activeGeneration = null;
+      pendingAiControllers.forEach(controller => controller.abort());
+      pendingAiControllers.clear();
+      disposeCloudSubscriptions();
+      userCustomArticles = [];
+      generatedStories = [];
+      customArticles = [];
+      articles = [...INITIAL_ARTICLES];
+      currentArticleId = INITIAL_ARTICLES[0].id;
+      savedVocab = [];
+      learningActivity = [];
+      reviewQueue = [];
+      reviewSessionTotal = reviewSessionDone = 0;
+      vocabSearchTerm = '';
+      vocabFilter = 'all';
+      if (vocabSearchInput) vocabSearchInput.value = '';
+      if (vocabFilterSelect) vocabFilterSelect.value = 'all';
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      drawerMode = 'list';
+      document.getElementById('tabListMode').className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+      document.getElementById('tabFlashcardMode').className = 'flex-1 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+      Object.keys(wordLookupCache).forEach(key => delete wordLookupCache[key]);
+      stopFullReading();
+      resetInspector();
+      [inspectedWordEl, inspectedPhoneticEl, inspectedPosEl, inspectedMeaningEl,
+        inspectedExplanationEl, inspectedSentenceEl].forEach(element => { element.textContent = ''; });
+      vocabListView.innerHTML = '';
+      flashcardContainer.innerHTML = '';
+      ['reviewWord', 'reviewPhonetic', 'reviewMeaning', 'reviewExplanation', 'reviewSentence'].forEach(id => {
+        document.getElementById(id).textContent = '';
+      });
+      closeDrawer();
+      if (!document.getElementById('guestSignupOverlay').classList.contains('hidden')) closeGuestSignupPrompt();
+      closeSmartReview();
+      closeLearningProgress();
+      renderSmartReviewCard();
+      renderLearningProgress();
+      renderVocabDrawerContent();
+      aiModalOverlay.classList.add('hidden');
+      if (aiCustomPrompt) aiCustomPrompt.value = '';
+      if (aiTopicInput) aiTopicInput.value = '';
+      const aiError = document.getElementById('aiGenerationError');
+      aiError.textContent = '';
+      aiError.classList.add('hidden');
+      resetGenerationControls();
+      setAiGenerationState('idle', 'พร้อมสร้าง Story', 'เลือกรูปแบบ Story ที่ต้องการแล้วเริ่มสร้าง');
+      document.getElementById('toastNotification').textContent = '';
+      renderArticleTabs();
+      renderCurrentArticle();
+    }
+
+    function applyAccountSession(user) {
+      const nextUser = googleUid(user) ? user : null;
+      const changed = googleUid(currentUser) !== googleUid(nextUser);
+      if (changed) {
+        currentUser = null;
+        resetAccountState();
+      }
+      currentUser = nextUser;
+      authStateReady = true;
+      setGuestMode(!isGoogleSignedIn());
+      updateGoogleButtonState();
+      if (nextUser && (changed || cloudUnsubscribers.length === 0)) subscribeUserCloudData();
+    }
 
     function isGoogleSignedIn() {
       return Boolean(currentUser?.providerData?.some(provider => provider.providerId === 'google.com'));
@@ -1102,28 +1206,23 @@
 
         await setPersistence(auth, browserLocalPersistence);
 
-        let unsubscribeAuth = () => {};
-        const restoredUser = await new Promise((resolve) => {
-          unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-            unsubscribeAuth();
-            resolve(user);
-          }, (error) => {
-            console.error('Auth state restore error:', error);
-            unsubscribeAuth();
-            resolve(null);
-          });
+        // Keep observing SDK auth state for the lifetime of this page.
+        onAuthStateChanged(auth, (user) => {
+          if (logoutInProgress) return;
+          const liveUser = auth.currentUser;
+          // A queued identity transition can arrive after the SDK has advanced again.
+          // Invalidate older work conservatively, but only display the live SDK account.
+          if (googleUid(user) !== googleUid(liveUser) && googleUid(currentUser) === googleUid(liveUser)) {
+            applyAccountSession(null);
+          }
+          applyAccountSession(liveUser);
+        }, () => {
+          console.error('Auth state observer failed');
+          applyAccountSession(null);
         });
-
-        currentUser = restoredUser || auth.currentUser || null;
-        authStateReady = true;
-        const signedIn = isGoogleSignedIn();
-        setGuestMode(!signedIn);
-        updateGoogleButtonState();
-        if (signedIn) subscribeUserCloudData();
       } catch (e) {
         console.error('Cloud storage init error:', e);
-        authStateReady = true;
-        setGuestMode(true);
+        applyAccountSession(null);
       }
     }
 
@@ -1132,64 +1231,67 @@
       const label = document.getElementById('googleLoginText');
       const button = document.getElementById('googleLoginBtn');
       if (label && !googleSignInInProgress) label.textContent = isGuest ? 'เข้าสู่ระบบด้วย Google' : 'เข้าสู่ระบบแล้ว';
-      if (button) button.disabled = Boolean(!isGuest || googleSignInInProgress);
+      if (button) button.disabled = Boolean(!isGuest || googleSignInInProgress || logoutInProgress);
       updateGuestWordTrialCount();
     }
 
     function subscribeUserCloudData() {
-      if (!db || !currentUser) return;
-        // Subscribe to user-created articles. These remain separate from AI-generated stories.
-        const articlesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles');
-        onSnapshot(articlesCol, (snapshot) => {
-          userCustomArticles = [];
-          snapshot.forEach((docSnap) => {
-            userCustomArticles.push({ id: docSnap.id, ...docSnap.data(), storageType: 'custom' });
-          });
-          refreshPersonalArticles();
-        }, (err) => {
-          console.error('Custom articles sync error:', err);
+      if (!db || !isGoogleSignedIn()) return;
+      const session = captureSession();
+      if (!sessionIsCurrent(session)) return;
+      disposeCloudSubscriptions();
+      function subscribe(ref, callback, message) {
+        const unsubscribe = onSnapshot(ref, snapshot => {
+          if (sessionIsCurrent(session)) callback(snapshot);
+        }, () => {
+          if (sessionIsCurrent(session)) console.error(message);
         });
+        if (typeof unsubscribe === 'function') cloudUnsubscribers.push(unsubscribe);
+      }
+      // Subscribe to user-created articles. These remain separate from AI-generated stories.
+      const articlesCol = collection(db, 'artifacts', appId, 'users', session.uid, 'customArticles');
+      subscribe(articlesCol, (snapshot) => {
+        userCustomArticles = [];
+        snapshot.forEach((docSnap) => {
+          userCustomArticles.push({ id: docSnap.id, ...docSnap.data(), storageType: 'custom' });
+        });
+        refreshPersonalArticles();
+      }, 'Custom articles sync error:');
 
-        // Subscribe to this user's private AI-generated stories only.
-        const generatedStoriesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories');
-        onSnapshot(generatedStoriesCol, (snapshot) => {
-          generatedStories = [];
-          snapshot.forEach((docSnap) => {
-            generatedStories.push({ id: docSnap.id, ...docSnap.data(), storageType: 'generated' });
-          });
-          refreshPersonalArticles();
-        }, (err) => {
-          console.error('Generated stories sync error:', err);
+      // Subscribe to this user's private AI-generated stories only.
+      const generatedStoriesCol = collection(db, 'artifacts', appId, 'users', session.uid, 'generatedStories');
+      subscribe(generatedStoriesCol, (snapshot) => {
+        generatedStories = [];
+        snapshot.forEach((docSnap) => {
+          generatedStories.push({ id: docSnap.id, ...docSnap.data(), storageType: 'generated' });
         });
+        refreshPersonalArticles();
+      }, 'Generated stories sync error:');
 
-        // Subscribe to user's private saved vocabulary
-        const vocabCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab');
-        onSnapshot(vocabCol, (snapshot) => {
-          const loadedVocab = [];
-          snapshot.forEach((docSnap) => {
-            loadedVocab.push(docSnap.data());
-          });
-          loadedVocab.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          savedVocab = loadedVocab;
-          renderLearningDashboard();
-          savedVocabCountEl.textContent = savedVocab.length;
-          drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
-          updateSaveButtonState();
-          if (!vocabDrawer.classList.contains('translate-x-full')) {
-            renderVocabDrawerContent();
-          }
-        }, (err) => {
-          console.error('Vocab sync error:', err);
+      // Subscribe to user's private saved vocabulary
+      const vocabCol = collection(db, 'artifacts', appId, 'users', session.uid, 'savedVocab');
+      subscribe(vocabCol, (snapshot) => {
+        const loadedVocab = [];
+        snapshot.forEach((docSnap) => {
+          loadedVocab.push(docSnap.data());
         });
-        const activityCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'learningActivity');
-        onSnapshot(activityCol, (snapshot) => {
-          learningActivity = [];
-          snapshot.forEach((docSnap) => learningActivity.push({ dateKey: docSnap.id, ...docSnap.data() }));
-          learningActivity.sort((a, b) => String(a.dateKey).localeCompare(String(b.dateKey)));
-          renderLearningDashboard();
-        }, (err) => {
-          console.error('Learning activity sync error:', err);
-        });
+        loadedVocab.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        savedVocab = loadedVocab;
+        renderLearningDashboard();
+        savedVocabCountEl.textContent = savedVocab.length;
+        drawerTotalText.textContent = `ทั้งหมด ${savedVocab.length} คำ`;
+        updateSaveButtonState();
+        if (!vocabDrawer.classList.contains('translate-x-full')) {
+          renderVocabDrawerContent();
+        }
+      }, 'Vocab sync error:');
+      const activityCol = collection(db, 'artifacts', appId, 'users', session.uid, 'learningActivity');
+      subscribe(activityCol, (snapshot) => {
+        learningActivity = [];
+        snapshot.forEach((docSnap) => learningActivity.push({ dateKey: docSnap.id, ...docSnap.data() }));
+        learningActivity.sort((a, b) => String(a.dateKey).localeCompare(String(b.dateKey)));
+        renderLearningDashboard();
+      }, 'Learning activity sync error:');
     }
 
     let googleSignInInProgress = false;
@@ -1206,7 +1308,7 @@
       const signedIn = isGoogleSignedIn();
       label.textContent = googleSignInInProgress ? 'กำลังเข้าสู่ระบบ...' : (signedIn ? 'เข้าสู่ระบบแล้ว' : 'เข้าสู่ระบบด้วย Google');
       button.title = signedIn ? 'เข้าสู่ระบบแล้วด้วยบัญชี Google' : 'เข้าสู่ระบบด้วยบัญชี Google';
-      button.disabled = signedIn || googleSignInInProgress;
+      button.disabled = signedIn || googleSignInInProgress || logoutInProgress;
       button.classList.toggle('opacity-70', button.disabled);
       button.classList.toggle('cursor-not-allowed', button.disabled);
       if (spinner) spinner.classList.toggle('hidden', !googleSignInInProgress);
@@ -1223,29 +1325,30 @@
       if (logoutButton) {
         logoutButton.classList.toggle('hidden', !signedIn);
         logoutButton.classList.toggle('inline-flex', signedIn);
-        logoutButton.disabled = !signedIn || googleSignInInProgress;
+        logoutButton.disabled = !signedIn || googleSignInInProgress || logoutInProgress;
       }
     }
 
     async function logoutGoogleAccount() {
-      if (!auth || !currentUser) return;
-      const logoutButton = document.getElementById('googleLogoutBtn');
-      if (logoutButton) logoutButton.disabled = true;
+      if (!auth || !currentUser || logoutInProgress) return;
+      logoutInProgress = true;
+      // Do not allow a pending response to update the UI during sign-out.
+      applyAccountSession(null);
       try {
         await signOut(auth);
-        currentUser = null;
-        setGuestMode(true);
-        updateGoogleButtonState();
+        applyAccountSession(auth.currentUser || null);
         showToast('ออกจากระบบเรียบร้อยแล้ว');
       } catch (error) {
-        console.error('Google sign-out error:', error);
+        applyAccountSession(auth.currentUser || null);
         showToast('ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
-        if (logoutButton) logoutButton.disabled = false;
+      } finally {
+        logoutInProgress = false;
+        updateGoogleButtonState();
       }
     }
 
     async function linkGoogleAccount() {
-      if (googleSignInInProgress || !auth || isGoogleSignedIn()) return;
+      if (googleSignInInProgress || logoutInProgress || !auth || isGoogleSignedIn()) return;
       googleSignInInProgress = true;
       updateGoogleButtonState();
       const label = document.getElementById('googleLoginText');
@@ -1253,15 +1356,12 @@
       try {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
-        const result = await signInWithPopup(auth, provider);
-        currentUser = result.user;
-        subscribeUserCloudData();
-        setGuestMode(false);
-        updateGoogleButtonState();
+        await signInWithPopup(auth, provider);
+        applyAccountSession(auth.currentUser || null);
         showToast('เข้าสู่ระบบ Google สำเร็จ พร้อมใช้งาน Read & Reveal');
       } catch (error) {
         console.error('Google sign-in error:', error);
-        setGuestMode(true);
+        applyAccountSession(auth.currentUser || null);
         if (error.code === 'auth/popup-closed-by-user') showToast('คุณปิดหน้าต่างเข้าสู่ระบบก่อนดำเนินการเสร็จ');
         else if (error.code === 'auth/popup-blocked') showToast('เบราว์เซอร์บล็อกหน้าต่าง Google กรุณาอนุญาต Pop-up');
         else if (error.code === 'auth/unauthorized-domain') showToast('โดเมนเว็บไซต์ยังไม่ได้รับอนุญาตใน Firebase Authentication');
@@ -1273,7 +1373,7 @@
     }
 
     async function saveCustomArticleToCloud(articleObj) {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
       try {
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleObj.id);
         await setDoc(ref, articleObj);
@@ -1283,25 +1383,25 @@
       }
     }
 
-    async function saveGeneratedStoryToCloud(story) {
-      if (!db || !currentUser) {
+    async function saveGeneratedStoryToCloud(story, session) {
+      if (!db || !session?.uid || !sessionIsCurrent(session)) {
         showToast('ระบบบัญชียังไม่พร้อม จึงยังบันทึก Story ไม่ได้');
         return false;
       }
       try {
         // UID-scoped path ensures each account can only access its own stories.
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories', story.id);
-        await setDoc(ref, { ...story, ownerUid: currentUser.uid, storageType: 'generated' });
+        const ref = doc(db, 'artifacts', appId, 'users', session.uid, 'generatedStories', story.id);
+        await setDoc(ref, { ...story, ownerUid: session.uid, storageType: 'generated' });
         return true;
       } catch (e) {
         console.error('Save generated story error:', e);
-        showToast('บันทึก Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
+        if (sessionIsCurrent(session)) showToast('บันทึก Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
         return false;
       }
     }
 
     async function deleteCustomArticleFromCloud(articleId) {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
       try {
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleId);
         await deleteDoc(ref);
@@ -1311,7 +1411,7 @@
     }
 
     async function deleteGeneratedStoryFromCloud(storyId) {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
       try {
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories', storyId);
         await deleteDoc(ref);
@@ -1333,7 +1433,7 @@
     }
 
     async function saveVocabItemToCloud(item) {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
       try {
         const safeId = item.word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
@@ -1346,7 +1446,7 @@
     }
 
     async function deleteVocabItemFromCloud(word) {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
       try {
         const safeId = word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
         const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
@@ -1649,14 +1749,17 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200) {
-      if (!isGoogleSignedIn() || !currentUser) throw new Error('AUTH_REQUIRED');
-
-      const idToken = await currentUser.getIdToken();
+    async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200, session = captureSession()) {
+      if (!session.uid) throw new Error('AUTH_REQUIRED');
+      assertSession(session);
       const controller = new AbortController();
+      pendingAiControllers.add(controller);
       const timeoutId = setTimeout(() => controller.abort(), 180000);
 
       try {
+        const idToken = await session.user.getIdToken();
+        assertSession(session);
+        if (controller.signal.aborted) { const error = new Error('Aborted'); error.name = 'AbortError'; throw error; }
         const response = await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev/generate', {
           method: 'POST',
           headers: {
@@ -1667,7 +1770,9 @@
           signal: controller.signal
         });
 
+        assertSession(session);
         const result = await response.json().catch(() => ({}));
+        assertSession(session);
         const workerError = typeof result.error === 'string'
           ? result.error
           : (result.error ? JSON.stringify(result.error) : '');
@@ -1690,6 +1795,7 @@
 
         return extractJsonObject(result.text);
       } catch (error) {
+        assertSession(session);
         if (error?.name === 'AbortError') {
           const timeoutError = new Error('AI_WORKER_TIMEOUT');
           timeoutError.code = 'AI_WORKER_TIMEOUT';
@@ -1698,6 +1804,7 @@
         throw error;
       } finally {
         clearTimeout(timeoutId);
+        pendingAiControllers.delete(controller);
       }
     }
 
@@ -1918,6 +2025,8 @@
       activeWordEl = spanEl;
       activeWordEl.classList.add('active-word');
 
+      const session = captureSession();
+      const lookupIsCurrent = () => sessionIsCurrent(session) && activeWordEl === spanEl && currentArticleId === article.id;
       const cleanLower = rawWord.toLowerCase();
 
       // 1. Check built-in article dictionary first (instant, zero latency)
@@ -1965,7 +2074,8 @@ Return JSON with:
           required: ["phonetic", "pos", "meaning", "explanation"]
         };
 
-        const result = await callGeminiJSON(prompt, schema);
+        const result = await callGeminiJSON(prompt, schema, 1200, session);
+        if (!lookupIsCurrent()) return;
         wordLookupCache[cacheKey] = result;
         displayInspectedWord({
           word: rawWord,
@@ -1976,11 +2086,13 @@ Return JSON with:
           sentence: sentence
         });
       } catch (err) {
+        if (!lookupIsCurrent()) return;
         // Offline / API fallback using Free Dictionary API so clicking never breaks
         try {
           const dictRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanLower)}`);
           if (!dictRes.ok) throw new Error('Not found');
           const dictData = await dictRes.json();
+          if (!lookupIsCurrent()) return;
           const firstEntry = dictData[0];
           const firstMeaning = firstEntry?.meanings?.[0];
           const def = firstMeaning?.definitions?.[0]?.definition || 'คำศัพท์ภาษาอังกฤษในประโยค';
@@ -1993,6 +2105,7 @@ Return JSON with:
           wordLookupCache[cacheKey] = fallbackObj;
           displayInspectedWord({ ...fallbackObj, word: rawWord, sentence });
         } catch (fallbackErr) {
+          if (!lookupIsCurrent()) return;
           inspectorLoadingState.classList.add('hidden');
           inspectorEmptyState.classList.remove('hidden');
           showToast(`ไม่พบคำแปลของคำว่า "${rawWord}" ในขณะนี้`);
@@ -2117,7 +2230,7 @@ Return JSON with:
     }
 
     function recordLearningActivity(metrics) {
-      if (!db || !currentUser || !metrics || typeof metrics !== 'object') return;
+      if (!db || !currentUser || !sessionIsCurrent(captureSession()) || !metrics || typeof metrics !== 'object') return;
       const dateKey = getLocalDateKey();
       const payload = { dateKey: dateKey, updatedAt: Date.now() };
       ['reads', 'quizAttempts', 'quizCorrect', 'quizQuestions', 'reviews', 'storiesCreated'].forEach(key => {
@@ -2235,6 +2348,7 @@ Return JSON with:
     }
 
     function openLearningProgress() {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       renderLearningProgress();
       learningProgressOverlay.classList.remove('hidden');
       learningProgressOverlay.classList.add('flex');
@@ -2275,6 +2389,7 @@ Return JSON with:
     }
 
     function openSmartReview() {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       reviewQueue = getDueVocab();
       reviewSessionTotal = reviewQueue.length;
       reviewSessionDone = 0;
@@ -2291,6 +2406,8 @@ Return JSON with:
     }
 
     async function applyReviewRating(rating) {
+      const session = captureSession();
+      if (!session.uid || !sessionIsCurrent(session)) return;
       const current = reviewQueue[0];
       if (!current) return;
       document.querySelectorAll('.review-rating-btn').forEach(button => { button.disabled = true; });
@@ -2324,6 +2441,7 @@ Return JSON with:
       }
       const updatedItem = { ...item, reviewIntervalDays: intervalDays, reviewRepetitions: repetitions, reviewEase: ease, reviewCount: Number(item.reviewCount || 0) + 1, lastReviewedAt: now, nextReviewAt: now + intervalDays * 24 * 60 * 60 * 1000 };
       const saved = await saveVocabItemToCloud(updatedItem);
+      if (!sessionIsCurrent(session)) return;
       if (!saved) {
         showToast('บันทึกตารางทบทวนไม่สำเร็จ กรุณาลองอีกครั้ง');
         renderSmartReviewCard();
@@ -2340,6 +2458,7 @@ Return JSON with:
     }
 
     function exportVocabularyAsJson() {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       if (savedVocab.length === 0 && customArticles.length === 0) {
         showToast('ยังไม่มีคำศัพท์หรือบทความที่สร้างเองให้ส่งออกครับ');
         return;
@@ -2366,6 +2485,7 @@ Return JSON with:
     }
 
     function exportVocabularyAsCsv() {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       if (savedVocab.length === 0) {
         showToast('ยังไม่มีคำศัพท์ให้ส่งออกครับ');
         return;
@@ -2398,9 +2518,12 @@ Return JSON with:
     }
 
     function importVocabularyFromJsonFile(file) {
+      const session = captureSession();
+      if (!session.uid || !sessionIsCurrent(session)) return;
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (event) => {
+        if (!sessionIsCurrent(session)) return;
         try {
           const parsed = JSON.parse(event.target.result);
           const incomingList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.vocabulary) ? parsed.vocabulary : []);
@@ -2542,11 +2665,23 @@ Return JSON with:
     // =========================================================================
     // 9. AI CUSTOM ARTICLE GENERATOR
     // =========================================================================
+    function resetGenerationControls() {
+      generateAiStoryBtn.disabled = false;
+      aiGenSpinner.classList.add('hidden');
+      aiGenBtnText.textContent = 'สร้าง Story ด้วย Gemini ✨';
+    }
+
     async function generateCustomAiArticle() {
       if (!isGoogleSignedIn()) {
         showToast('กรุณาเข้าสู่ระบบด้วย Google ก่อนสร้าง Story');
         return;
       }
+      if (activeGeneration) return;
+      const session = captureSession();
+      if (!sessionIsCurrent(session)) return;
+      const job = { session };
+      activeGeneration = job;
+      const jobIsCurrent = () => activeGeneration === job && sessionIsCurrent(session);
       const genre = aiGenreSelect.value;
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
@@ -2624,7 +2759,8 @@ Return JSON with:
           },
           required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
         };
-        const generated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800);
+        const generated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800, session);
+        if (!jobIsCurrent()) return;
         setAiGenerationState('checking', 'กำลังตรวจสอบเนื้อหา', 'ได้รับร่าง Story แล้ว ระบบกำลังตรวจสอบย่อหน้า คำศัพท์ และแบบทดสอบก่อนบันทึก');
         if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2 ||
             !Array.isArray(generated.vocabList) || generated.vocabList.length < 5 ||
@@ -2669,12 +2805,13 @@ Return JSON with:
         };
 
         setAiGenerationState('saving', 'กำลังบันทึก Story', 'เนื้อหาผ่านการตรวจสอบแล้ว กำลังบันทึกลงคลังส่วนตัวของคุณ');
-        const saved = await saveGeneratedStoryToCloud(story);
+        const saved = await saveGeneratedStoryToCloud(story, session);
+        if (!jobIsCurrent()) return;
         recordLearningActivity({ storiesCreated: 1, reads: 1 });
         setAiGenerationState('success', 'สร้าง Story เสร็จแล้ว', saved
           ? 'Story ถูกบันทึกในคลังส่วนตัวและพร้อมอ่านแล้ว กดปุ่มด้านล่างเพื่อเปิดเรื่อง'
           : 'สร้าง Story เสร็จแล้ว แต่การซิงก์ Firebase ไม่สำเร็จ เรื่องนี้อาจยังไม่อยู่ในคลังส่วนตัว');
-        generatedStories.unshift(story);
+        generatedStories = [story, ...generatedStories.filter(existing => existing.id !== story.id)];
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
         currentArticleId = story.id;
@@ -2683,6 +2820,7 @@ Return JSON with:
         renderCurrentArticle();
         showToast(saved ? 'สร้าง Story เสร็จแล้วและบันทึกในคลังส่วนตัว' : 'สร้าง Story เสร็จแล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
       } catch (error) {
+        if (!jobIsCurrent()) return;
         console.error('Gemini story generation error:', error);
         const code = String(error?.code || '');
         const rawMessage = String(error?.message || error || 'Unknown error');
@@ -2713,10 +2851,10 @@ Return JSON with:
         setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดข้อผิดพลาดด้านล่างและลองใหม่ได้');
         showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในแผงสถานะ');
       } finally {
-        generateAiStoryBtn.disabled = false;
-        aiGenSpinner.classList.add('hidden');
-        aiGenBtnText.textContent = 'สร้าง Story ด้วย Gemini ✨';
-
+        if (activeGeneration === job) {
+          activeGeneration = null;
+          if (sessionIsCurrent(session)) resetGenerationControls();
+        }
       }
     }
 
@@ -2725,7 +2863,7 @@ Return JSON with:
     // =========================================================================
     function stopFullReading() {
       isSpeakingFull = false;
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel?.();
       document.getElementById('readFullIcon').textContent = '🔊';
       document.getElementById('readFullText').textContent = 'ฟังเสียงอ่านทั้งเรื่อง';
     }
@@ -2747,6 +2885,8 @@ Return JSON with:
       });
     };
     document.getElementById('deleteCustomArticleBtn').onclick = async () => {
+      const session = captureSession();
+      if (!session.uid || !sessionIsCurrent(session)) return;
       const idx = customArticles.findIndex(c => c.id === currentArticleId);
       if (idx === -1) return;
       stopFullReading();
@@ -2759,6 +2899,7 @@ Return JSON with:
         userCustomArticles = userCustomArticles.filter(article => article.id !== deletedId);
         await deleteCustomArticleFromCloud(deletedId);
       }
+      if (!sessionIsCurrent(session)) return;
       customArticles = [...generatedStories, ...userCustomArticles]
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       articles = [...customArticles, ...INITIAL_ARTICLES];
@@ -2803,7 +2944,7 @@ Return JSON with:
       if (currentInspectedData) speakEnglish(currentInspectedData.sentence);
     };
     saveWordBtn.onclick = () => {
-      if (!currentInspectedData) return;
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession()) || !currentInspectedData) return;
       const idx = savedVocab.findIndex(v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase());
       if (idx === -1) {
         const newItem = {
