@@ -369,6 +369,141 @@
     @media(max-width:639px){.rr-nav{padding:6px 9px 9px}.rr-nav button{padding:8px 12px;font-size:12px}#rrReaderWorkspace aside{top:auto}#articleTabs button{min-height:120px}}
     @media(prefers-reduced-motion:reduce){.rr-scene *,#articleTabs button{animation:none!important;transition:none!important}}
   </style>
+
+  <style id="rrGlassDesign">
+    /* Frosted surfaces: separate backdrop, chrome and reading layers. */
+    :root {
+      --rr-glass-page: #eef3f4;
+      --rr-glass-wash: radial-gradient(ellipse at 8% 2%, #d1e7df 0%, transparent 45%), radial-gradient(ellipse at 94% 10%, #dbe4fa 0%, transparent 43%), linear-gradient(145deg, #f6f6f1 0%, #edf3f1 54%, #eef1f8 100%);
+      --rr-glass-panel: rgba(255,255,255,.72);
+      --rr-glass-reader: rgba(255,255,255,.94);
+      --rr-glass-chrome: rgba(247,251,250,.78);
+      --rr-glass-edge: rgba(255,255,255,.94);
+      --rr-glass-line: rgba(42,65,65,.14);
+      --rr-glass-shadow: 0 18px 46px rgba(36,60,65,.09), 0 2px 8px rgba(36,60,65,.055);
+      --rr-glass-active: #244b46;
+      --rr-glass-active-ink: #fff;
+      --rr-glass-focus: #176b62;
+    }
+    .dark {
+      --rr-glass-page: #151e24;
+      --rr-glass-wash: radial-gradient(ellipse at 8% 2%, #263e3f 0%, transparent 48%), radial-gradient(ellipse at 94% 10%, #2c3858 0%, transparent 44%), linear-gradient(145deg, #19272b 0%, #151e24 55%, #1a2330 100%);
+      --rr-glass-panel: rgba(29,40,47,.84);
+      --rr-glass-reader: rgba(25,34,41,.97);
+      --rr-glass-chrome: rgba(22,30,36,.84);
+      --rr-glass-edge: rgba(211,235,240,.17);
+      --rr-glass-line: rgba(211,235,240,.15);
+      --rr-glass-shadow: 0 18px 46px rgba(0,0,0,.26), 0 2px 8px rgba(0,0,0,.14);
+      --rr-glass-active: #b3ded3;
+      --rr-glass-active-ink: #152b28;
+      --rr-glass-focus: #b3ded3;
+      --rr-muted: #bfcdd3;
+    }
+    html body, html.dark body {
+      background: var(--rr-glass-page) !important;
+      background-image: var(--rr-glass-wash) !important;
+      background-repeat: no-repeat !important;
+      background-size: 100% 1200px !important;
+    }
+    header.sticky, .dark header.sticky {
+      background: var(--rr-glass-chrome) !important;
+      border-bottom: 1px solid var(--rr-glass-line) !important;
+      box-shadow: 0 8px 26px rgba(25,51,56,.055) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+      backdrop-filter: blur(20px) saturate(125%) !important;
+    }
+    .rr-nav {
+      gap: 5px; max-width: 72rem;
+      margin: 0 auto 8px; padding: 5px 12px;
+      width: calc(100% - 32px); border: 1px solid var(--rr-glass-line);
+      border-top-color: var(--rr-glass-edge); border-radius: 18px;
+      background: var(--rr-glass-panel);
+      box-shadow: inset 0 1px 0 var(--rr-glass-edge), 0 6px 20px rgba(36,60,65,.045);
+      scrollbar-width: thin;
+    }
+    .rr-nav button {
+      padding: 10px 17px; border-radius: 13px !important;
+      transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .rr-nav button:not([aria-current="page"]):hover {
+      background: var(--rr-glass-line) !important; color: var(--rr-ink) !important;
+      transform: none !important; box-shadow: none !important;
+    }
+    .rr-nav button[aria-current="page"] {
+      background: var(--rr-glass-active) !important;
+      color: var(--rr-glass-active-ink) !important;
+      box-shadow: 0 3px 10px rgba(19,51,49,.12) !important;
+      transform: none !important;
+    }
+    .rr-nav button[aria-current="page"] #rrNavAiState { color: inherit; }
+    .rr-panel, #rrWorkspace, #rrGoal, #rrCalendarPanel,
+    #learningDashboard, .dark #learningDashboard, #quizSection, .dark #quizSection,
+    #wordInspectorCard, .dark #wordInspectorCard, #articleTabs button, .dark #articleTabs button,
+    #rrStudioShell #aiModalOverlay > div, .dark #rrStudioShell #aiModalOverlay > div {
+      background: var(--rr-glass-panel) !important;
+      border: 1px solid var(--rr-glass-line) !important;
+      border-top-color: var(--rr-glass-edge) !important;
+      box-shadow: inset 0 1px 0 var(--rr-glass-edge), var(--rr-glass-shadow) !important;
+    }
+    /* Story Studio is an inline view, not a dimmed modal backdrop. */
+    #rrStudioShell #aiModalOverlay, .dark #rrStudioShell #aiModalOverlay {
+      background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    /* Typography presets and reading focus remain solid. */
+    #readerCard[data-paper="auto"], .dark #readerCard[data-paper="auto"] {
+      background: var(--rr-glass-reader) !important;
+      border: 1px solid var(--rr-glass-line) !important;
+      border-top-color: var(--rr-glass-edge) !important;
+      box-shadow: inset 0 1px 0 var(--rr-glass-edge), var(--rr-glass-shadow) !important;
+    }
+    body.rr-focus #readerCard[data-paper="auto"] { background: var(--rr-surface) !important; }
+    #rrLibrarySearch, .rr-controls button, .rr-controls select, .rr-settings select {
+      border-color: var(--rr-glass-line); background: var(--rr-glass-reader);
+    }
+    #articleTabs button[aria-current="true"] { border: 2px solid var(--rr-glass-active) !important; }
+    .rr-action {
+      background: var(--rr-glass-active); color: var(--rr-glass-active-ink);
+      box-shadow: 0 3px 12px rgba(19,51,49,.10);
+    }
+    .rr-action.secondary { color: var(--rr-ink); background: var(--rr-glass-panel); border-color: var(--rr-glass-line); box-shadow: none; }
+    #vocabDrawer, .dark #vocabDrawer {
+      background: var(--rr-glass-chrome) !important;
+      border-color: var(--rr-glass-line) !important;
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+    }
+    #welcomeGuideOverlay > div, #guestSignupOverlay > div,
+    .dark #welcomeGuideOverlay > div, .dark #guestSignupOverlay > div {
+      background: var(--rr-glass-reader) !important; border-color: var(--rr-glass-edge) !important;
+    }
+    #rrScene { box-shadow: 0 7px 22px rgba(20,48,62,.15); border: 1px solid rgba(255,255,255,.24); }
+    #rrMotionToggle { background: var(--rr-glass-panel); border-color: var(--rr-glass-line); }
+    .rr-nav button:focus-visible, .rr-action:focus-visible, #articleTabs button:focus-visible,
+    #rrMotionToggle:focus-visible, #rrLibrarySearch:focus-visible {
+      outline: 2px solid var(--rr-glass-focus); outline-offset: 3px;
+    }
+    #rrFooter { border-color: var(--rr-glass-line); }
+    @media (max-width:639px) {
+      .rr-nav { width: calc(100% - 18px); margin-bottom: 5px; padding: 4px 6px; border-radius: 15px; }
+      .rr-nav button { padding: 8px 11px; }
+      header.sticky, .dark header.sticky { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+      #vocabDrawer, .dark #vocabDrawer { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root { --rr-glass-chrome: #f5f8f7; --rr-glass-panel: #f8faf9; --rr-glass-reader: #fff; }
+      .dark { --rr-glass-chrome: #1e2a30; --rr-glass-panel: #26343a; --rr-glass-reader: #192229; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      :root { --rr-glass-chrome: #f5f8f7; --rr-glass-panel: #fff; --rr-glass-reader: #fff; --rr-glass-wash: none; }
+      .dark { --rr-glass-chrome: #1e2a30; --rr-glass-panel: #26343a; --rr-glass-reader: #192229; --rr-glass-wash: none; }
+      header.sticky, .dark header.sticky, #vocabDrawer, .dark #vocabDrawer { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rr-nav button { transition: none !important; } }
+    @media (forced-colors: active) {
+      .rr-nav button[aria-current="page"] { outline: 2px solid Highlight; }
+      .rr-nav button:focus-visible, .rr-action:focus-visible { outline: 2px solid Highlight; }
+    }
+  </style>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -738,7 +873,7 @@
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.1 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.2 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
