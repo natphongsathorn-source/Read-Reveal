@@ -838,6 +838,67 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 #rr31Coverage summary #rr3CoverageText{display:block;font-weight:400;font-size:12px}
 #readerCard[data-rr31-tool=translate] #rr31Listen{border-color:transparent;box-shadow:none}
 </style>
+
+<style id="rr32StoryDesign">
+#rrLibraryTools{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(108px,1fr)) auto}
+#rrLibraryTools select{width:100%;min-width:0}
+.rr31-cover{position:relative;background:#365459;isolation:isolate}
+.rr31-cover[data-art=generic]:after{display:none}
+.rr31-cover .rr32-cover-img,#rr32SceneArt .rr32-cover-img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.rr32-cover-img[hidden],#rr32AdventurePromotion[hidden]{display:none!important}
+.rr31-cover[data-fallback=true]:after{display:block;content:"";position:absolute;inset:28% 36%;background:#e4e5df;mask:var(--rr-i-reader) center/contain no-repeat;-webkit-mask:var(--rr-i-reader) center/contain no-repeat}
+#rr31ResumeArt{height:clamp(100px,14vw,167px)}
+#articleTabs .rr31-card-cover{display:block;width:100%;height:clamp(130px,17vw,205px);aspect-ratio:auto}
+#rrScene{height:clamp(175px,28vw,340px);background:#263f4d}
+#rrScene .rr-art{background-image:none!important;background:#263f4d!important;animation:none!important;transform:none!important}
+#rrScene[data-art=generic] .rr-art:after{display:none}
+#rrScene #rr32SceneArt[data-fallback=true]::after{display:block;content:"";position:absolute;inset:24% 36%;background:#e4e5df;mask:var(--rr-i-reader) center/contain no-repeat;-webkit-mask:var(--rr-i-reader) center/contain no-repeat}
+#rrScene .rr32-cover-img{object-fit:cover}
+.rr32-scene-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rr32-effect{position:absolute;display:block;pointer-events:none;will-change:transform,opacity}
+.rr32-effect-a{inset:-50% -12%;background:repeating-linear-gradient(118deg,transparent 0 32px,#cadeee55 33px,transparent 35px 68px);animation:rr32Rain 1.15s linear infinite;opacity:.48}
+.rr32-effect-b{inset:-45% -8%;background:repeating-linear-gradient(118deg,transparent 0 52px,#e1f2ff6b 53px,transparent 55px 100px);animation:rr32Rain 1.8s linear infinite;opacity:.35}
+.rr32-effect-c{inset:0;background:linear-gradient(103deg,transparent 26%,#dbf2ff12 49%,transparent 66%);animation:rr32Fog 7s ease-in-out infinite alternate}
+@keyframes rr32Rain{from{transform:translate(0,-10%)}to{transform:translate(-8%,18%)}}
+@keyframes rr32Fog{from{transform:translateX(-22%);opacity:.3}to{transform:translateX(22%);opacity:.8}}
+@keyframes rr32Sweep{0%,100%{transform:rotate(-17deg);opacity:.28}50%{transform:rotate(15deg);opacity:.82}}
+@keyframes rr32Waves{from{transform:translate(-8%,0) skewX(-8deg);opacity:.3}to{transform:translate(8%,8%) skewX(8deg);opacity:.75}}
+@keyframes rr32Rise{0%{transform:translate(0,20%);opacity:0}20%{opacity:.8}90%{opacity:.6}100%{transform:translate(4%,-37%);opacity:0}}
+@keyframes rr32Glow{0%,100%{opacity:.24;transform:scale(.92)}45%{opacity:.74;transform:scale(1.08)}}
+@keyframes rr32Clouds{from{transform:translateX(-15%);opacity:.38}to{transform:translateX(15%);opacity:.7}}
+#rrScene:is([data-art=lighthouse],[data-art=sea],[data-art=ship]) .rr32-effect-a{inset:58% -7% -10%;background:repeating-linear-gradient(174deg,transparent 0 16px,#d5efff54 17px,transparent 19px 31px);mask-image:linear-gradient(transparent,#000 38%);animation:rr32Waves 2.6s ease-in-out infinite alternate}
+#rrScene:is([data-art=lighthouse],[data-art=sea],[data-art=ship]) .rr32-effect-b{inset:0;background:linear-gradient(177deg,transparent 10%,#bedbe630 45%,transparent 62%);animation:rr32Fog 6s ease-in-out infinite alternate}
+#rrScene[data-art=lighthouse] .rr32-effect-c{inset:12% -12% 38% 40%;background:linear-gradient(90deg,#ffe8ad55,#ffe8ad00);clip-path:polygon(0 48%,100% 3%,100% 96%);transform-origin:0 50%;animation:rr32Sweep 4s ease-in-out infinite}
+#rrScene[data-art=ocean] .rr32-effect-a,#rrScene[data-art=ocean] .rr32-effect-b{inset:-15% 0;background:radial-gradient(circle at 14% 79%,transparent 4px,#c8efff9c 5px,transparent 7px),radial-gradient(circle at 36% 65%,transparent 2px,#c8efffa0 3px,transparent 5px),radial-gradient(circle at 68% 87%,transparent 7px,#d6f7ff8c 8px,transparent 10px),radial-gradient(circle at 82% 50%,transparent 3px,#d6f7ff8c 4px,transparent 6px);animation:rr32Rise 5s linear infinite}
+#rrScene[data-art=ocean] .rr32-effect-b{animation:rr32Rise 7s -3.6s linear infinite;transform-origin:center}
+#rrScene[data-art=ocean] .rr32-effect-c{inset:0;background:conic-gradient(from 151deg at 50% -10%,transparent,#b7fffc2b,transparent 22deg,#b7fffc3b 36deg,transparent 58deg);animation:rr32Fog 6s ease-in-out infinite alternate}
+#rrScene:is([data-art=plane],[data-art=town]) .rr32-effect-a{inset:0 -20%;background:radial-gradient(ellipse at 25% 20%,#f4eedd55,transparent 25%),radial-gradient(ellipse at 70% 30%,#dce2e855,transparent 32%);animation:rr32Clouds 7s ease-in-out infinite alternate}
+#rrScene:is([data-art=plane],[data-art=town]) .rr32-effect-b{inset:0 -15%;background:radial-gradient(ellipse at 80% 50%,#e6f5ff40,transparent 25%);animation:rr32Clouds 5s ease-in-out infinite alternate-reverse}
+#rrScene:is([data-art=cat],[data-art=manuscript],[data-art=warm],[data-art=generic]) .rr32-effect-a,#rrScene:is([data-art=cat],[data-art=manuscript],[data-art=warm],[data-art=generic]) .rr32-effect-b{inset:-15% 0;background:radial-gradient(circle at 14% 73%,#ffe4acdc 1px,transparent 3px),radial-gradient(circle at 32% 51%,#ffe4accb 2px,transparent 4px),radial-gradient(circle at 64% 84%,#fff1c4dc 1px,transparent 3px),radial-gradient(circle at 83% 62%,#fff1c4cc 2px,transparent 4px),radial-gradient(circle at 91% 33%,#fff6c4aa 1px,transparent 3px);animation:rr32Rise 7s linear infinite}
+#rrScene:is([data-art=cat],[data-art=manuscript],[data-art=warm],[data-art=generic]) .rr32-effect-b{animation:rr32Rise 9s -4s linear infinite}
+#rrScene:is([data-art=cat],[data-art=manuscript],[data-art=warm],[data-art=generic]) .rr32-effect-c{inset:0;background:radial-gradient(ellipse at 78% 36%,#ffe0a34f,transparent 50%);animation:rr32Glow 4s ease-in-out infinite}
+#rrScene[data-motion=off] .rr32-effect,body:not([data-rr-page=reader]) #rrScene .rr32-effect,body.rr-focus #rrScene .rr32-effect{animation-play-state:paused!important}
+#rrScene[data-motion=off] .rr32-scene-effects{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#rrScene .rr32-scene-effects{display:none!important}}
+#rr32History{border-top:3px solid var(--rr31-ai)}
+.rr32-history-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#rr32HistoryTitle{font-size:clamp(19px,3vw,24px);font-weight:700}
+.rr32-count{color:var(--rr31-ai);background:var(--rr31-ai-bg);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:650}
+.rr32-history-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}
+.rr32-history-filters label{display:grid;gap:5px;color:var(--rr-muted);font-size:13px}
+.rr32-history-filters :is(input,select){width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--rr-line);border-radius:12px;background:var(--rr-surface);color:var(--rr-ink)}
+#rr32HistoryList{display:grid;gap:10px}
+.rr32-history-row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px;border:1px solid var(--rr-line);border-radius:14px;background:var(--rr-surface)}
+.rr32-history-row .rr31-cover{width:100%;height:70px}
+.rr32-history-name{display:block;color:var(--rr-ink);font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.rr32-history-meta{display:block;color:var(--rr-muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.rr32-history-row .rr-action{min-height:44px;white-space:nowrap}
+#rr32HistoryMore{margin-top:12px}
+#rr32HistoryMore[hidden]{display:none!important}
+@media(max-width:760px){#rrLibraryTools{grid-template-columns:1fr 1fr}#rrLibraryTools label:first-child,#rrLibraryClear{grid-column:1/-1}}
+@media(max-width:480px){.rr32-history-filters{grid-template-columns:1fr}.rr32-history-row{grid-template-columns:76px minmax(0,1fr);gap:10px}.rr32-history-row .rr-action{grid-column:2;justify-self:start}.rr32-history-row .rr31-cover{height:68px}#articleTabs .rr31-card-cover{height:160px}}
+</style>
+
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -951,9 +1012,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 
       </div>
 
-      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibrarySource">ประเภท<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
+      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibraryGenre">แนวเรื่อง<select id="rrLibraryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label><label for="rrLibrarySource">แหล่งที่มา<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
 <div class="rr-panel rr-private" id="rr3LibraryExtra">
-  <div class="rr3-library-grid"><div class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
+  <div class="rr3-library-grid"><div id="rr32AdventurePromotion" class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
   <details class="rr31-import"><summary>นำเข้าบทอ่านของฉัน</summary><p class="rr-muted">วางข้อความภาษาอังกฤษหรือเลือกไฟล์ .txt (ไม่เกิน 20,000 ตัวอักษร) เก็บเฉพาะอุปกรณ์นี้</p><label for="rr3ImportTitle">ชื่อบทอ่าน</label><input type="text" id="rr3ImportTitle" maxlength="120" placeholder="ชื่อเรื่อง"><label for="rr3ImportText">ข้อความภาษาอังกฤษ</label><textarea id="rr3ImportText" maxlength="20000" rows="4"></textarea><label for="rr3ImportFile">หรือเลือกไฟล์ .txt</label><input id="rr3ImportFile" type="file" accept=".txt,text/plain"><div class="rr3-controls"><button id="rr3Import" type="button" class="rr-action">เพิ่มเข้าคลังส่วนตัว</button></div><p id="rr3ImportStatus" role="status" class="rr-muted"></p></details></div>
   <div id="rr3ImportList"></div>
 </div>
@@ -1053,7 +1114,14 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     </div>
   </div>
 
-</div></section>
+</div>
+      <section id="rr32History" class="rr-panel rr-private" aria-labelledby="rr32HistoryTitle">
+        <div class="rr32-history-heading"><div><h3 id="rr32HistoryTitle">ประวัติการสร้างเรื่อง</h3><p class="rr-muted">เรื่องที่สร้างสำเร็จในบัญชีนี้ · เปิดอ่านซ้ำได้ทุกเมื่อ</p></div><span id="rr32HistoryCount" class="rr32-count" role="status"></span></div>
+        <div class="rr32-history-filters"><label for="rr32HistorySearch">ค้นหาเรื่องที่สร้าง<input id="rr32HistorySearch" type="search" placeholder="ชื่อเรื่อง แนวเรื่อง หรือระดับ"></label><label for="rr32HistoryGenre">แนวเรื่อง<select id="rr32HistoryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label></div>
+        <p id="rr32HistoryStatus" class="rr-muted" role="status"></p>
+        <div id="rr32HistoryList"></div><button id="rr32HistoryMore" type="button" class="rr-action secondary" hidden>ดูเรื่องเพิ่มเติม</button>
+      </section>
+    </section>
     <!-- Two-Column Workspace: Left = Reader, Right = Instant Vocab Inspector -->
     <div id="rrReaderWorkspace" data-rr-pages="reader" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
@@ -1092,7 +1160,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <!-- Thai Subtitle -->
           </p>
 
-          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div class="rr-art"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
+          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div id="rr32SceneArt" class="rr-art"></div><div class="rr32-scene-effects" aria-hidden="true"><span class="rr32-effect rr32-effect-a"></span><span class="rr32-effect rr32-effect-b"></span><span class="rr32-effect rr32-effect-c"></span></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
           <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
           <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
@@ -1757,6 +1825,10 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       disposeCloudSubscriptions();
       userCustomArticles = [];
       generatedStories = [];
+      rr32HistoryState = 'loading'; rr32HistoryLimit = 12;
+      document.getElementById('rr32HistorySearch').value = '';
+      document.getElementById('rr32HistoryGenre').value = 'all';
+      document.getElementById('rrLibraryGenre').value = 'all';
       customArticles = [];
       articles = [...INITIAL_ARTICLES];
       currentArticleId = INITIAL_ARTICLES[0].id;
@@ -1886,11 +1958,11 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       const session = captureSession();
       if (!sessionIsCurrent(session)) return;
       disposeCloudSubscriptions();
-      function subscribe(ref, callback, message) {
+      function subscribe(ref, callback, message, onError) {
         const unsubscribe = onSnapshot(ref, snapshot => {
           if (sessionIsCurrent(session)) callback(snapshot);
         }, () => {
-          if (sessionIsCurrent(session)) console.error(message);
+          if (sessionIsCurrent(session)) { console.error(message); onError?.(); }
         });
         if (typeof unsubscribe === 'function') cloudUnsubscribers.push(unsubscribe);
       }
@@ -1910,11 +1982,12 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         const localStories = generatedStories.filter(story => story.localOnly);
         const remoteStories = [];
         snapshot.forEach((docSnap) => {
-          remoteStories.push({ ...docSnap.data(), id: docSnap.id, storageType: 'generated', localOnly: false });
+          remoteStories.push({ ...docSnap.data(), id: docSnap.id, storageType: 'generated', localOnly: false, pendingSync: docSnap.metadata?.hasPendingWrites === true });
         });
         generatedStories = [...localStories.filter(story => !remoteStories.some(remote => remote.id === story.id)), ...remoteStories];
+        rr32HistoryState = snapshot.metadata?.fromCache ? 'cached' : 'ready';
         refreshPersonalArticles();
-      }, 'Generated stories sync error:');
+      }, 'Generated stories sync error:', () => { rr32HistoryState='error'; rr32RenderHistory(); });
 
       // Subscribe to user's private saved vocabulary
       const vocabCol = collection(db, 'artifacts', appId, 'users', session.uid, 'savedVocab');
@@ -2110,6 +2183,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 
     let userCustomArticles = [];
     let generatedStories = [];
+    let rr32HistoryState = 'loading', rr32HistoryLimit = 12;
     let customArticles = [];
     let articles = [...INITIAL_ARTICLES];
     let currentArticleId = articles[0].id;
@@ -2577,12 +2651,88 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     // =========================================================================
     // 5. RENDERING ARTICLES & INTERACTIVE TOKENS
     // =========================================================================
+
+    function rr32GenreLabels() { return {"Mystery": "ลึกลับ", "Horror": "สยองขวัญ", "Science Fiction": "ไซไฟ", "Historical Fiction": "ประวัติศาสตร์", "Psychological Thriller": "จิตวิทยาระทึกขวัญ", "Adventure": "ผจญภัย", "Fantasy": "แฟนตาซี", "Slice of Life": "ชีวิตประจำวัน", "Romance": "โรแมนติก", "Comedy": "ตลก", "Science": "วิทยาศาสตร์และธรรมชาติ", "Other": "อื่น ๆ / ยังไม่ระบุ"}; }
+    function rr32Genre(article) {
+      const labels=rr32GenreLabels();
+      if (typeof article.genre==='string' && Object.hasOwn(labels,article.genre)) return article.genre;
+      if(article.id==='rr3-adventure') return 'Adventure';
+      if(article.storageType==='rr3-local') return 'Other';
+      const text=String(article.category||'').toLowerCase();
+      const aliases=[
+        ['Psychological Thriller',/psychological|จิตวิทยา|ระทึกขวัญ/],
+        ['Science Fiction',/science fiction|sci[ -]?fi|ไซไฟ|นิยายวิทยาศาสตร์/],
+        ['Historical Fiction',/historical|history|ประวัติศาสตร์/],
+        ['Horror',/horror|สยองขวัญ|เขย่าขวัญ/],
+        ['Science',/science|biology|nature|วิทยาศาสตร์|ชีววิทยา|ธรรมชาติ/],
+        ['Adventure',/adventure|ผจญภัย/],['Fantasy',/fantasy|แฟนตาซี/],
+        ['Slice of Life',/slice of life|ชีวิตประจำวัน/],['Romance',/romance|โรแมนติก|ความรัก/],
+        ['Comedy',/comedy|ตลก/],['Mystery',/mystery|mysteries|ปริศนา|ลึกลับ|รหัสลับ|สืบสวน/]
+      ];
+      return aliases.find(([,pattern])=>pattern.test(text))?.[0]||'Other';
+    }
+    function rr32MatchesGenre(article,genre) { return genre==='all'||rr32Genre(article)===genre; }
+    function rr32Search(article,query) {
+      const genre=rr32Genre(article);
+      return [article.title,article.tabLabel,article.category,article.level,genre,rr32GenreLabels()[genre]].some(v=>String(v||'').toLowerCase().includes(query));
+    }
+    function rr32CoverPath(art) {
+      const paths={lighthouse:'lighthouse',sea:'lighthouse',town:'town',manuscript:'manuscript',cat:'cat',ship:'ship',ocean:'ocean',plane:'plane',city:'city',warm:'warm',station:'station',generic:'manuscript'};
+      return 'assets/story-'+(Object.hasOwn(paths,art)?paths[art]:'manuscript')+'.webp';
+    }
+    function rr32SetCover(box,article,eager=false) {
+      const art=rrSceneFor(article),src=rr32CoverPath(art);
+      if(box.dataset.coverPath===src&&box.dataset.art===art)return;
+      box.dataset.art=art;box.dataset.coverPath=src;box.dataset.fallback='false';
+      box.textContent='';
+      const img=document.createElement('img');img.className='rr32-cover-img';img.alt='';img.setAttribute('aria-hidden','true');img.loading=eager?'eager':'lazy';img.decoding='async';
+      let fallbackTried=src===rr32CoverPath('generic');
+      img.onerror=()=>{if(box.dataset.coverPath!==src)return;if(!fallbackTried){fallbackTried=true;img.src=rr32CoverPath('generic');}else{img.hidden=true;box.dataset.fallback='true';}};
+      img.src=src;box.appendChild(img);
+    }
+    function rr32DateMs(article) {
+      const t=article.createdAt;
+      if(typeof t==='number'&&Number.isFinite(t)&&t>0&&t<=8640000000000000)return t;
+      if(t&&typeof t.seconds==='number'&&Number.isFinite(t.seconds)&&t.seconds>0&&t.seconds<=8640000000000)return t.seconds*1000;
+      return 0;
+    }
+    function rr32RenderHistory() {
+      const list=document.getElementById('rr32HistoryList'),status=document.getElementById('rr32HistoryStatus'),count=document.getElementById('rr32HistoryCount'),more=document.getElementById('rr32HistoryMore');
+      if(!list||!status||!count||!more)return;
+      list.textContent='';more.hidden=true;status.textContent='';count.textContent='';
+      const session=captureSession();
+      if(!session.uid||!sessionIsCurrent(session)){status.textContent='เข้าสู่ระบบเพื่อดูประวัติของคุณ';return;}
+      const records=generatedStories.filter(a=>a&&typeof a.id==='string'&&typeof a.title==='string'&&(!a.ownerUid||a.ownerUid===session.uid)).slice().sort((a,b)=>rr32DateMs(b)-rr32DateMs(a)||a.id.localeCompare(b.id));
+      const query=(document.getElementById('rr32HistorySearch').value||'').trim().toLowerCase(),genre=document.getElementById('rr32HistoryGenre').value||'all';
+      const visible=records.filter(a=>rr32Search(a,query)&&rr32MatchesGenre(a,genre));
+      count.textContent=visible.length===records.length?records.length+' เรื่อง':visible.length+' จาก '+records.length+' เรื่อง';
+      if(rr32HistoryState==='loading')status.textContent='กำลังโหลดประวัติจากคลังของคุณ…';
+      else if(rr32HistoryState==='error'||rr32HistoryState==='cached')status.textContent='ยังยืนยันประวัติล่าสุดจากคลาวด์ไม่ได้';
+      else if(!records.length)status.textContent='ยังไม่มีเรื่องที่สร้างไว้ ลองสร้างเรื่องแรกได้เลย';
+      else if(!visible.length)status.textContent='ไม่พบเรื่องที่ตรงกับตัวกรอง';
+      for(const a of visible.slice(0,rr32HistoryLimit)){
+        const row=document.createElement('article');row.className='rr32-history-row';
+        const cover=document.createElement('span');cover.className='rr31-cover';cover.setAttribute('aria-hidden','true');rr32SetCover(cover,a);row.appendChild(cover);
+        const body=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('span'),date=document.createElement('span');
+        title.className='rr32-history-name';title.textContent=a.title;
+        meta.className='rr32-history-meta';meta.textContent=[rr32GenreLabels()[rr32Genre(a)],a.cefrLevel||a.level||'ไม่ระบุระดับ',a.storyLength==='Short'?'สั้น':a.storyLength==='Medium'?'กลาง':a.storyLength==='Long'?'ยาว':''].filter(Boolean).join(' · ');
+        date.className='rr32-history-meta';const time=rr32DateMs(a);date.textContent=(time?new Date(time).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ไม่ระบุวันที่')+' · '+(a.localOnly?'ยังไม่ซิงก์ · เฉพาะหน้านี้':a.pendingSync?'กำลังรอยืนยันการบันทึก':rr32HistoryState==='cached'?'ข้อมูลในแคช':'บันทึกแล้ว');
+        body.appendChild(title);body.appendChild(meta);body.appendChild(date);row.appendChild(body);
+        const open=document.createElement('button');open.type='button';open.className='rr-action secondary';open.textContent='เปิดอ่าน';open.setAttribute('aria-label','เปิดอ่าน '+a.title);
+        open.onclick=()=>{if(sessionIsCurrent(session)&&generatedStories.some(x=>x.id===a.id&&(!x.ownerUid||x.ownerUid===session.uid)))rr3Open(a.id);};row.appendChild(open);list.appendChild(row);
+      }
+      more.hidden=visible.length<=rr32HistoryLimit;
+    }
+
     function renderArticleTabs() {
       articleTabsEl.innerHTML = '';
       const query = (document.getElementById("rrLibrarySearch")?.value || "").trim().toLowerCase();
       const level = document.getElementById("rrLibraryLevel")?.value || "all";
       const source = document.getElementById("rrLibrarySource")?.value || "all";
-      const visible = articles.filter(art => [art.title,art.tabLabel,art.category,art.level].some(value => String(value || "").toLowerCase().includes(query)) && (level==="all" || String(art.level||"").includes(level)) && (source==="all" || (source==="personal" ? Boolean(art.storageType) : !art.storageType)));
+      const genre = document.getElementById("rrLibraryGenre")?.value || "all";
+      const visible = articles.filter(art => rr32Search(art,query) && rr32MatchesGenre(art,genre) && (level==="all" || String(art.cefrLevel||art.level||"").includes(level)) && (source==="all" || (source==="personal" ? Boolean(art.storageType) : !art.storageType)));
+      rr32RenderHistory();
+      const promo=document.getElementById("rr32AdventurePromotion");if(promo)promo.hidden=!visible.some(art=>art.id==="rr3-adventure");
       const count=document.getElementById("rrLibraryCount");if(count)count.textContent=visible.length+" จาก "+articles.length+" เรื่อง";
       const empty = document.getElementById("rrLibraryEmpty"); if (empty) empty.hidden = visible.length > 0;
       const rr3Vocabulary=rr3StatusMap();
@@ -2593,9 +2743,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
           : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
         btn.type = "button"; btn.setAttribute("aria-current", String(isActive));
-        const cover=document.createElement("span");cover.className="rr31-cover rr31-card-cover";cover.dataset.art=rrSceneFor(art);cover.setAttribute("aria-hidden","true");btn.appendChild(cover);
+        const cover=document.createElement("span");cover.className="rr31-cover rr31-card-cover";rr32SetCover(cover,art);cover.setAttribute("aria-hidden","true");btn.appendChild(cover);
         const name=document.createElement("strong");name.className="rr-library-title";name.textContent=art.title || art.tabLabel;btn.appendChild(name);
-        const meta=document.createElement("span");meta.className="rr-library-meta";meta.textContent=[art.category,art.level,art.storageType ? "เรื่องส่วนตัว" : "คลังเรื่อง"].filter(Boolean).join(" · ");btn.appendChild(meta);
+        const meta=document.createElement("span");meta.className="rr-library-meta";meta.textContent=[rr32GenreLabels()[rr32Genre(art)],art.category,art.level,art.storageType ? "เรื่องส่วนตัว" : "คลังเรื่อง"].filter(Boolean).join(" · ");btn.appendChild(meta);
         if(rr3Own()){const stat=rr3ArticleCoverage(art,rr3Vocabulary);const coverage=document.createElement("span");coverage.className="rr-library-meta";coverage.textContent=stat.total?"รู้แล้ว "+Math.round(stat.known/stat.total*100)+"% · "+stat.unknown+" ตำแหน่งคำยังไม่ระบุ":"ยังไม่มีข้อมูล";btn.appendChild(coverage);}
         btn.onclick = () => {
           if (!isGoogleSignedIn()) return;
@@ -3981,7 +4131,7 @@ Return JSON with:
    const match=candidates.filter(x=>String(x.level||'').includes(targetLevel)&&x.id!==currentArticleId);
    rrRecommendation=(match.length?match:candidates.filter(x=>x.id!==currentArticleId))[0]||candidates[0];
    rrEl('rr22Recommend').textContent=rrRecommendation?.title||'ยังไม่มีบทอ่าน';
-   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;rrEl('rr31ResumeArt').dataset.art=rrSceneFor(saved);}}
+   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;rr32SetCover(rrEl('rr31ResumeArt'),saved,true);}}
    rrEl('rr22RecommendWhy').textContent=match.length?(targetLevel!==rrLearningLevel?'แนะนำระดับ '+targetLevel+' เพื่อฝึกพื้นฐานจากผลควิซในสัปดาห์นี้':'ตรงกับระดับ '+rrLearningLevel):own?'บทอ่านที่มีในคลัง · '+(rrRecommendation?.level||''):'เรื่องทดลองอ่านฟรี';
  }
 
@@ -4156,6 +4306,7 @@ Return JSON with:
       if(page==='studio' && isGoogleSignedIn() && sessionIsCurrent(captureSession()))aiModalOverlay.classList.remove('hidden');
       else aiModalOverlay.classList.add('hidden');
       if(page==='library'){renderArticleTabs();rr3RenderLibrary();}
+      if(page==='studio')rr32RenderHistory();
       if(page==='vocabulary'){rr3RenderMistakes();rr3RenderNotebook();rr3RenderSpell();}
       if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:page==='reader'&&rrResume?.id===currentArticleId?rrResume.y:0,behavior:'auto'});
     }
@@ -4166,28 +4317,35 @@ Return JSON with:
       if(/dancing plague|strasbourg/.test(title))return 'town';
       if(/voynich|manuscript|library|ห้องสมุด/.test(title))return 'manuscript';
       if(/\bcats?\b|แมว/.test(title))return 'cat';
-      if(/mary celeste|ghost ship/.test(title))return 'ship';
+      if(/mary celeste|ghost ship|\bship\b|เรือ/.test(title))return 'ship';
+      if(/\btrain\b|railway|รถไฟ/.test(title))return 'station';
+      if(/\b(?:city|robot|spacecraft)\b|เมือง|หุ่นยนต์/.test(title))return 'city';
       if(/octopus|octopuses|ปลาหมึก/.test(title))return 'ocean';
       if(/d\.b\. cooper|airplane|aircraft|เครื่องบิน/.test(title))return 'plane';
       if(/\boctopus(?:es)?\b|ปลาหมึก/.test(text))return 'ocean';
       if(/\b(?:cat|cats|kitten|kittens)\b|แมว/.test(text))return 'cat';
       if(/\b(?:airplane|aircraft|aviation)\b|เครื่องบิน/.test(text))return 'plane';
-      if(/ทะเล|ocean|\bsea\b|island|beach|coast/.test(text))return 'sea';
       if(/\bship\b|sailboat|เรือ/.test(text))return 'ship';
+      if(/ทะเล|ocean|\bsea\b|island|beach|coast/.test(text))return 'sea';
+      if(/\btrain\b|railway|รถไฟ/.test(text))return 'station';
       if(/ไซไฟ|วิทยาศาสตร์|science|cyber|space|technology|robot|city/.test(text))return 'city';
       if(/ชีวิต|รัก|ตลก|romance|comedy|slice of life|cafe|coffee/.test(text))return 'warm';
       if(/historical|ประวัติศาสตร์|medieval|village|old town/.test(text))return 'town';
       if(/library|manuscript|bookshop|ห้องสมุด/.test(text))return 'manuscript';
+      const genre=rr32Genre(article);
+      if(genre==='Science Fiction')return 'city';
+      if(genre==='Historical Fiction')return 'town';
+      if(['Romance','Comedy','Slice of Life'].includes(genre))return 'warm';
       return 'generic';
     }
     function rrRenderScene(article) {
-      rrEl('rrContinueTitle').textContent=article.title;rrEl('rr31ResumeArt').dataset.art=rrSceneFor(article);
+      rrEl('rrContinueTitle').textContent=article.title;rr32SetCover(rrEl('rr31ResumeArt'),article,true);
       const wordCount=(article.paragraphs.join(' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
       rrEl('rrReadingEstimate').textContent=wordCount+' คำ · เวลาอ่านประมาณ '+Math.max(1,Math.ceil(wordCount/140))+' นาที';
       const scene=rrSceneFor(article);
       const labels={station:'สถานีรถไฟยามค่ำคืน',lighthouse:'ประภาคาร',town:'เมืองประวัติศาสตร์',manuscript:'หนังสือและห้องสมุด',cat:'แมว',ship:'เรือกลางทะเล',ocean:'ใต้ทะเล',plane:'การเดินทางทางอากาศ',warm:'ชีวิตประจำวัน',city:'เมืองและเทคโนโลยี',sea:'ชายฝั่งทะเล',generic:'บทอ่าน'};
-      const el=rrEl('rrScene');el.dataset.scene=scene;el.dataset.art=scene;
-      rrEl('rrSceneLabel').textContent='ภาพประกอบ · '+labels[scene];
+      const el=rrEl('rrScene');el.dataset.scene=scene;el.dataset.art=scene;rr32SetCover(rrEl('rr32SceneArt'),article,true);
+      rrEl('rrSceneLabel').textContent='ฉากประกอบเคลื่อนไหว · '+labels[scene];
       rrRenderLearning();
     }
     let rrMotion=rrRead('rr2.livingMotion.v1',true)!==false;
@@ -4208,7 +4366,11 @@ Return JSON with:
     rrEl('rrLibrarySearch').oninput=renderArticleTabs;
     rrEl('rrLibraryLevel').onchange=renderArticleTabs;
     rrEl('rrLibrarySource').onchange=renderArticleTabs;
-    rrEl('rrLibraryClear').onclick=()=>{rrEl('rrLibrarySearch').value='';rrEl('rrLibraryLevel').value='all';rrEl('rrLibrarySource').value='all';renderArticleTabs();};
+    rrEl('rrLibraryGenre').onchange=renderArticleTabs;
+    rrEl('rr32HistorySearch').oninput=()=>{rr32HistoryLimit=12;rr32RenderHistory();};
+    rrEl('rr32HistoryGenre').onchange=()=>{rr32HistoryLimit=12;rr32RenderHistory();};
+    rrEl('rr32HistoryMore').onclick=()=>{rr32HistoryLimit+=12;rr32RenderHistory();};
+    rrEl('rrLibraryClear').onclick=()=>{rrEl('rrLibrarySearch').value='';rrEl('rrLibraryLevel').value='all';rrEl('rrLibrarySource').value='all';rrEl('rrLibraryGenre').value='all';renderArticleTabs();};
     rrEl('rrBackToWord').onclick=()=>{activeWordEl?.scrollIntoView?.({block:'center',behavior:'auto'});rr31CloseInspector(true);};
     rrEl('rr31CloseInspector').onclick=()=>rr31CloseInspector(true);
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rrEl('rr31InspectorAside').dataset.open==='true')rr31CloseInspector(true);});
