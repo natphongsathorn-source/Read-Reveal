@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Read & Reveal 2.0 — English learning workspace</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('readReveal.theme.v1'); } catch {}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && prefersDark));
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +111,7 @@
       border-radius: 9999px;
     }
 
-    body.guest-mode header .w-full > :not(#googleLoginBtn):not(#openWelcomeGuideBtn) { display:none !important; }
+    body.guest-mode #rrHeaderControls > :not(#googleLoginBtn):not(#openWelcomeGuideBtn):not(#themeToggleBtn) { display:none !important; }
     body.guest-mode #articleTabs,
     body.guest-mode #openAiModalBtn,
     body.guest-mode #quizScoreBadge,
@@ -111,7 +119,6 @@
     body.guest-mode #readFullArticleBtn,
     body.guest-mode #toggleHighlightBtn,
     body.guest-mode #openVocabDrawerBtn,
-    body.guest-mode #themeToggleBtn,
     body.guest-mode #fontDecreaseBtn,
     body.guest-mode #fontIncreaseBtn,
     body.guest-mode #mobileFontDec,
@@ -384,6 +391,7 @@
       --rr-glass-active: #244b46;
       --rr-glass-active-ink: #fff;
       --rr-glass-focus: #176b62;
+      --rr-header-blur: 20px;
     }
     .dark {
       --rr-glass-page: #151e24;
@@ -409,8 +417,8 @@
       background: var(--rr-glass-chrome) !important;
       border-bottom: 1px solid var(--rr-glass-line) !important;
       box-shadow: 0 8px 26px rgba(25,51,56,.055) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
-      backdrop-filter: blur(20px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(var(--rr-header-blur)) saturate(125%) !important;
+      backdrop-filter: blur(var(--rr-header-blur)) saturate(125%) !important;
     }
     .rr-nav {
       gap: 5px; max-width: 72rem;
@@ -485,9 +493,35 @@
     #rrFooter { border-color: var(--rr-glass-line); }
     @media (max-width:639px) {
       .rr-nav { width: calc(100% - 18px); margin-bottom: 5px; padding: 4px 6px; border-radius: 15px; }
+      :root { --rr-header-blur: 10px; }
+      header.sticky > #rrHeaderTop {
+        min-height: 0 !important; padding: 4px 10px !important; gap: 4px !important;
+      }
+      #rrHeaderBrand { gap: 6px; }
+      #rrHeaderBrand > [aria-hidden="true"] { width: 28px; height: 28px; }
+      #rrHeaderBrand h1 { font-size: 14px; }
+      #rrHeaderControls {
+        flex-wrap: nowrap; gap: 4px; max-width: 100%;
+        overflow-x: auto; scrollbar-width: thin; padding: 3px;
+      }
+      #rrHeaderControls > * { flex-shrink: 0; }
+      #rrHeaderControls > button, .rr-nav button { min-height: 44px; }
+      #rrHeaderControls > button { padding: 4px 7px; }
+      #themeToggleBtn, #openWelcomeGuideBtn { min-width: 44px; justify-content: center; }
+      #openWelcomeGuideBtn > [aria-hidden="true"] { font-size: 16px; }
+      #rrGuideLabel { display: none; }
+      body.guest-mode #rrHeaderTop {
+        flex-flow: row wrap; justify-content: space-between; align-items: center;
+      }
+      body.guest-mode #rrHeaderControls { width: auto; }
+      #rrHeaderControls > button:focus-visible, .rr-nav button:focus-visible { outline-offset: -3px !important; }
       .rr-nav button { padding: 8px 11px; }
-      header.sticky, .dark header.sticky { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
       #vocabDrawer, .dark #vocabDrawer { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    }
+    @media (max-width:360px) {
+      body.guest-mode #rrHeaderBrand > [aria-hidden="true"],
+      body.guest-mode #googleLoginCompactLabel { display: none; }
+      body.guest-mode #googleLoginBtn { min-width: 44px; justify-content: center; }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       :root { --rr-glass-chrome: #f5f8f7; --rr-glass-panel: #f8faf9; --rr-glass-reader: #fff; }
@@ -509,10 +543,10 @@
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+    <div id="rrHeaderTop" class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">📖</div>
+      <div id="rrHeaderBrand" class="flex items-center gap-2.5 shrink-0">
+        <div aria-hidden="true" class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">📖</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read & Reveal</h1>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">คลิกคำศัพท์เพื่อดูความหมายตามบริบท</p>
@@ -520,7 +554,7 @@
       </div>
 
       <!-- Controls -->
-      <div class="w-full xl:w-auto min-w-0 flex flex-wrap items-center justify-start xl:justify-end gap-2">
+      <div id="rrHeaderControls" class="w-full xl:w-auto min-w-0 flex flex-wrap items-center justify-start xl:justify-end gap-2">
         <!-- Font size controls -->
         <div class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
           <button id="fontDecreaseBtn" title="ลดขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A-</button>
@@ -543,12 +577,12 @@
         </button>
 
         <!-- Welcome guide: available to guests and signed-in learners -->
-        <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน">
-          <span aria-hidden="true">ⓘ</span><span>คู่มือ</span>
+        <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน" aria-label="คู่มือ">
+          <span aria-hidden="true">ⓘ</span><span id="rrGuideLabel">คู่มือ</span>
         </button>
 
         <!-- Google Account Sign In -->
-        <button id="googleLoginBtn" type="button" class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วยบัญชี Google">
+        <button id="googleLoginBtn" type="button" class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-500 transition-all shadow-sm whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/30" title="เข้าสู่ระบบด้วยบัญชี Google" aria-label="เข้าสู่ระบบด้วย Google">
           <svg aria-hidden="true" viewBox="0 0 48 48" class="w-4 h-4 shrink-0">
             <path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
             <path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.2A20 20 0 0 0 24 44Z"/>
@@ -556,7 +590,7 @@
             <path fill="#1976D2" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 15.1l6.9 5.2c1.6-4.7 6-8.2 11.2-8.2Z"/>
           </svg>
           <span id="googleLoginText" class="hidden sm:inline">เข้าสู่ระบบด้วย Google</span>
-          <span class="sm:hidden">Google</span>
+          <span id="googleLoginCompactLabel" class="sm:hidden">Google</span>
           <span id="googleLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
         </button>
 
@@ -574,8 +608,8 @@
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="themeToggleBtn" type="button" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-          <span id="themeIcon">🌙</span>
+        <button id="themeToggleBtn" type="button" title="สลับโหมดสว่าง/มืด" aria-label="โหมดมืด" aria-pressed="false" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
         </button>
       </div>
     </div>
@@ -873,7 +907,7 @@
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.2 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.3 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -3302,9 +3336,17 @@ Return JSON with:
     document.getElementById('mobileFontInc').onclick = () => updateFontSize(10);
 
     // Dark/Light Theme toggle
-    document.getElementById('themeToggleBtn').onclick = () => {
-      const isDark = document.documentElement.classList.toggle('dark');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    function syncThemeToggle() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
       document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+    syncThemeToggle();
+    themeToggleBtn.onclick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      syncThemeToggle();
+      try { localStorage.setItem('readReveal.theme.v1', isDark ? 'dark' : 'light'); } catch {}
     };
 
     // Inspector audio & save actions
