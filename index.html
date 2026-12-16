@@ -2055,14 +2055,18 @@
     const GUEST_WORD_TRIAL_KEY = 'readReveal.guestWordTrial.v1';
     const GUEST_WORD_TRIAL_PROMPT_KEY = 'readReveal.guestWordTrialPrompted.v1';
 
+    let guestTrialSessionWords = [];
+    let guestTrialSessionPrompted = false;
     function readGuestWordTrialWords() {
       try {
         const parsed = JSON.parse(localStorage.getItem(GUEST_WORD_TRIAL_KEY) || '[]');
-        return Array.isArray(parsed) ? [...new Set(parsed.filter(word => typeof word === 'string'))] : [];
+        if (Array.isArray(parsed)) {
+          guestTrialSessionWords = [...new Set([...guestTrialSessionWords, ...parsed.filter(word => typeof word === 'string')])];
+        }
       } catch (error) {
-        console.warn('Guest word trial storage unavailable:', error);
-        return [];
+        // Keep the in-memory trial when persistent storage is unavailable.
       }
+      return [...guestTrialSessionWords];
     }
 
     function updateGuestWordTrialCount() {
@@ -2102,6 +2106,7 @@
         return false;
       }
       words.push(normalized);
+      guestTrialSessionWords = [...words];
       try {
         localStorage.setItem(GUEST_WORD_TRIAL_KEY, JSON.stringify(words));
       } catch (error) {
@@ -2113,7 +2118,8 @@
 
     function maybePromptGuestSignupAfterLookup() {
       if (isGoogleSignedIn()) return;
-      if (readGuestWordTrialWords().length < GUEST_WORD_TRIAL_LIMIT) return;
+      if (readGuestWordTrialWords().length < GUEST_WORD_TRIAL_LIMIT || guestTrialSessionPrompted) return;
+      guestTrialSessionPrompted = true;
       try {
         if (localStorage.getItem(GUEST_WORD_TRIAL_PROMPT_KEY) === '1') return;
         localStorage.setItem(GUEST_WORD_TRIAL_PROMPT_KEY, '1');
