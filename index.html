@@ -706,6 +706,138 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 [hidden]{display:none!important}
 @media(max-width:680px){.rr3-library-grid{grid-template-columns:1fr}.rr3-tools{padding:12px}.rr3-controls{gap:6px}.rr3-controls button{flex:1 1 auto}.rr3-legend{gap:8px}}
 </style>
+<style>
+/* 3.1 Refined Experience: semantic surfaces and progressive disclosure. */
+:root{
+ --rr31-read:#235b4e;--rr31-read-bg:#e3f1e9;--rr31-listen:#24537d;--rr31-listen-bg:#e7f0fb;
+ --rr31-word:#80531c;--rr31-word-bg:#fcf0d6;--rr31-ai:#60458a;--rr31-ai-bg:#f0eafa;
+ --rr31-review:#9a4634;--rr31-review-bg:#fcece6;--rr31-neutral:#3f5159;--rr31-neutral-bg:#edf2f4;
+}
+.dark{
+ --rr31-read:#b1e4cb;--rr31-read-bg:#203e36;--rr31-listen:#b4d7fc;--rr31-listen-bg:#23384e;
+ --rr31-word:#f9d99d;--rr31-word-bg:#473822;--rr31-ai:#dbc7fb;--rr31-ai-bg:#3c2e51;
+ --rr31-review:#ffc6b5;--rr31-review-bg:#4b322f;--rr31-neutral:#dae5e9;--rr31-neutral-bg:#303c43;
+}
+#rrWorkspace .rr22-hero{margin-bottom:18px}
+#rrHome.rr31-home-path{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px;margin:0 0 20px}
+#rrHome .rr-panel{margin:0;padding:16px;border-radius:18px}
+#rrHome .rr31-resume{display:flex;gap:15px;align-items:center;background:var(--rr31-read-bg)!important;color:var(--rr31-read);border-color:var(--rr31-read)!important;border-width:1px!important}
+#rrHome .rr31-resume-copy{min-width:0;flex:1}
+#rrContinueTitle{font-size:clamp(17px,2vw,24px);margin:5px 0 11px;overflow-wrap:anywhere}
+#rrHome .rr31-recommend{background:var(--rr31-neutral-bg)!important}
+#rrHome .rr-action{margin:3px 3px 3px 0}
+.rr31-cover{display:block;background:linear-gradient(135deg,#28484e,#6f9490);background-size:cover;background-position:center;overflow:hidden;border-radius:12px}
+#rr31ResumeArt{width:clamp(75px,11vw,125px);aspect-ratio:3/4;flex-shrink:0}
+.rr31-cover[data-art=lighthouse],.rr31-cover[data-art=sea]{background-image:url('assets/story-lighthouse.webp')}
+.rr31-cover[data-art=town]{background-image:url('assets/story-town.webp')}
+.rr31-cover[data-art=manuscript]{background-image:url('assets/story-manuscript.webp')}
+.rr31-cover[data-art=cat]{background-image:url('assets/story-cat.webp')}
+.rr31-cover[data-art=ship]{background-image:url('assets/story-ship.webp')}
+.rr31-cover[data-art=ocean]{background-image:url('assets/story-ocean.webp')}
+.rr31-cover[data-art=plane]{background-image:url('assets/story-plane.webp')}
+.rr31-cover[data-art=city]{background-image:url('assets/story-city.webp')}
+.rr31-cover[data-art=warm]{background-image:url('assets/story-warm.webp')}
+.rr31-cover[data-art=generic]{position:relative}.rr31-cover[data-art=generic]:after{content:"";position:absolute;inset:28% 35%;background:#e9e0cc;mask:var(--rr-i-reader) center/contain no-repeat;-webkit-mask:var(--rr-i-reader) center/contain no-repeat}
+.rr31-cover[data-art=station]{background-image:url('assets/story-station.webp')}
+#rrWorkspace .rr-tile{padding:clamp(14px,2vw,22px);border:1px solid var(--rr-line);border-radius:18px}
+#rrWorkspace .rr31-word{background:var(--rr31-word-bg);color:var(--rr31-word)}
+#rrWorkspace .rr31-sentence{background:var(--rr31-listen-bg);color:var(--rr31-listen)}
+#rrWorkspace .rr31-task{background:var(--rr31-read-bg);color:var(--rr31-read)}
+#rrWorkspace .rr31-challenge{background:var(--rr31-ai-bg);color:var(--rr31-ai)}
+#rrWorkspace .rr31-challenge button{background:var(--rr-surface);color:var(--rr-ink)}
+#rrWorkspace .rr-tile .rr-muted{color:inherit}
+#rrWorkspace .rr-tile progress{height:8px;border:0;border-radius:99px;overflow:hidden;background:var(--rr-surface);appearance:none}
+#rrWorkspace .rr-tile progress::-webkit-progress-bar{background:var(--rr-surface);border-radius:99px}
+#rrWorkspace .rr-tile progress::-webkit-progress-value{background:var(--rr31-read);border-radius:99px}
+#rrWorkspace .rr-tile progress::-moz-progress-bar{background:var(--rr31-read);border-radius:99px}
+#rrWorkspace .rr22-task{border-color:var(--rr-line)}
+#rrNavigation button[data-page=reader][aria-current=page],#rrNavigation button[data-page=home][aria-current=page]{color:var(--rr31-read)!important;background:var(--rr31-read-bg)!important}
+#rrNavigation button[data-page=library][aria-current=page],#rrNavigation button[data-page=vocabulary][aria-current=page]{color:var(--rr31-word)!important;background:var(--rr31-word-bg)!important}
+#rrNavigation button[data-page=progress][aria-current=page]{color:var(--rr31-listen)!important;background:var(--rr31-listen-bg)!important}
+#rrNavigation button[data-page=studio][aria-current=page]{color:var(--rr31-ai)!important;background:var(--rr31-ai-bg)!important}
+#rr31Toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border:1px solid var(--rr-line);padding:6px;border-radius:16px;margin:12px 0;background:var(--rr-glass-panel)}
+#rr31Toolbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;min-width:0;padding:7px 4px;border-radius:12px;border:1px solid transparent;font-size:12px;line-height:1.3;text-align:center;color:var(--rr31-neutral);background:var(--rr31-neutral-bg)}
+#rr31Toolbar button[aria-expanded=true],#rr31Toolbar button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 -2px 0 currentColor}
+#rr31Toolbar #rr31Read{background:var(--rr31-read-bg);color:var(--rr31-read)}
+#rr31Toolbar #rr31Listen{background:var(--rr31-listen-bg);color:var(--rr31-listen)}
+#rr31Toolbar #rr31Translate{background:var(--rr31-word-bg);color:var(--rr31-word)}
+#rr31Toolbar #rr31Notes{background:var(--rr31-ai-bg);color:var(--rr31-ai)}
+.rr31-tool-icon{display:block;width:20px;height:20px;background:currentColor;mask:var(--rr31-icon) center/contain no-repeat;-webkit-mask:var(--rr31-icon) center/contain no-repeat}
+#rr31Read{--rr31-icon:var(--rr-i-reader)}#rr31Listen{--rr31-icon:var(--rr-i-speaker)}#rr31Translate{--rr31-icon:var(--rr-i-vocab)}#rr31Notes{--rr31-icon:var(--rr-i-bookmark)}#rr31Settings{--rr31-icon:var(--rr-i-focus)}
+body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rr31Toolbar button:focus-visible,#rr31CloseInspector:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#rr3Listening,#rr31TranslateDetails,#rr3More,#rrTypeSettings{border-radius:15px;padding:14px;margin:12px 0;border:1px solid var(--rr-line)}
+#rr3Listening{background:var(--rr31-listen-bg);color:var(--rr-ink)}
+#rr31TranslateDetails{background:var(--rr31-word-bg);color:var(--rr-ink)}
+#rr3More{background:var(--rr31-ai-bg);color:var(--rr-ink)}
+#rrTypeSettings{background:var(--rr31-neutral-bg);color:var(--rr-ink)}
+/* Tool-strip opens the original details directly; no duplicate disclosure controls. */
+#rr3Listening:not([open]),#rr3More:not([open]),#rrTypeSettings:not([open]){display:none}
+#rr3Listening>summary,#rr3More>summary,#rrTypeSettings>summary{display:none}
+.rr31-player{display:grid;grid-template-columns:1fr 1.6fr 1fr}
+.rr31-player button{min-height:44px}
+#rr3Play{background:var(--rr31-listen);color:var(--rr31-listen-bg);border:0}
+#rr3SentenceText{background:var(--rr-surface);padding:14px;border-radius:12px;line-height:1.6}
+.rr31-audio-options,.rr31-translate-details,.rr31-notes,.rr31-import{margin:8px 0}
+.rr31-audio-options summary,.rr31-translate-details summary,.rr31-notes summary,.rr31-import summary{font-weight:650;cursor:pointer;padding:10px;min-height:44px}
+#rr31CloseInspector{min-height:44px;padding:8px 12px;border-radius:10px;background:var(--rr31-word-bg);color:var(--rr31-word);font-weight:650}
+#wordInspectorCard,.dark #wordInspectorCard{border-color:var(--rr31-word)!important}
+#inspectorResultState #inspectedMeaning{color:var(--rr31-word)}
+#wordInspectorCard #saveWordBtn{min-height:44px}
+#articleTabs button{padding:0 0 15px!important;overflow:hidden;border-radius:17px!important;gap:7px}
+#articleTabs .rr31-card-cover{width:100%;aspect-ratio:16/8;border-radius:0;flex:none}
+#articleTabs .rr-library-title,#articleTabs .rr-library-meta{margin-inline:14px}
+#articleTabs .rr-library-title{font-size:16px;overflow-wrap:anywhere}
+#articleTabs button[aria-current=true]{outline:2px solid var(--rr31-read);outline-offset:0}
+#rrLibraryEmpty[hidden],#rr3AdventurePanel[hidden],#rr3RewritePanel[hidden],#quizSection[hidden]{display:none!important}
+#rr3LibraryExtra .rr31-import{padding:14px;border-radius:14px;background:var(--rr31-neutral-bg);margin:0;align-self:start}
+#rr3Practice .rr31-practice-mistake,#rr3Practice .rr31-practice-spell{padding:16px;border-radius:15px;min-width:0}
+#rr3Practice .rr31-practice-mistake{background:var(--rr31-review-bg)}
+#rr3Practice .rr31-practice-spell{background:var(--rr31-word-bg)}
+#rr3Practice .rr31-notes{background:var(--rr-surface);border-radius:12px;padding:6px 10px;margin:0 0 16px}
+#rr3Practice #rr3MistakeCard button{background:var(--rr-surface);color:var(--rr-ink);min-height:44px}
+#rrStudioShell #aiModalOverlay>div,.dark #rrStudioShell #aiModalOverlay>div{border-top:4px solid var(--rr31-ai)!important}
+#rrStudioShell #generateAiStoryBtn{background:var(--rr31-ai)!important;color:var(--rr31-ai-bg)!important;min-height:48px}
+#rrGoal,#rrCalendarPanel{border-top:3px solid var(--rr31-read)!important}
+#rr3AdventurePanel{background:var(--rr31-read-bg);padding:16px;border-radius:15px}
+#rr3AdventureChoices button{background:var(--rr-surface);color:var(--rr-ink);min-height:48px}
+#rrStudioShell #aiLevelSelect,#rrStudioShell #aiGenreSelect,#rrStudioShell #aiLengthSelect{background:var(--rr31-ai-bg)!important;color:var(--rr31-ai)!important;border:1px solid var(--rr-line)!important;min-height:48px}
+#rrStudioShell label{font-size:13px}
+#rr3SpellCheck,#openSmartReviewBtn,#rrOpenReview{background:var(--rr31-read)!important;color:var(--rr31-read-bg)!important;min-height:44px}
+#rr3SpellInput{background:var(--rr-surface);color:var(--rr-ink)}
+#rr3SaveNote,#rr3Rewrite,#rr3TranslateSentence{min-height:44px}
+#rr3SaveNote,#rr3Rewrite{background:var(--rr31-ai)!important;color:var(--rr31-ai-bg)!important}
+#rr3TranslateSentence{background:var(--rr31-word)!important;color:var(--rr31-word-bg)!important}
+#rr3Import{min-height:44px}
+#rrVocabularyPage .rr-card-grid>.rr-panel{border-top:3px solid var(--rr31-word)!important}
+#quizSection{border-top:3px solid var(--rr31-review)!important}
+#rr3AdventurePanel #rr3AdventureStatus{color:var(--rr31-read)}
+@media(max-width:720px){
+ #rrHome.rr31-home-path{grid-template-columns:1fr}
+ #rr31Toolbar{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px}
+ #rr31Toolbar button{font-size:11px;padding:5px 1px;min-height:62px}
+ #rrHome .rr31-resume{padding:12px;gap:11px}
+ #rrHome .rr31-resume .rr-action{padding:9px 12px}
+ #articleTabs{grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr))!important}
+ #articleTabs .rr-library-title{font-size:14px}
+ #articleTabs .rr-library-meta{font-size:11px}
+}
+@media(max-width:1023px){
+ body[data-rr-page=reader] #rr31InspectorAside{display:none!important}
+ body[data-rr-page=reader] #rr31InspectorAside[data-open=true]{display:block!important;position:fixed!important;inset:auto 0 0;width:100%;z-index:65;max-height:72vh;max-height:72dvh;overflow:auto;overscroll-behavior:contain;padding:6px 10px max(8px,env(safe-area-inset-bottom));background:var(--rr-glass-panel);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0004}
+ #rr31InspectorAside[data-open=true] #wordInspectorCard{border-radius:19px!important;padding:16px!important;background:var(--rr-surface)!important;animation:none}
+ #rr31InspectorAside #rrBackToWord{display:none}
+ #rr31InspectorAside #rr31CloseInspector{position:sticky;top:0;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){#rr31Toolbar button,#rr31InspectorAside,#articleTabs button{animation:none!important;transition:none!important}}
+@media(forced-colors:active){#rr31Toolbar button[aria-expanded=true],#rr31Toolbar button[aria-pressed=true]{outline:2px solid Highlight}}
+
+#rr31InspectorAside:not([data-open=true]) #rr31CloseInspector{visibility:hidden}
+#rr31Coverage{padding:12px;border:1px solid var(--rr-line);border-radius:14px;margin:0 0 10px;background:var(--rr31-neutral-bg)}
+#rr31Coverage summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:650}
+#rr31Coverage summary #rr3CoverageText{display:block;font-weight:400;font-size:12px}
+#readerCard[data-rr31-tool=translate] #rr31Listen{border-color:transparent;box-shadow:none}
+</style>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -791,16 +923,16 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
   <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <section id="rrWorkspace" data-rr-pages="home" aria-label="บทเรียนประจำวัน" data-part="afternoon" data-motion="on">
       <div class="rr22-hero"><div class="rr22-window" aria-hidden="true"></div><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
-      <div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div>
-      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">คำศัพท์ประจำวัน · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
-      <div class="rr-tile"><p class="rr-muted">ประโยคประจำวัน</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>
-      <div class="rr-tiles mt-4"><div class="rr-tile"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
-      <div class="rr-tile rr22-challenge"><h3 class="font-semibold">Daily Challenge</h3><p id="rr22Question"></p><div id="rr22Options"></div><p id="rr22Feedback" role="status" class="rr-muted"></p></div></div>
-    </section>
-    <div id="rrHome" data-rr-pages="home">
+    <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
       
-      <div class="rr-panel"><div class="rr-muted">เรื่องที่กำลังอ่าน</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div><div class="rr-panel"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div>
+      <div class="rr-panel rr31-resume"><div id="rr31ResumeArt" class="rr31-cover" aria-hidden="true"></div><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div>
     </div>
+      <div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div>
+      <div class="rr-tiles"><div class="rr-tile rr31-word"><p class="rr-muted">คำศัพท์วันนี้ · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
+      <div class="rr-tile rr31-sentence"><p class="rr-muted">ประโยควันนี้</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>
+      <div class="rr-tiles mt-4"><div class="rr-tile rr31-task"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
+      <div class="rr-tile rr22-challenge rr31-challenge"><h3 class="font-semibold">คำถามวันนี้</h3><p id="rr22Question"></p><div id="rr22Options"></div><p id="rr22Feedback" role="status" class="rr-muted"></p></div></div>
+    </section>
     <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>พัฒนาการของฉัน</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
     <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
@@ -821,8 +953,8 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 
       <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibrarySource">ประเภท<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
 <div class="rr-panel rr-private" id="rr3LibraryExtra">
-  <div class="rr3-library-grid"><div class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เล่นเรื่องราว</button></div></div>
-  <div><h3>นำเข้าบทอ่านของฉัน</h3><p class="rr-muted">วางข้อความภาษาอังกฤษหรือเลือกไฟล์ .txt (ไม่เกิน 20,000 ตัวอักษร) เก็บเฉพาะอุปกรณ์นี้</p><label for="rr3ImportTitle">ชื่อบทอ่าน</label><input type="text" id="rr3ImportTitle" maxlength="120" placeholder="ชื่อเรื่อง"><label for="rr3ImportText">ข้อความภาษาอังกฤษ</label><textarea id="rr3ImportText" maxlength="20000" rows="4"></textarea><label for="rr3ImportFile">หรือเลือกไฟล์ .txt</label><input id="rr3ImportFile" type="file" accept=".txt,text/plain"><div class="rr3-controls"><button id="rr3Import" type="button" class="rr-action">เพิ่มเข้าคลังส่วนตัว</button></div><p id="rr3ImportStatus" role="status" class="rr-muted"></p></div></div>
+  <div class="rr3-library-grid"><div class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
+  <details class="rr31-import"><summary>นำเข้าบทอ่านของฉัน</summary><p class="rr-muted">วางข้อความภาษาอังกฤษหรือเลือกไฟล์ .txt (ไม่เกิน 20,000 ตัวอักษร) เก็บเฉพาะอุปกรณ์นี้</p><label for="rr3ImportTitle">ชื่อบทอ่าน</label><input type="text" id="rr3ImportTitle" maxlength="120" placeholder="ชื่อเรื่อง"><label for="rr3ImportText">ข้อความภาษาอังกฤษ</label><textarea id="rr3ImportText" maxlength="20000" rows="4"></textarea><label for="rr3ImportFile">หรือเลือกไฟล์ .txt</label><input id="rr3ImportFile" type="file" accept=".txt,text/plain"><div class="rr3-controls"><button id="rr3Import" type="button" class="rr-action">เพิ่มเข้าคลังส่วนตัว</button></div><p id="rr3ImportStatus" role="status" class="rr-muted"></p></details></div>
   <div id="rr3ImportList"></div>
 </div>
 
@@ -851,8 +983,8 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 
     <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><h2>คลังคำศัพท์</h2><p>ทบทวนคำที่บันทึกด้วย Flashcards และ Smart Review</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้างคลังคำศัพท์ส่วนตัว</div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
 <section class="rr-panel rr-private" data-rr-pages="vocabulary" id="rr3Practice">
- <div class="rr3-library-grid"><div><h3>ทบทวนข้อผิดพลาด</h3><p id="rr3MistakeCount" class="rr-muted"></p><div id="rr3MistakeCard"></div><p role="status" id="rr3MistakeFeedback" class="rr3-feedback"></p><div class="rr3-controls"><button id="rr3MistakeNext" type="button">ข้อถัดไป</button></div></div>
- <div><h3>สมุดบันทึกของฉัน</h3><p class="rr-muted">บันทึกจากบทอ่าน · เฉพาะบัญชีและอุปกรณ์นี้</p><div id="rr3NotebookList"></div><h3 class="mt-4">ฝึกสะกดคำจากคลังศัพท์</h3><p id="rr3SpellClue" class="rr-muted"></p><p id="rr3SpellContext" lang="en" class="rr3-feedback"></p><label for="rr3SpellInput">พิมพ์คำภาษาอังกฤษ</label><input id="rr3SpellInput" type="text" autocomplete="off"><div class="rr3-controls"><button id="rr3SpellCheck" type="button">ตรวจคำตอบ</button><button id="rr3SpellNext" type="button">คำถัดไป</button><button id="rr3SpellAudio" type="button">ฟังคำใบ้</button><button id="rr3SpellReveal" type="button">เฉลย</button></div><p id="rr3SpellStatus" role="status" class="rr3-feedback"></p></div></div>
+ <div class="rr3-library-grid"><div class="rr31-practice-mistake"><h3>ทบทวนข้อผิดพลาด</h3><p id="rr3MistakeCount" class="rr-muted"></p><div id="rr3MistakeCard"></div><p role="status" id="rr3MistakeFeedback" class="rr3-feedback"></p><div class="rr3-controls"><button id="rr3MistakeNext" type="button">ข้อถัดไป</button></div></div>
+ <div class="rr31-practice-spell"><details class="rr31-notes"><summary>สมุดบันทึกของฉัน</summary><p class="rr-muted">บันทึกจากบทอ่าน · เฉพาะบัญชีและอุปกรณ์นี้</p><div id="rr3NotebookList"></div></details><h3 class="mt-4">ฝึกสะกดคำจากคลังศัพท์</h3><p id="rr3SpellClue" class="rr-muted"></p><p id="rr3SpellContext" lang="en" class="rr3-feedback"></p><label for="rr3SpellInput">พิมพ์คำภาษาอังกฤษ</label><input id="rr3SpellInput" type="text" autocomplete="off"><div class="rr3-controls"><button id="rr3SpellCheck" type="button">ตรวจคำตอบ</button><button id="rr3SpellNext" type="button">คำถัดไป</button><button id="rr3SpellAudio" type="button">ฟังคำใบ้</button><button id="rr3SpellReveal" type="button">เฉลย</button></div><p id="rr3SpellStatus" role="status" class="rr3-feedback"></p></div></div>
 </section>
 
     <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><h2>สร้างบทอ่านด้วย AI</h2><p>สร้างบทอ่านด้วย AI ในระดับและแนวที่คุณเลือก พร้อมคำศัพท์และแบบทดสอบ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้าง Story ส่วนตัว</div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
@@ -964,34 +1096,40 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
           <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
           <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
-            <span>💡 <strong>เคล็ดลับ:</strong> แตะหรือคลิกคำศัพท์ในเนื้อเรื่องเพื่อดูคำแปลและความหมายตามบริบท (ทดลองฟรี 3 คำแรก)</span>
+            <span><strong>แตะคำศัพท์</strong> เพื่อดูความหมายตามบริบท <span class="rr-guest-only">(ทดลองฟรี 3 คำ)</span></span>
             <div class="flex md:hidden items-center gap-1 shrink-0">
               <button id="mobileFontDec" class="px-2 py-1 bg-white dark:bg-slate-700 rounded-lg font-bold">A-</button>
               <button id="mobileFontInc" class="px-2 py-1 bg-white dark:bg-slate-700 rounded-lg font-bold">A+</button>
             </div>
           </div>
 
-          <div class="rr-controls mb-3"><button id="rrFocus" type="button" aria-pressed="false">Focus Mode</button></div>
-          <details class="rr-settings" id="rrTypeSettings"><summary>ตั้งค่าตัวอักษรและการอ่าน</summary><div class="rr-tiles mt-3">
+          <div id="rr31Toolbar" role="group" aria-label="เครื่องมืออ่าน">
+  <button id="rr31Read" type="button" aria-pressed="true"><span class="rr31-tool-icon" aria-hidden="true"></span>อ่าน</button>
+  <button id="rr31Listen" class="rr-private" type="button" aria-expanded="false" aria-controls="rr3Listening"><span class="rr31-tool-icon" aria-hidden="true"></span>ฟัง</button>
+  <button id="rr31Translate" class="rr-private" type="button" aria-expanded="false" aria-controls="rr31TranslateDetails"><span class="rr31-tool-icon" aria-hidden="true"></span>แปลประโยค</button>
+  <button id="rr31Notes" class="rr-private" type="button" aria-expanded="false" aria-controls="rr3More"><span class="rr31-tool-icon" aria-hidden="true"></span>บันทึก / ปรับระดับ</button>
+  <button id="rr31Settings" type="button" aria-expanded="false" aria-controls="rrTypeSettings"><span class="rr31-tool-icon" aria-hidden="true"></span>ตั้งค่า</button>
+</div>
+          <details class="rr-settings" id="rrTypeSettings"><summary>ตั้งค่าตัวอักษรและการอ่าน</summary><div class="rr-controls"><button id="rrFocus" type="button" aria-pressed="false">โหมดอ่านแบบมีสมาธิ</button></div><div class="rr-tiles mt-3">
             <label>แบบตัวอักษร<select id="rrFont"><option value="modern">ค่าเริ่มต้น · Inter / Noto Sans Thai</option><option value="editorial">Editorial · Source Serif 4 (บทอ่าน)</option><option value="classic">Classic · Georgia</option></select></label>
             <label>พื้นหลัง<select id="rrPaper"><option value="auto">ตามธีมระบบ</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select></label>
             <label>ขนาด <span id="rrFontValue">19 px</span><input type="range" id="rrSize" min="16" max="30" step="1" value="19"></label>
             <label>ระยะบรรทัด <span id="rrLeadingValue">1.9</span><input type="range" id="rrLeading" min="1.4" max="2.2" step="0.1" value="1.9"></label>
-            <label>ความเร็วเสียง<select id="rrSpeech"><option value="0.75">0.75×</option><option value="0.92">0.92×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
+            <label>ความเร็วเสียงทั้งเรื่อง<select id="rrSpeech"><option value="0.75">0.75×</option><option value="0.92">0.92×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
             <div class="rr-controls"><button id="rrResetType" type="button">คืนค่าเริ่มต้น</button></div>
           </div></details>
 <div id="rr3ReaderTools" class="rr3-tools rr-private">
-  <div class="rr3-coverage-head"><div><h3>ความคุ้นเคยกับคำศัพท์</h3><p id="rr3CoverageText" class="rr-muted" aria-live="polite"></p></div><label class="rr3-label"><input id="rr3ColorWords" type="checkbox" checked> แสดงสถานะคำ</label></div>
+  <details id="rr31Coverage"><summary>คำศัพท์ในเรื่อง <span id="rr3CoverageText" class="rr-muted" aria-live="polite"></span></summary><label class="rr3-label"><input id="rr3ColorWords" type="checkbox" checked> แสดงสถานะคำ</label>
   <div class="rr3-bar" aria-hidden="true"><span id="rr3KnownBar"></span><span id="rr3LearningBar"></span><span id="rr3UnknownBar"></span></div>
-  <div class="rr3-legend"><span>● รู้แล้ว</span><span>● กำลังเรียน</span><span>● ยังไม่ระบุ</span></div><div id="rr3Priority" class="rr3-controls"></div>
+  <div class="rr3-legend"><span>● รู้แล้ว</span><span>● กำลังเรียน</span><span>● ยังไม่ระบุ</span></div><div id="rr3Priority" class="rr3-controls"></div></details>
   <details id="rr3Listening" class="rr3-feature">
     <summary>ฝึกอ่านและฟังทีละประโยค</summary>
-    <div class="rr3-controls"><label>โหมด <select id="rr3ListenMode"><option value="read">อ่านและฟัง</option><option value="dual">อังกฤษ + คำแปล</option><option value="listen">ฝึกฟังอย่างเดียว</option></select></label><label>ความเร็ว <select id="rr3Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select></label></div>
+    <div class="rr3-controls rr31-player-settings"><label>โหมด <select id="rr3ListenMode"><option value="read">อ่านและฟัง</option><option value="dual">อังกฤษ + คำแปล</option><option value="listen">ฝึกฟังอย่างเดียว</option></select></label><label>ความเร็วรายประโยค <select id="rr3Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select></label></div>
     <p id="rr3SentenceIndex" class="rr-muted"></p><div id="rr3SentenceText" class="rr3-sentence-text" lang="en"></div>
     <p id="rr3SentenceThai" role="status" class="rr3-feedback"></p>
-    <div class="rr3-controls"><button type="button" id="rr3Prev" aria-label="ประโยคก่อนหน้า">ก่อนหน้า</button><button type="button" id="rr3Play" class="rr-action">ฟังประโยค</button><button type="button" id="rr3Next" aria-label="ประโยคถัดไป">ถัดไป</button><label class="rr3-label"><input type="checkbox" id="rr3Auto"> เล่นต่อเนื่อง</label><label class="rr3-label"><input type="checkbox" id="rr3Loop"> วนซ้ำ</label><label class="rr3-label"><input type="checkbox" id="rr3Shadow"> เว้น 3 วินาทีให้พูดตาม</label></div>
+    <div class="rr3-controls rr31-player"><button type="button" id="rr3Prev" aria-label="ประโยคก่อนหน้า">ก่อนหน้า</button><button type="button" id="rr3Play" class="rr-action">ฟังประโยค</button><button type="button" id="rr3Next" aria-label="ประโยคถัดไป">ถัดไป</button></div><details class="rr31-audio-options"><summary>ตัวเลือกการฝึกฟัง</summary><div class="rr3-controls"><label class="rr3-label"><input type="checkbox" id="rr3Auto"> เล่นต่อเนื่อง</label><label class="rr3-label"><input type="checkbox" id="rr3Loop"> วนซ้ำ</label><label class="rr3-label"><input type="checkbox" id="rr3Shadow"> เว้น 3 วินาทีให้พูดตาม</label></div></details>
     <p id="rr3AudioStatus" class="rr-muted" role="status"></p>
-    <div id="rr3TranslatePanel"><label for="rr3Phrase">วลีจากประโยคที่เลือก</label><input type="text" id="rr3Phrase" maxlength="250" placeholder="พิมพ์หรือเลือกกลุ่มคำที่ต้องการแปล"><div class="rr3-controls"><button type="button" id="rr3TranslatePhrase">แปลวลีด้วย AI</button><button type="button" id="rr3TranslateSentence">แปลประโยคด้วย AI</button></div><p id="rr3TranslationStatus" class="rr-muted" role="status"></p><p id="rr3PhraseResult" class="rr3-feedback"></p><p class="rr-muted">ส่งเฉพาะวลีและประโยคที่เลือกไปยัง Gemini เมื่อกดแปล ใช้โควตา AI เดิม</p></div>
+    <details id="rr31TranslateDetails" class="rr31-translate-details"><summary>แปลประโยคหรือวลี</summary><div id="rr3TranslatePanel"><label for="rr3Phrase">วลีจากประโยคที่เลือก</label><input type="text" id="rr3Phrase" maxlength="250" placeholder="พิมพ์หรือเลือกกลุ่มคำที่ต้องการแปล"><div class="rr3-controls"><button type="button" id="rr3TranslatePhrase">แปลวลีด้วย AI</button><button type="button" id="rr3TranslateSentence">แปลประโยคด้วย AI</button></div><p id="rr3TranslationStatus" class="rr-muted" role="status"></p><p id="rr3PhraseResult" class="rr3-feedback"></p><p class="rr-muted">ส่งเฉพาะวลีและประโยคที่เลือกไปยัง Gemini เมื่อกดแปล ใช้โควตา AI เดิม</p></div></details>
   </details>
   <details id="rr3More" class="rr3-feature"><summary>ปรับบทอ่านและบันทึกส่วนตัว</summary>
     <div id="rr3RewritePanel"><label for="rr3Level">เปลี่ยนระดับภาษา (คงพล็อตเดิม)</label><div class="rr3-controls"><select id="rr3Level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select><button id="rr3Rewrite" type="button">ปรับด้วย AI</button><button type="button" id="rr3Original">กลับต้นฉบับ</button></div><p id="rr3RewriteStatus" class="rr-muted" role="status"></p><p class="rr-muted">จะส่งบทอ่านต้นฉบับไปยัง Gemini เมื่อกดปรับระดับ · ฉบับปรับเป็นตัวอย่างชั่วคราว</p></div>
@@ -1027,13 +1165,13 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
       </div>
 
       <!-- Right Column: Sticky Word Inspector Card (4 cols) -->
-      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+      <aside id="rr31InspectorAside" class="lg:col-span-4 lg:sticky lg:top-24" aria-label="คำแปลคำศัพท์">
         <div id="wordInspectorCard" class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-amber-200/80 dark:border-slate-800 transition-all">
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
               <span>🔍 คำแปลตามบริบท</span>
             </span>
-            <span class="text-[11px] text-slate-400">คลิกคำศัพท์เพื่อแปล</span>
+            <button type="button" id="rr31CloseInspector" aria-label="ปิดคำแปล">ปิด ×</button>
           </div>
 
           <!-- Empty State before clicking any word -->
@@ -1043,7 +1181,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
             </div>
             <p class="text-sm font-medium text-slate-700 dark:text-slate-300">ยังไม่ได้เลือกคำศัพท์</p>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
-              ลองคลิกที่คำศัพท์ใดก็ได้ในบทความทางซ้าย (โดยเฉพาะคำที่มีเส้นประสีส้ม) ระบบจะแสดงคำแปล คำอ่าน และความหมายตามบริบทให้ทันทีครับ
+              แตะคำศัพท์ในเรื่องเพื่อดูความหมายตามบริบท
             </p>
           </div>
 
@@ -1100,7 +1238,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
             <!-- Save to My Vocab Button -->
             <button id="saveWordBtn" class="w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
               <span id="saveWordIcon" aria-hidden="true" class="rr-line-icon"></span>
-              <span id="saveWordText">บันทึกเข้าคลังคำศัพท์ของฉัน</span>
+              <span id="saveWordText">เก็บเข้าคลังคำศัพท์</span>
             </button>
             <div id="guestInspectorCta" class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-3 space-y-2">
               <p class="text-xs text-indigo-900 dark:text-indigo-200">เข้าสู่ระบบฟรีเพื่อบันทึกคำนี้ไว้ทบทวน และซิงก์คลังคำศัพท์ส่วนตัว</p>
@@ -1112,7 +1250,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 3.0 · v3.0.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 3.1 · v3.1.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -2455,6 +2593,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
           ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
           : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
         btn.type = "button"; btn.setAttribute("aria-current", String(isActive));
+        const cover=document.createElement("span");cover.className="rr31-cover rr31-card-cover";cover.dataset.art=rrSceneFor(art);cover.setAttribute("aria-hidden","true");btn.appendChild(cover);
         const name=document.createElement("strong");name.className="rr-library-title";name.textContent=art.title || art.tabLabel;btn.appendChild(name);
         const meta=document.createElement("span");meta.className="rr-library-meta";meta.textContent=[art.category,art.level,art.storageType ? "เรื่องส่วนตัว" : "คลังเรื่อง"].filter(Boolean).join(" · ");btn.appendChild(meta);
         if(rr3Own()){const stat=rr3ArticleCoverage(art,rr3Vocabulary);const coverage=document.createElement("span");coverage.className="rr-library-meta";coverage.textContent=stat.total?"รู้แล้ว "+Math.round(stat.known/stat.total*100)+"% · "+stat.unknown+" ตำแหน่งคำยังไม่ระบุ":"ยังไม่มีข้อมูล";btn.appendChild(coverage);}
@@ -2531,6 +2670,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
     // 6. WORD CLICK HANDLER & CONTEXTUAL TRANSLATION
     // =========================================================================
     function resetInspector() {
+      rrEl("rr31InspectorAside").dataset.open="false";
       if (activeWordEl) {
         activeWordEl.classList.remove('active-word');
         activeWordEl = null;
@@ -2549,11 +2689,11 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
       if (isSaved) {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
         saveWordIcon.dataset.state = "saved";
-        saveWordText.textContent = 'บันทึกในคลังคำศัพท์แล้ว (กดเพื่อลบ)';
+        saveWordText.textContent = 'บันทึกแล้ว · กดเพื่อนำออก';
       } else {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
         saveWordIcon.dataset.state = "unsaved";
-        saveWordText.textContent = 'บันทึกเข้าคลังคำศัพท์ของฉัน';
+        saveWordText.textContent = 'เก็บเข้าคลังคำศัพท์';
       }
     }
 
@@ -2572,10 +2712,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
       inspectorLoadingState.classList.add('hidden');
       inspectorResultState.classList.remove('hidden');
 
-      // On smaller screens, smoothly scroll inspector into view
-      if (window.innerWidth < 1024) {
-        document.getElementById('wordInspectorCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      rr31OpenInspector();
       maybePromptGuestSignupAfterLookup();
     }
 
@@ -2666,6 +2803,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
       if (activeWordEl) activeWordEl.classList.remove('active-word');
       activeWordEl = spanEl;
       activeWordEl.classList.add('active-word');
+      rr31OpenInspector();
 
       const session = captureSession();
       const lookupIsCurrent = () => sessionIsCurrent(session) && activeWordEl === spanEl && currentArticleId === article.id;
@@ -3843,7 +3981,7 @@ Return JSON with:
    const match=candidates.filter(x=>String(x.level||'').includes(targetLevel)&&x.id!==currentArticleId);
    rrRecommendation=(match.length?match:candidates.filter(x=>x.id!==currentArticleId))[0]||candidates[0];
    rrEl('rr22Recommend').textContent=rrRecommendation?.title||'ยังไม่มีบทอ่าน';
-   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved)rrEl('rrContinueTitle').textContent=saved.title;}
+   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;rrEl('rr31ResumeArt').dataset.art=rrSceneFor(saved);}}
    rrEl('rr22RecommendWhy').textContent=match.length?(targetLevel!==rrLearningLevel?'แนะนำระดับ '+targetLevel+' เพื่อฝึกพื้นฐานจากผลควิซในสัปดาห์นี้':'ตรงกับระดับ '+rrLearningLevel):own?'บทอ่านที่มีในคลัง · '+(rrRecommendation?.level||''):'เรื่องทดลองอ่านฟรี';
  }
 
@@ -4008,7 +4146,7 @@ Return JSON with:
       if (!rrRoutes.includes(page)) return;
       if (document.body.dataset.rrPage===page && page==='reader') scroll=false;
       if (page !== 'reader') {
-        rr3LeaveReader();
+        rr3LeaveReader();resetInspector();rr31Tool('read');
         if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) {rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};if(rrUid&&sessionIsCurrent(captureSession()))rrWrite('rr22.resume.'+rrUid,rrResume);}
         rrSetFocus(false); stopFullReading();
       }
@@ -4043,7 +4181,7 @@ Return JSON with:
       return 'generic';
     }
     function rrRenderScene(article) {
-      rrEl('rrContinueTitle').textContent=article.title;
+      rrEl('rrContinueTitle').textContent=article.title;rrEl('rr31ResumeArt').dataset.art=rrSceneFor(article);
       const wordCount=(article.paragraphs.join(' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
       rrEl('rrReadingEstimate').textContent=wordCount+' คำ · เวลาอ่านประมาณ '+Math.max(1,Math.ceil(wordCount/140))+' นาที';
       const scene=rrSceneFor(article);
@@ -4071,7 +4209,30 @@ Return JSON with:
     rrEl('rrLibraryLevel').onchange=renderArticleTabs;
     rrEl('rrLibrarySource').onchange=renderArticleTabs;
     rrEl('rrLibraryClear').onclick=()=>{rrEl('rrLibrarySearch').value='';rrEl('rrLibraryLevel').value='all';rrEl('rrLibrarySource').value='all';renderArticleTabs();};
-    rrEl('rrBackToWord').onclick=()=>{if(activeWordEl){activeWordEl.scrollIntoView?.({block:'center',behavior:'auto'});activeWordEl.focus?.({preventScroll:true});}};
+    rrEl('rrBackToWord').onclick=()=>{activeWordEl?.scrollIntoView?.({block:'center',behavior:'auto'});rr31CloseInspector(true);};
+    rrEl('rr31CloseInspector').onclick=()=>rr31CloseInspector(true);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rrEl('rr31InspectorAside').dataset.open==='true')rr31CloseInspector(true);});
+    function rr31OpenInspector(){
+      if(document.body.dataset.rrPage!=='reader')return;
+      const aside=rrEl('rr31InspectorAside'), wasOpen=aside.dataset.open==='true';aside.dataset.open='true';
+      if(!wasOpen&&window.innerWidth<1024)rrEl('rr31CloseInspector').focus?.({preventScroll:true});
+    }
+    function rr31CloseInspector(focus=false){
+      const selected=activeWordEl;resetInspector();if(focus&&selected)selected.focus?.({preventScroll:true});
+    }
+    function rr31Tool(mode){
+      if(['listen','translate','notes'].includes(mode)&&!isGoogleSignedIn())return;
+      const listening=mode==='listen'||mode==='translate', translate=mode==='translate';
+      if(!listening){rr3StopAudio();rrEl('rr3ListenMode').value='read';rr3SetMode();}
+      if(translate){rrEl('rr3ListenMode').value='dual';rr3SetMode();}
+      else if(mode==='listen'&&rrEl('readerCard').dataset.rr31Tool==='translate'){rrEl('rr3ListenMode').value='read';rr3SetMode();}
+      rrEl('rr3Listening').open=listening;rrEl('rr31TranslateDetails').open=translate||listening&&rrEl('rr3ListenMode').value==='dual';
+      rrEl('rr3More').open=mode==='notes';rrEl('rrTypeSettings').open=mode==='settings';
+      rrEl('rr31Read').setAttribute('aria-pressed',String(mode==='read'));
+      for(const [id,open] of [['rr31Listen',listening],['rr31Translate',translate],['rr31Notes',mode==='notes'],['rr31Settings',mode==='settings']])rrEl(id).setAttribute('aria-expanded',String(open));
+      rrEl('readerCard').dataset.rr31Tool=mode;rr3Highlight();
+    }
+    for(const [id,mode] of [['rr31Read','read'],['rr31Listen','listen'],['rr31Translate','translate'],['rr31Notes','notes'],['rr31Settings','settings']])rrEl(id).onclick=()=>rr31Tool(mode);
     rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};rrEl('rrHomeMotion').onclick=rrEl('rrMotionToggle').onclick;
     if(typeof window.matchMedia==='function')window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',rrApplyMotion);
     rrApplyMotion();
@@ -4190,7 +4351,7 @@ Return JSON with:
       return rr3Variant?.article||base;
     }
     function rr3Reset(){
-      rr3StopAudio();rr3Epoch++;rr3FileEpoch++;rr3AIJob=null;rr3TranslationCache.clear();rr3Uid=null;rr3State=rr3Blank();rr3Variant=null;rr3View=null;rr3Index=0;rr3Tokens=[];rr3Sentences=[];rr3MistakeIndex=0;rr3SpellIndex=0;rr3SpellItem=null;
+      resetInspector();rr31Tool("read");rr3StopAudio();rr3Epoch++;rr3FileEpoch++;rr3AIJob=null;rr3TranslationCache.clear();rr3Uid=null;rr3State=rr3Blank();rr3Variant=null;rr3View=null;rr3Index=0;rr3Tokens=[];rr3Sentences=[];rr3MistakeIndex=0;rr3SpellIndex=0;rr3SpellItem=null;
       for(const id of ['rr3ImportTitle','rr3ImportText','rr3ImportFile','rr3Note','rr3SpellInput','rr3Phrase'])rrEl(id).value='';
       for(const id of ['rr3TranslationStatus','rr3PhraseResult','rr3SentenceThai','rr3RewriteStatus','rr3NoteStatus','rr3ImportStatus','rr3MistakeFeedback','rr3SpellStatus'])rrEl(id).textContent='';
       rrEl('rr3ListenMode').value='read';rrEl('readerCard').dataset.rr3Mode='read';rrEl('rr3Auto').checked=false;rrEl('rr3Loop').checked=false;rrEl('rr3Shadow').checked=false;rrEl('rr3KnownToggle').disabled=true;rrEl('rr3Rewrite').disabled=false;
@@ -4208,7 +4369,7 @@ Return JSON with:
       return value.match(/[^.!?]+(?:[.!?]+["')\]]*\s*|$)|[.!?]+\s*/g)||[value];
     }
     function rr3BeforeReader(article){
-      stopFullReading();rr3Epoch++;rr3View=article;rr3Sentences=[];rr3Tokens=[];rr3Index=0;
+      resetInspector();rr31Tool("read");stopFullReading();rr3Epoch++;rr3View=article;rr3Sentences=[];rr3Tokens=[];rr3Index=0;
       rrEl('rr3Phrase').value='';rrEl('rr3PhraseResult').textContent='';rrEl('rr3SentenceThai').textContent='';rrEl('rr3TranslationStatus').textContent='';rrEl('rr3NoteStatus').textContent='';
       rrEl('rr3Note').value=rr3Own()?rr3State.notes.find(x=>x.id===article.id)?.text||'':'';
       rrEl('rr3Original').disabled=!rr3Variant;rrEl('rr3RewritePanel').hidden=article.id==='rr3-adventure';
@@ -4280,6 +4441,7 @@ Return JSON with:
     }
     function rr3SetMode(){
       const mode=rrEl('rr3ListenMode').value;rrEl('readerCard').dataset.rr3Mode=['read','dual','listen'].includes(mode)?mode:'read';
+      if(mode==='dual')rrEl('rr31TranslateDetails').open=true;
       if(mode==='dual'&&!rrEl('rr3SentenceThai').textContent)rrEl('rr3SentenceThai').textContent='กดแปลประโยคเพื่อดูคำแปล';
       if(mode==='read'&&rrEl('rr3SentenceThai').textContent==='กดแปลประโยคเพื่อดูคำแปล')rrEl('rr3SentenceThai').textContent='';
     }
@@ -4325,7 +4487,7 @@ Return JSON with:
         if(!current())return;
         const safe=validateGeneratedStory(data);
         rr3Variant={base,article:{...base,title:base.title,level:'ระดับ '+level+' · ฉบับปรับ',thaiSubtitle:safe.thaiSubtitle,paragraphs:safe.paragraphs,vocab:Object.fromEntries(safe.vocabList.map(({word,...other})=>[word,other])),quiz:safe.quiz}};
-        resetInspector();renderCurrentArticle();status.textContent='อ่านฉบับ '+level+' ได้แล้ว · AI อาจเปลี่ยนรายละเอียดโดยไม่ตั้งใจ';
+        resetInspector();renderCurrentArticle();rr31Tool('notes');status.textContent='อ่านฉบับ '+level+' ได้แล้ว · AI อาจเปลี่ยนรายละเอียดโดยไม่ตั้งใจ';
       }catch(error){if(current())status.textContent=aiErrorMessage(error).message;}finally{if(rr3AIJob===job){rr3AIJob=null;rrEl('rr3Rewrite').disabled=false;}}
     }
 
