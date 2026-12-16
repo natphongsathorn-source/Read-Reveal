@@ -375,7 +375,7 @@
         </h2>
         <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
           <span>🪄</span>
-          <span>สร้างเรื่องใหม่ด้วย AI</span>
+          <span id="aiLauncherText" aria-live="polite">สร้างเรื่องใหม่ด้วย AI</span>
         </button>
       </div>
 
@@ -704,7 +704,7 @@
               <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">STORY GENERATION</span>
             </div>
             <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
-            <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง ระบบจะแสดงสถานะไว้ตรงนี้ และแจ้งอีกครั้งเมื่อ Story พร้อมอ่าน</p>
+            <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
             <div class="mt-auto pt-6">
               <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด Story ที่สร้าง</button>
             </div>
@@ -713,7 +713,7 @@
         </aside>
       </div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
-        <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ยกเลิก</button>
+        <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ปิดหน้าต่าง</button>
         <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
           <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
       </div>
@@ -1078,6 +1078,7 @@
     let cloudUnsubscribers = [];
     let logoutInProgress = false;
     let activeGeneration = null;
+    let lastGeneratedStoryId = null;
     const pendingAiControllers = new Set();
 
     function googleUid(user) {
@@ -1114,6 +1115,7 @@
       // Invalidate work before disposing subscriptions or clearing UI.
       accountEpoch += 1;
       activeGeneration = null;
+      lastGeneratedStoryId = null;
       pendingAiControllers.forEach(controller => controller.abort());
       pendingAiControllers.clear();
       disposeCloudSubscriptions();
@@ -1261,10 +1263,12 @@
       // Subscribe to this user's private AI-generated stories only.
       const generatedStoriesCol = collection(db, 'artifacts', appId, 'users', session.uid, 'generatedStories');
       subscribe(generatedStoriesCol, (snapshot) => {
-        generatedStories = [];
+        const localStories = generatedStories.filter(story => story.localOnly);
+        const remoteStories = [];
         snapshot.forEach((docSnap) => {
-          generatedStories.push({ id: docSnap.id, ...docSnap.data(), storageType: 'generated' });
+          remoteStories.push({ ...docSnap.data(), id: docSnap.id, storageType: 'generated', localOnly: false });
         });
+        generatedStories = [...localStories.filter(story => !remoteStories.some(remote => remote.id === story.id)), ...remoteStories];
         refreshPersonalArticles();
       }, 'Generated stories sync error:');
 
@@ -1394,7 +1398,7 @@
         await setDoc(ref, { ...story, ownerUid: session.uid, storageType: 'generated' });
         return true;
       } catch (e) {
-        console.error('Save generated story error:', e);
+        console.error('Save generated story error: cloud write not confirmed');
         if (sessionIsCurrent(session)) showToast('บันทึก Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
         return false;
       }
@@ -1422,6 +1426,7 @@
     }
 
     function refreshPersonalArticles() {
+      const previous = articles.find(article => article.id === currentArticleId);
       customArticles = [...generatedStories, ...userCustomArticles]
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       articles = [...customArticles, ...INITIAL_ARTICLES];
@@ -1429,7 +1434,10 @@
         currentArticleId = articles[0].id;
       }
       renderArticleTabs();
-      renderCurrentArticle();
+      if (previous !== articles.find(article => article.id === currentArticleId)) {
+        resetInspector();
+        renderCurrentArticle();
+      }
     }
 
     async function saveVocabItemToCloud(item) {
@@ -1543,11 +1551,21 @@
       if (spinner) spinner.classList.toggle('hidden', !isBusy);
       if (icon) {
         icon.classList.toggle('hidden', isBusy);
-        icon.textContent = state === 'success' ? '✓' : state === 'error' ? '!' : '✦';
+        icon.textContent = state === 'success' ? '✓' : ['error', 'unsynced'].includes(state) ? '!' : '✦';
         icon.classList.toggle('text-emerald-600', state === 'success');
         icon.classList.toggle('text-rose-600', state === 'error');
+        icon.classList.toggle('text-amber-600', state === 'unsynced');
       }
-      if (openStoryButton) openStoryButton.classList.toggle('hidden', state !== 'success');
+      if (openStoryButton) openStoryButton.classList.toggle('hidden', !['success', 'unsynced'].includes(state));
+      const launcher = document.getElementById('aiLauncherText');
+      if (launcher) launcher.textContent = isBusy ? 'กำลังสร้าง Story… ดูสถานะ'
+        : state === 'success' ? 'Story พร้อมอ่าน · ดูสถานะ'
+        : state === 'unsynced' ? 'Story พร้อมอ่าน (ยังไม่ซิงก์)'
+        : state === 'error' ? 'สร้างไม่สำเร็จ · ดูรายละเอียด'
+        : 'สร้างเรื่องใหม่ด้วย AI';
+      const closeButton = document.getElementById('cancelAiModalBtn');
+      if (closeButton) closeButton.textContent = isBusy ? 'อ่านต่อระหว่างรอ' : 'ปิดหน้าต่าง';
+      if (aiGenerationProgress) aiGenerationProgress.setAttribute('aria-busy', String(isBusy));
     }
 
     // =========================================================================
@@ -1749,76 +1767,166 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    function aiFailure(code) {
+      const error = new Error(code);
+      error.code = code;
+      return error;
+    }
+
+    function classifyAiFailure(status, code = '') {
+      // Only controlled error categories leave the gateway adapter; never echo provider payloads.
+      const hint = typeof code === 'string' ? code.slice(0, 160).toUpperCase() : '';
+      if (status === 429) return 'AI_QUOTA';
+      if (status === 401 || status === 403) return 'AI_AUTH';
+      if (status === 408 || status === 504) return 'AI_WORKER_TIMEOUT';
+      if (status === 503) return 'AI_BUSY';
+      if (status === 400 || status === 404) return 'AI_CONFIGURATION';
+      if (/QUOTA|RESOURCE_EXHAUSTED|RATE.?LIMIT|429/.test(hint)) return 'AI_QUOTA';
+      if (/UNAUTHENTICATED|AUTH_REQUIRED|APP.?CHECK|PERMISSION|AUTH\//.test(hint)) return 'AI_AUTH';
+      if (/TIMEOUT|TIMED.OUT/.test(hint)) return 'AI_WORKER_TIMEOUT';
+      if (/OVERLOADED|UNAVAILABLE/.test(hint)) return 'AI_BUSY';
+      if (/API.?KEY|BILLING|CONFIG/.test(hint)) return 'AI_CONFIGURATION';
+      return 'AI_PROVIDER';
+    }
+
+    function aiErrorMessage(error) {
+      const messages = {
+        AI_QUOTA: 'Gemini ถึงขีดจำกัดคำขอชั่วคราว กรุณารอสักครู่แล้วลองใหม่',
+        AI_AUTH: 'ระบบไม่สามารถยืนยันสิทธิ์ได้ กรุณาเข้าสู่ระบบใหม่แล้วลองอีกครั้ง',
+        AI_WORKER_TIMEOUT: 'การสร้าง Story ใช้เวลาเกินกำหนด (ระบบรอสูงสุด 180 วินาที) กรุณาลองใหม่',
+        AI_BUSY: 'ขณะนี้ระบบสร้าง Story มีผู้ใช้งานหนาแน่น กรุณารอสักครู่แล้วลองอีกครั้ง',
+        AI_CONFIGURATION: 'การตั้งค่าระบบ AI มีปัญหา กรุณาแจ้งผู้ดูแล',
+        AI_PROVIDER: 'ระบบ AI ตอบกลับผิดพลาด กรุณาลองใหม่ภายหลัง',
+        AI_NETWORK: 'เชื่อมต่อระบบสร้าง Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
+        AI_RESPONSE_INVALID: 'Gemini ส่งข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง ระบบยังไม่บันทึก Story กรุณาลองใหม่',
+        AI_INPUT_INVALID: 'ตัวเลือกการสร้าง Story ไม่ถูกต้อง กรุณาเลือกใหม่'
+      };
+      const code = Object.hasOwn(messages, error?.code) ? error.code : 'AI_PROVIDER';
+      return { code, message: messages[code] };
+    }
+
     async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200, session = captureSession()) {
-      if (!session.uid) throw new Error('AUTH_REQUIRED');
+      if (!session.uid) throw aiFailure('AI_AUTH');
       assertSession(session);
       const controller = new AbortController();
       pendingAiControllers.add(controller);
+      let onAbort;
+      const aborted = new Promise((_, reject) => {
+        onAbort = () => reject(aiFailure('AI_WORKER_TIMEOUT'));
+        controller.signal.addEventListener('abort', onAbort, { once: true });
+      });
       const timeoutId = setTimeout(() => controller.abort(), 180000);
-
+      const checkActive = () => {
+        assertSession(session);
+        if (controller.signal.aborted) throw aiFailure('AI_WORKER_TIMEOUT');
+      };
       try {
-        const idToken = await session.user.getIdToken();
-        assertSession(session);
-        if (controller.signal.aborted) { const error = new Error('Aborted'); error.name = 'AbortError'; throw error; }
-        const response = await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev/generate', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + idToken
-          },
-          body: JSON.stringify({ prompt, schema, maxOutputTokens }),
-          signal: controller.signal
-        });
-
-        assertSession(session);
-        const result = await response.json().catch(() => ({}));
-        assertSession(session);
-        const workerError = typeof result.error === 'string'
-          ? result.error
-          : (result.error ? JSON.stringify(result.error) : '');
-
-        // The Worker may return an application error in a HTTP 200 response.
-        // Check its JSON status as well as the transport-level HTTP status.
-        if (!response.ok || result.success === false || workerError) {
-          const fallbackCode = 'AI_WORKER_HTTP_' + response.status;
-          const error = new Error(workerError || result.message || fallbackCode);
-          error.code = result.code || workerError || fallbackCode;
-          if (result.details != null) error.details = result.details;
-          throw error;
-        }
-
-        if (typeof result.text !== 'string' || !result.text.trim()) {
-          const error = new Error(result.message || 'EMPTY_AI_RESPONSE');
-          error.code = 'EMPTY_AI_RESPONSE';
-          throw error;
-        }
-
-        return extractJsonObject(result.text);
+        const request = async () => {
+          let idToken;
+          try { idToken = await session.user.getIdToken(); }
+          catch { throw aiFailure('AI_AUTH'); }
+          checkActive();
+          let response;
+          try {
+            response = await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev/generate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+              body: JSON.stringify({ prompt, schema, maxOutputTokens }),
+              signal: controller.signal
+            });
+          } catch (error) {
+            if (error?.name === 'AbortError') throw aiFailure('AI_WORKER_TIMEOUT');
+            throw aiFailure('AI_NETWORK');
+          }
+          checkActive();
+          let result;
+          try { result = await response.json(); } catch {
+            throw aiFailure(response.ok ? 'AI_RESPONSE_INVALID' : classifyAiFailure(response.status));
+          }
+          checkActive();
+          const object = result && typeof result === 'object' && !Array.isArray(result);
+          if (!response.ok) throw aiFailure(classifyAiFailure(response.status, object ? (result.code || result.error) : ''));
+          if (!object) throw aiFailure('AI_RESPONSE_INVALID');
+          if (result.success === false || result.error) {
+            throw aiFailure(classifyAiFailure(response.status, result.code || result.error || result.message));
+          }
+          if ((Object.hasOwn(result, 'success') && result.success !== true) || typeof result.text !== 'string') {
+            throw aiFailure('AI_RESPONSE_INVALID');
+          }
+          return extractJsonObject(result.text);
+        };
+        return await Promise.race([request(), aborted]);
       } catch (error) {
         assertSession(session);
-        if (error?.name === 'AbortError') {
-          const timeoutError = new Error('AI_WORKER_TIMEOUT');
-          timeoutError.code = 'AI_WORKER_TIMEOUT';
-          throw timeoutError;
-        }
         throw error;
       } finally {
         clearTimeout(timeoutId);
+        controller.signal.removeEventListener('abort', onAbort);
         pendingAiControllers.delete(controller);
       }
     }
-
 
     // =========================================================================
     // 4B. AUTHENTICATED USER ACCESS
     // Story generation is handled by the authenticated Firebase backend.
     // =========================================================================
     function extractJsonObject(rawText) {
-      const cleaned = String(rawText || '').trim();
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace < 0 || lastBrace <= firstBrace) throw new Error('Gemini ไม่ได้ส่ง JSON ที่ถูกต้อง');
-      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+      if (typeof rawText !== 'string' || rawText.length > 150000) throw aiFailure('AI_RESPONSE_INVALID');
+      let cleaned = rawText.trim();
+      const fenced = cleaned.match(/^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/i);
+      if (fenced) cleaned = fenced[1].trim();
+      try {
+        const parsed = JSON.parse(cleaned);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw aiFailure('AI_RESPONSE_INVALID');
+        return parsed;
+      } catch { throw aiFailure('AI_RESPONSE_INVALID'); }
+    }
+
+    // Validate and copy only the supported Story fields before storage or rendering.
+    function validateGeneratedStory(value) {
+      const invalid = () => { throw aiFailure('AI_RESPONSE_INVALID'); };
+      const object = item => Boolean(item && typeof item === 'object' && !Array.isArray(item));
+      const field = (item, key, max, allowEmpty = false) => {
+        if (!object(item) || !Object.hasOwn(item, key) || typeof item[key] !== 'string') invalid();
+        const text = item[key].trim();
+        if ((!allowEmpty && !text) || text.length > max) invalid();
+        return text;
+      };
+      const list = (item, key, min, max) => {
+        if (!object(item) || !Object.hasOwn(item, key) || !Array.isArray(item[key]) ||
+            item[key].length < min || item[key].length > max) invalid();
+        return item[key];
+      };
+      const string = (value, max) => {
+        if (typeof value !== 'string' || !value.trim() || value.trim().length > max) invalid();
+        return value.trim();
+      };
+      const title = field(value, 'title', 180);
+      const tabLabel = field(value, 'tabLabel', 100);
+      const category = field(value, 'category', 100);
+      const thaiSubtitle = field(value, 'thaiSubtitle', 800);
+      const paragraphs = list(value, 'paragraphs', 2, 12).map(item => string(item, 5000));
+      if (paragraphs.join(' ').length > 32000) invalid();
+      const words = new Set(paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []);
+      const seen = new Set();
+      const vocabList = list(value, 'vocabList', 5, 20).map(item => {
+        const word = field(item, 'word', 64).toLowerCase();
+        if (!/^[a-z]+(?:'[a-z]+)?$/.test(word) || ['constructor', 'prototype', '__proto__'].includes(word) ||
+            seen.has(word) || !words.has(word)) invalid();
+        seen.add(word);
+        return { word, phonetic: field(item, 'phonetic', 100, true), pos: field(item, 'pos', 80),
+          meaning: field(item, 'meaning', 1000), explanation: field(item, 'explanation', 1500) };
+      });
+      const quiz = list(value, 'quiz', 3, 3).map(item => {
+        const question = field(item, 'question', 500);
+        const options = list(item, 'options', 3, 3).map(option => string(option, 500));
+        if (new Set(options.map(option => option.toLowerCase())).size !== 3 ||
+            !Object.hasOwn(item, 'answerIndex') || !Number.isInteger(item.answerIndex) ||
+            item.answerIndex < 0 || item.answerIndex > 2) invalid();
+        return { question, options, answerIndex: item.answerIndex,
+          explanationThai: field(item, 'explanationThai', 1500) };
+      });
+      return { title, tabLabel, category, thaiSubtitle, paragraphs, vocabList, quiz };
     }
 
     // =========================================================================
@@ -2141,7 +2249,12 @@ Return JSON with:
         q.options.forEach((optText, optIdx) => {
           const btn = document.createElement('button');
           btn.className = 'w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition flex items-center justify-between gap-2';
-          btn.innerHTML = `<span>${optText}</span><span class="status-mark"></span>`;
+          const optionText = document.createElement('span');
+          optionText.textContent = optText;
+          const statusMark = document.createElement('span');
+          statusMark.className = 'status-mark';
+          btn.appendChild(optionText);
+          btn.appendChild(statusMark);
 
           btn.onclick = () => {
             userAnswers[qIdx] = optIdx;
@@ -2682,6 +2795,7 @@ Return JSON with:
       const job = { session };
       activeGeneration = job;
       const jobIsCurrent = () => activeGeneration === job && sessionIsCurrent(session);
+      lastGeneratedStoryId = null;
       const genre = aiGenreSelect.value;
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
@@ -2706,6 +2820,9 @@ Return JSON with:
       aiGenBtnText.textContent = 'กำลังสร้าง Story...';
       setAiGenerationState('working', 'กำลังสร้าง Story', 'กำลังส่งคำขอไปยัง Gemini และเขียนเนื้อหาตามระดับภาษาและแนวเรื่องที่เลือก');
       try {
+        if (!['A1','A2','B1','B2','C1','C2'].includes(level) ||
+            !['Short','Medium','Long'].includes(length) ||
+            !['Mystery','Horror','Science Fiction','Historical Fiction','Psychological Thriller','Adventure','Fantasy','Slice of Life','Romance','Comedy'].includes(genre)) throw aiFailure('AI_INPUT_INVALID');
         const wordGuide = { Short: "250-300", Medium: "500-600", Long: "800-900" };
         const paragraphGuide = { Short: "3-4", Medium: "5-7", Long: "7-9" };
         const prompt = [
@@ -2759,41 +2876,27 @@ Return JSON with:
           },
           required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
         };
-        const generated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800, session);
+        const rawGenerated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800, session);
         if (!jobIsCurrent()) return;
         setAiGenerationState('checking', 'กำลังตรวจสอบเนื้อหา', 'ได้รับร่าง Story แล้ว ระบบกำลังตรวจสอบย่อหน้า คำศัพท์ และแบบทดสอบก่อนบันทึก');
-        if (!generated || !Array.isArray(generated.paragraphs) || generated.paragraphs.length < 2 ||
-            !Array.isArray(generated.vocabList) || generated.vocabList.length < 5 ||
-            !Array.isArray(generated.quiz) || generated.quiz.length !== 3 ||
-            generated.quiz.some(q => !q || typeof q.question !== 'string' ||
-              !Array.isArray(q.options) || q.options.length !== 3 ||
-              !Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex > 2 ||
-              typeof q.explanationThai !== 'string')) {
-          throw new Error('Story ที่ Gemini ส่งกลับมามีโครงสร้างไม่ครบ (ย่อหน้า/คำศัพท์/แบบทดสอบ) ระบบยังไม่บันทึกข้อมูล กรุณาลองใหม่');
-        }
-
-        const vocabDict = {};
-        (Array.isArray(generated.vocabList) ? generated.vocabList : []).forEach(v => {
-          if (v?.word) vocabDict[String(v.word).toLowerCase()] = {
-            phonetic: v.phonetic || '', pos: v.pos || 'word', meaning: v.meaning || '', explanation: v.explanation || ''
-          };
-        });
+        const generated = validateGeneratedStory(rawGenerated);
+        const vocabDict = Object.fromEntries(generated.vocabList.map(({word, ...entry}) => [word, entry]));
         const generatedWordSet = new Set((generated.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []));
         const usedProfileWords = profileVocab
           .filter(item => generatedWordSet.has(String(item.word || '').toLowerCase()))
           .map(item => item.word);
-        const title = generated.title || 'A New Story';
+        const title = generated.title;
         const story = {
           id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
           storageType: 'generated',
-          tabLabel: generated.tabLabel || ('📖 ' + title.slice(0, 24)),
-          category: generated.category || genre,
+          tabLabel: generated.tabLabel,
+          category: generated.category,
           level: 'ระดับ ' + level + ' (Gemini)',
           title,
-          thaiSubtitle: generated.thaiSubtitle || '',
-          paragraphs: generated.paragraphs.map(p => String(p)),
+          thaiSubtitle: generated.thaiSubtitle,
+          paragraphs: generated.paragraphs,
           vocab: vocabDict,
-          quiz: Array.isArray(generated.quiz) ? generated.quiz : [],
+          quiz: generated.quiz,
           genre,
           cefrLevel: level,
           storyLength: length,
@@ -2807,48 +2910,27 @@ Return JSON with:
         setAiGenerationState('saving', 'กำลังบันทึก Story', 'เนื้อหาผ่านการตรวจสอบแล้ว กำลังบันทึกลงคลังส่วนตัวของคุณ');
         const saved = await saveGeneratedStoryToCloud(story, session);
         if (!jobIsCurrent()) return;
-        recordLearningActivity({ storiesCreated: 1, reads: 1 });
-        setAiGenerationState('success', 'สร้าง Story เสร็จแล้ว', saved
-          ? 'Story ถูกบันทึกในคลังส่วนตัวและพร้อมอ่านแล้ว กดปุ่มด้านล่างเพื่อเปิดเรื่อง'
-          : 'สร้าง Story เสร็จแล้ว แต่การซิงก์ Firebase ไม่สำเร็จ เรื่องนี้อาจยังไม่อยู่ในคลังส่วนตัว');
-        generatedStories = [story, ...generatedStories.filter(existing => existing.id !== story.id)];
+        // A page-local Story is still readable if the write failed, but never presented as synced.
+        lastGeneratedStoryId = story.id;
+        const viewStory = saved ? story : { ...story, localOnly: true };
+        generatedStories = [viewStory, ...generatedStories.filter(existing => existing.id !== story.id)];
         customArticles = [...generatedStories, ...userCustomArticles];
         articles = [...customArticles, ...INITIAL_ARTICLES];
-        currentArticleId = story.id;
-        resetInspector();
+        if (saved) recordLearningActivity({ storiesCreated: 1 });
+        // Keep the learner's current reading position; opening the result is explicit.
         renderArticleTabs();
-        renderCurrentArticle();
-        showToast(saved ? 'สร้าง Story เสร็จแล้วและบันทึกในคลังส่วนตัว' : 'สร้าง Story เสร็จแล้ว แต่ซิงก์ Firebase ไม่สำเร็จ');
+        setAiGenerationState(saved ? 'success' : 'unsynced',
+          saved ? 'สร้าง Story เสร็จแล้ว' : 'สร้าง Story เสร็จแล้ว แต่ยังไม่ซิงก์',
+          saved ? 'Story ถูกบันทึกในคลังส่วนตัวและพร้อมอ่านแล้ว กดปุ่มด้านล่างเพื่อเปิดเรื่อง'
+            : 'เปิดอ่านได้ในหน้านี้ แต่ยังยืนยันการบันทึกไม่ได้ ข้อมูลอาจหายไปเมื่อปิดหรือรีเฟรชหน้าเว็บ');
+        showToast(saved ? 'สร้าง Story เสร็จแล้วและบันทึกในคลังส่วนตัว' : 'Story พร้อมอ่าน แต่ยังไม่ซิงก์ Firebase');
       } catch (error) {
         if (!jobIsCurrent()) return;
-        console.error('Gemini story generation error:', error);
-        const code = String(error?.code || '');
-        const rawMessage = String(error?.message || error || 'Unknown error');
-        const providerDetails = error?.details == null
-          ? ''
-          : (typeof error.details === 'string' ? error.details : JSON.stringify(error.details));
-        const diagnosticText = [code, rawMessage, providerDetails].join(' ');
-        let message = 'สร้าง Story ไม่สำเร็จ กรุณาลองใหม่';
-        if (/timeout|timed out|AI_WORKER_TIMEOUT/i.test(diagnosticText)) {
-          message = 'Gemini ใช้เวลาประมวลผลเกิน 180 วินาที ระบบยุติการรอแล้ว กรุณารอสักครู่แล้วลองใหม่';
-        } else if (/GEMINI_DEVELOPER_OVERLOADED|overloaded/i.test(diagnosticText)) {
-          message = 'ขณะนี้ Gemini มีผู้ใช้งานหนาแน่น กรุณารอสักครู่แล้วลองอีกครั้ง';
-        } else if (/quota|resource.exhausted|429/i.test(diagnosticText)) {
-          message = 'Gemini ถึงขีดจำกัดคำขอชั่วคราว กรุณารอสักครู่แล้วลองใหม่';
-        } else if (/app.?check|attestation|recaptcha|403|unauthenticated|permission/i.test(diagnosticText)) {
-          message = 'การยืนยัน App Check หรือสิทธิ์ Firebase ไม่ผ่าน กรุณาตรวจสอบ App Check และการเข้าสู่ระบบ';
-        } else if (/api.?key|api key|billing|400|404|not found/i.test(diagnosticText)) {
-          message = 'การตั้งค่า Gemini หรือ Backend มีปัญหา กรุณาตรวจสอบการตั้งค่า API และ Worker';
-        } else if (/failed to fetch|networkerror|load failed/i.test(diagnosticText)) {
-          message = 'เชื่อมต่อระบบสร้าง Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
-        } else if (/JSON|Unexpected token|position|EMPTY_AI_RESPONSE/i.test(diagnosticText)) {
-          message = 'Gemini ส่งข้อมูลกลับมาไม่ครบรูปแบบ กรุณาลองใหม่ด้วยความยาว Short';
-        }
-        const detail = (code ? '[' + code + '] ' : '') + rawMessage +
-          (providerDetails ? '\nรายละเอียดจาก Backend: ' + providerDetails : '');
-        aiGenerationError.textContent = message + '\nรายละเอียดสำหรับตรวจสอบ: ' + detail.slice(0, 700);
+        const { code, message } = aiErrorMessage(error);
+        console.warn('Story generation:', code);
+        aiGenerationError.textContent = message + '\nรหัสข้อผิดพลาด: ' + code;
         aiGenerationError.classList.remove('hidden');
-        setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดข้อผิดพลาดด้านล่างและลองใหม่ได้');
+        setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดด้านล่างแล้วลองใหม่ได้');
         showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในแผงสถานะ');
       } finally {
         if (activeGeneration === job) {
@@ -2894,12 +2976,16 @@ Return JSON with:
       const deletedId = currentArticleId;
       if (deletedArticle.storageType === 'generated') {
         generatedStories = generatedStories.filter(story => story.id !== deletedId);
-        await deleteGeneratedStoryFromCloud(deletedId);
+        if (!deletedArticle.localOnly) await deleteGeneratedStoryFromCloud(deletedId);
       } else {
         userCustomArticles = userCustomArticles.filter(article => article.id !== deletedId);
         await deleteCustomArticleFromCloud(deletedId);
       }
       if (!sessionIsCurrent(session)) return;
+      if (lastGeneratedStoryId === deletedId) {
+        lastGeneratedStoryId = null;
+        setAiGenerationState('idle', 'พร้อมสร้าง Story', 'Story นี้ไม่อยู่ในคลังแล้ว');
+      }
       customArticles = [...generatedStories, ...userCustomArticles]
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       articles = [...customArticles, ...INITIAL_ARTICLES];
@@ -3110,6 +3196,7 @@ Return JSON with:
 
     // AI Modal open/close & presets
     document.getElementById('openAiModalBtn').onclick = () => {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       aiModalOverlay.classList.remove('hidden');
     };
     document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
@@ -3121,8 +3208,20 @@ Return JSON with:
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
     document.getElementById('aiOpenGeneratedStoryBtn').onclick = () => {
+      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession()) || activeGeneration) return;
+      const story = generatedStories.find(item => item.id === lastGeneratedStoryId);
+      if (!story) {
+        lastGeneratedStoryId = null;
+        setAiGenerationState('idle', 'พร้อมสร้าง Story', 'Story นี้ไม่อยู่ในคลังแล้ว');
+        return;
+      }
+      stopFullReading();
+      if (currentArticleId !== story.id) recordLearningActivity({ reads: 1 });
+      currentArticleId = story.id;
+      resetInspector();
+      renderArticleTabs();
+      renderCurrentArticle();
       aiModalOverlay.classList.add('hidden');
-      showToast('เปิด Story ที่สร้างใหม่แล้ว');
     };
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
