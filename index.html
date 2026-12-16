@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Read & Reveal 2.0 — English learning workspace</title>
+  <title>Read &amp; Reveal — อ่าน ค้นพบ จดจำ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#244b46">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +105,7 @@
       border-radius: 9999px;
     }
 
-    body.guest-mode header .w-full > :not(#googleLoginBtn):not(#openWelcomeGuideBtn) { display:none !important; }
+    body.guest-mode header .w-full > :not(#googleLoginBtn):not(#openWelcomeGuideBtn):not(#themeToggleBtn) { display:none !important; }
     body.guest-mode #articleTabs,
     body.guest-mode #openAiModalBtn,
     body.guest-mode #quizScoreBadge,
@@ -111,7 +113,6 @@
     body.guest-mode #readFullArticleBtn,
     body.guest-mode #toggleHighlightBtn,
     body.guest-mode #openVocabDrawerBtn,
-    body.guest-mode #themeToggleBtn,
     body.guest-mode #fontDecreaseBtn,
     body.guest-mode #fontIncreaseBtn,
     body.guest-mode #mobileFontDec,
@@ -504,6 +505,83 @@
       .rr-nav button:focus-visible, .rr-action:focus-visible { outline: 2px solid Highlight; }
     }
   </style>
+<style id="rrUsabilityStyles">
+:root{--rr-i-home:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-6v-7H9v7H3z%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-reader:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205c-3-2-6-2-9-1v15c3-1%206-1%209%201%203-2%206-2%209-1V4c-3-1-6-1-9%201Zm0%200v15%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-library:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h4v16H4zM10%204h4v16h-4zM15%205l4-1%204%2015-4%201z%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-vocab:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%208h8M8%2012h8M8%2016h4%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-progress:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019V5m0%2014h16M8%2015l4-4%203%202%205-7%22%2F%3E%3Cpath%20d%3D%22M16%206h4v4%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-studio:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%202%201.8%205.8L20%2010l-6.2%202.2L12%2018l-1.8-5.8L4%2010l6.2-2.2zM20%2015v6m-3-3h6M4%202v5M2%204.5h4%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-help:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9.1%209a3%203%200%201%201%204.4%202.7c-1%20.5-1.5%201.1-1.5%202.3m0%203h.01%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-highlight:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%2016%209-9%204%204-9%209H5zM14%207l2-2a1.5%201.5%200%200%201%202%200l1%201a1.5%201.5%200%200%201%200%202l-1%203M3%2022h18%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-moon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2015.5A9%209%200%200%201%208.5%204%209%209%200%201%200%2020%2015.5Z%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2m0%2016v2M2%2012h2m16%200h2M5%205l1.5%201.5m11%2011L19%2019M5%2019l1.5-1.5m11-11L19%205%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-speaker:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h4l5-4v14l-5-4H4zM16%209a4%204%200%200%201%200%206m2-9a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-stop:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-bookmark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203h12v18l-6-4-6%204z%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%2012%204%204L19%206%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-close:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%206%2012%2012M18%206%206%2018%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-download:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2016v5h16v-5%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-upload:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016V4m-5%205%205-5%205%205M4%2016v5h16v-5%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-list:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206h11M9%2012h11M9%2018h11M4%206h.01M4%2012h.01M4%2018h.01%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-cards:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%2214%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M4%2016H3V4a1%201%200%200%201%201-1h12%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-review:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207a9%209%200%200%200-15%201L3%2011m0-6v6h6M4%2017a9%209%200%200%200%2015-1l2-3m0%206v-6h-6%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-trash:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M9%206V3h6v3M6%206l1%2015h10l1-15M10%2010v7m4-7v7%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-back:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m10%205-7%207%207%207M3%2012h18%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-focus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%203H3v5m13-5h5v5M3%2016v5h5m13-5v5h-5%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-play:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%205%2013%207-13%207z%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-pause:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%205v14M15%205v14%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-sort:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h16M4%2012h11M4%2018h6%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-clock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-search:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22m15%2015%205%205%22%2F%3E%3C%2Fsvg%3E");
+--rr-i-logout:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6m5-12%204%204-4%204m-6-4h12%22%2F%3E%3C%2Fsvg%3E");}
+#rrNavHome::before{--rr-icon:var(--rr-i-home)}
+#rrNavReader::before{--rr-icon:var(--rr-i-reader)}
+#rrNavLibrary::before,#rrBrowseStories::before{--rr-icon:var(--rr-i-library)}
+#rrNavVocabulary::before{--rr-icon:var(--rr-i-vocab)}
+#rrNavProgress::before,#openLearningProgressBtn::before{--rr-icon:var(--rr-i-progress)}
+#rrNavStudio::before,#openAiModalBtn::before,#generateAiStoryBtn::before{--rr-icon:var(--rr-i-studio)}
+#openWelcomeGuideBtn::before{--rr-icon:var(--rr-i-help)}
+#toggleHighlightBtn::before{--rr-icon:var(--rr-i-highlight)}
+#pronounceWordBtn::before,#pronounceSentenceBtn::before,#rrDailySpeak::before,#reviewSpeakBtn::before{--rr-icon:var(--rr-i-speaker)}
+#openVocabDrawerBtn::before{--rr-icon:var(--rr-i-bookmark)}
+#closeAiModalBtn::before,#closeVocabDrawerBtn::before,#closeGuestSignupBtn::before,#closeWelcomeGuideBtn::before,#closeLearningProgressBtn::before,#closeSmartReviewBtn::before{--rr-icon:var(--rr-i-close)}
+#exportJsonBtn::before,#exportCsvBtn::before{--rr-icon:var(--rr-i-download)}
+#importJsonBtn::before{--rr-icon:var(--rr-i-upload)}
+#tabListMode::before{--rr-icon:var(--rr-i-list)}
+#tabFlashcardMode::before{--rr-icon:var(--rr-i-cards)}
+#openSmartReviewBtn::before,#rrOpenReview::before{--rr-icon:var(--rr-i-review)}
+#deleteCustomArticleBtn::before{--rr-icon:var(--rr-i-trash)}
+#rrBackToWord::before{--rr-icon:var(--rr-i-back)}
+#rrFocus::before{--rr-icon:var(--rr-i-focus)}
+#rrContinue::before,#rrGuestRead::before{--rr-icon:var(--rr-i-play)}
+#googleLogoutBtn::before{--rr-icon:var(--rr-i-logout)}
+#rrNavHome,#rrNavReader,#rrNavLibrary,#rrBrowseStories,#rrNavVocabulary,#rrNavProgress,#openLearningProgressBtn,#rrNavStudio,#openAiModalBtn,#generateAiStoryBtn,#openWelcomeGuideBtn,#toggleHighlightBtn,#pronounceWordBtn,#pronounceSentenceBtn,#rrDailySpeak,#reviewSpeakBtn,#openVocabDrawerBtn,#closeAiModalBtn,#closeVocabDrawerBtn,#closeGuestSignupBtn,#closeWelcomeGuideBtn,#closeLearningProgressBtn,#closeSmartReviewBtn,#exportJsonBtn,#exportCsvBtn,#importJsonBtn,#tabListMode,#tabFlashcardMode,#openSmartReviewBtn,#rrOpenReview,#deleteCustomArticleBtn,#rrBackToWord,#rrFocus,#rrContinue,#rrGuestRead,#googleLogoutBtn{align-items:center;gap:.45em}
+#rrNavHome::before,#rrNavReader::before,#rrNavLibrary::before,#rrBrowseStories::before,#rrNavVocabulary::before,#rrNavProgress::before,#openLearningProgressBtn::before,#rrNavStudio::before,#openAiModalBtn::before,#generateAiStoryBtn::before,#openWelcomeGuideBtn::before,#toggleHighlightBtn::before,#pronounceWordBtn::before,#pronounceSentenceBtn::before,#rrDailySpeak::before,#reviewSpeakBtn::before,#openVocabDrawerBtn::before,#closeAiModalBtn::before,#closeVocabDrawerBtn::before,#closeGuestSignupBtn::before,#closeWelcomeGuideBtn::before,#closeLearningProgressBtn::before,#closeSmartReviewBtn::before,#exportJsonBtn::before,#exportCsvBtn::before,#importJsonBtn::before,#tabListMode::before,#tabFlashcardMode::before,#openSmartReviewBtn::before,#rrOpenReview::before,#deleteCustomArticleBtn::before,#rrBackToWord::before,#rrFocus::before,#rrContinue::before,#rrGuestRead::before,#googleLogoutBtn::before,.rr-line-icon{content:"";display:inline-block;inline-size:19px;block-size:19px;flex:0 0 19px;vertical-align:middle;background:currentColor;mask:var(--rr-icon) center/contain no-repeat;-webkit-mask:var(--rr-icon) center/contain no-repeat}
+#themeIcon{--rr-icon:var(--rr-i-moon)} .dark #themeIcon{--rr-icon:var(--rr-i-sun)}
+#readFullIcon{--rr-icon:var(--rr-i-speaker)}#readFullIcon[data-state=stop]{--rr-icon:var(--rr-i-stop)}
+#saveWordIcon{--rr-icon:var(--rr-i-bookmark)}#saveWordIcon[data-state=saved]{--rr-icon:var(--rr-i-check)}
+#rrMotionToggle::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;background:currentColor;mask:var(--rr-i-play) center/contain no-repeat}
+#rrMotionToggle[aria-pressed=true]::before{mask-image:var(--rr-i-pause)}
+#rrNavigation{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:4px}
+#rrNavigation button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:8px 6px;font-size:13px;white-space:normal;line-height:1.2}
+#rrNavigation button::before{flex-basis:20px;width:20px;height:20px}
+#rrNavigation button .rr-nav-label{min-width:0}
+#rrNavStudio{position:relative}#rrNavAiState:not(:empty){position:absolute;right:4px;top:0;font-size:9px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(-6px);background:var(--rr-glass-active);color:var(--rr-glass-active-ink);border-radius:999px;padding:2px 4px}
+#rrSkipContent{position:absolute;inset-inline-start:12px;top:4px;z-index:100;transform:translateY(-150%);padding:12px 18px;border-radius:10px;background:var(--rr-glass-active);color:var(--rr-glass-active-ink)}#rrSkipContent:focus{transform:translateY(0)}
+body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #toggleHighlightBtn{display:none!important}
+#rrReaderMeta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--rr-muted);margin:0 0 14px;align-items:center}
+#rrLibraryTools{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,1fr) minmax(100px,1fr) auto;align-items:end;gap:10px;margin:14px 0}
+#rrLibraryTools label{display:block;font-size:12px;font-weight:600;color:var(--rr-muted)}
+#rrLibraryTools input,#rrLibraryTools select{display:block;width:100%;max-width:none;margin:5px 0 0;padding:10px 12px;min-height:44px;background:var(--rr-glass-reader);border:1px solid var(--rr-glass-line);border-radius:12px;color:var(--rr-ink)}
+#rrLibraryClear{min-height:44px}
+#rrBackToWord{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:var(--rr-ink);background:var(--rr-glass-panel);border:1px solid var(--rr-glass-line);border-radius:12px;padding:8px 13px;font-weight:600;font-size:13px}
+#rrBackToWord:focus-visible,#rrLibraryTools input:focus-visible,#rrLibraryTools select:focus-visible{outline:2px solid var(--rr-glass-focus);outline-offset:2px}
+#rrBrand img{width:40px;height:40px;border-radius:12px;box-shadow:0 3px 12px #183a3330}
+#pronounceWordBtn,#closeVocabDrawerBtn,#closeAiModalBtn,#closeGuestSignupBtn,#closeWelcomeGuideBtn,#closeLearningProgressBtn,#closeSmartReviewBtn,#themeToggleBtn{min-width:44px;min-height:44px;justify-content:center;text-align:center}
+@media(max-width:639px){header.sticky{position:relative!important;top:auto}#rrNavigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#rrNavigation button{font-size:12px;min-height:46px;gap:6px;line-height:1.2}#rrNavigation button::before{width:18px;height:18px;flex-basis:18px}#rrLibraryTools{grid-template-columns:1fr 1fr}#rrLibraryTools label:first-child{grid-column:1/-1}#rrLibraryClear{grid-column:1/-1}#rrBrand img{width:36px;height:36px}#rrReaderMeta{font-size:12px}}
+@media(forced-colors:active){#rrNavHome::before,#rrNavReader::before,#rrNavLibrary::before,#rrBrowseStories::before,#rrNavVocabulary::before,#rrNavProgress::before,#openLearningProgressBtn::before,#rrNavStudio::before,#openAiModalBtn::before,#generateAiStoryBtn::before,#openWelcomeGuideBtn::before,#toggleHighlightBtn::before,#pronounceWordBtn::before,#pronounceSentenceBtn::before,#rrDailySpeak::before,#reviewSpeakBtn::before,#openVocabDrawerBtn::before,#closeAiModalBtn::before,#closeVocabDrawerBtn::before,#closeGuestSignupBtn::before,#closeWelcomeGuideBtn::before,#closeLearningProgressBtn::before,#closeSmartReviewBtn::before,#exportJsonBtn::before,#exportCsvBtn::before,#importJsonBtn::before,#tabListMode::before,#tabFlashcardMode::before,#openSmartReviewBtn::before,#rrOpenReview::before,#deleteCustomArticleBtn::before,#rrBackToWord::before,#rrFocus::before,#rrContinue::before,#rrGuestRead::before,#googleLogoutBtn::before,.rr-line-icon{background:ButtonText;forced-color-adjust:none}}
+</style>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -511,18 +589,18 @@
   <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm font-bold text-lg">📖</div>
+      <div id="rrBrand" class="flex items-center gap-2.5 shrink-0">
+        <img src="./favicon.svg" alt="" width="40" height="40">
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read & Reveal</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">คลิกคำศัพท์เพื่อดูความหมายตามบริบท</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">ฝึกอ่านภาษาอังกฤษ · แตะคำเพื่อดูความหมาย</p>
         </div>
       </div>
 
       <!-- Controls -->
       <div class="w-full xl:w-auto min-w-0 flex flex-wrap items-center justify-start xl:justify-end gap-2">
         <!-- Font size controls -->
-        <div class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
+        <div id="rrHeaderFont" class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
           <button id="fontDecreaseBtn" title="ลดขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A-</button>
           <span id="fontSizeLabel" class="px-1.5 text-xs text-slate-400">100%</span>
           <button id="fontIncreaseBtn" title="เพิ่มขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A+</button>
@@ -530,21 +608,21 @@
 
         <!-- Highlight Key Vocab Toggle -->
         <button id="toggleHighlightBtn" type="button" aria-pressed="true" title="เปิดหรือปิดการเน้นคำศัพท์น่ารู้" class="inline-flex shrink-0 self-center items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
-          <span aria-hidden="true" class="text-sm">✦</span>
-          <span>ไฮไลต์คำศัพท์</span>
+          
+          <span>เน้นคำศัพท์</span>
           <span id="highlightStatusText" class="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-200/70 dark:bg-amber-800/70">เปิด</span>
         </button>
 
         <!-- Saved Vocab Drawer Trigger -->
         <button id="openVocabDrawerBtn" type="button" class="relative inline-flex shrink-0 self-center items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-600 transition shadow-sm">
-          <span aria-hidden="true">🔖</span>
-          <span>คลังศัพท์</span>
+          
+          <span>คลังคำศัพท์</span>
           <span id="savedVocabCount" class="ml-0.5 min-w-5 text-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">0</span>
         </button>
 
         <!-- Welcome guide: available to guests and signed-in learners -->
         <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน">
-          <span aria-hidden="true">ⓘ</span><span>คู่มือ</span>
+          <span>คู่มือ</span>
         </button>
 
         <!-- Google Account Sign In -->
@@ -569,42 +647,43 @@
           </div>
         </div>
         <button id="googleLogoutBtn" type="button" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition whitespace-nowrap" title="ออกจากระบบ Google">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          
           <span>ออกจากระบบ</span>
         </button>
 
         <!-- Dark Mode Toggle -->
         <button id="themeToggleBtn" type="button" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-          <span id="themeIcon">🌙</span>
+          <span id="themeIcon" aria-hidden="true" class="rr-line-icon"></span>
         </button>
       </div>
     </div>
     <nav id="rrNavigation" aria-label="เมนูหลัก" class="rr-nav">
-  <button type="button" id="rrNavHome" data-page="home">Home</button><button type="button" id="rrNavReader" data-page="reader" aria-current="page">Reader</button><button type="button" id="rrNavLibrary" data-page="library">Library</button><button type="button" id="rrNavVocabulary" data-page="vocabulary">Vocabulary</button><button type="button" id="rrNavProgress" data-page="progress">Progress</button><button type="button" id="rrNavStudio" data-page="studio">Story Studio <span id="rrNavAiState" aria-live="polite"></span></button>
+  <button type="button" id="rrNavHome" data-page="home"><span class="rr-nav-label">หน้าหลัก</span></button><button type="button" id="rrNavReader" data-page="reader" aria-current="page"><span class="rr-nav-label">อ่าน</span></button><button type="button" id="rrNavLibrary" data-page="library"><span class="rr-nav-label">คลังเรื่อง</span></button><button type="button" id="rrNavVocabulary" data-page="vocabulary"><span class="rr-nav-label">คำศัพท์</span></button><button type="button" id="rrNavProgress" data-page="progress"><span class="rr-nav-label">พัฒนาการ</span></button><button type="button" id="rrNavStudio" data-page="studio"><span class="rr-nav-label">สร้างเรื่อง</span> <span id="rrNavAiState" aria-live="polite"></span></button>
 </nav>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <a id="rrSkipContent" href="#rrMain">ข้ามไปยังเนื้อหา</a>
+  <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <div id="rrHome" data-rr-pages="home">
-      <div class="rr-page-head"><h2>พื้นที่เรียนของคุณ</h2><p>อ่านภาษาอังกฤษ เปิดโลกคำศัพท์ใหม่ และสร้างนิสัยการเรียนในทุกวัน</p></div>
+      <div class="rr-page-head"><h2>เริ่มเรียนวันนี้</h2><p>อ่านภาษาอังกฤษ เปิดโลกคำศัพท์ใหม่ และสร้างนิสัยการเรียนในทุกวัน</p></div>
       <div class="rr-panel"><div class="rr-muted">เรื่องที่กำลังอ่าน</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div>
     </div>
     <section id="rrWorkspace" data-rr-pages="home" aria-label="Living workspace">
       <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4"><div><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2></div><time id="rrClock" class="text-2xl font-semibold tabular-nums"></time></div>
-      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">Word of the Day</p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
-      <div class="rr-tile"><p class="rr-muted">Daily Quote</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p></div></div>
+      <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">คำศัพท์ประจำวัน</p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
+      <div class="rr-tile"><p class="rr-muted">ประโยคประจำวัน</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p></div></div>
     </section>
-    <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>Learning Progress</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
+    <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>พัฒนาการของฉัน</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
     <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
       <strong>เริ่มอ่านและทดลองได้ฟรี</strong>
-      <p class="mt-1 text-xs leading-relaxed">อ่านเรื่องแรกและทดลองจิ้มคำศัพท์ได้ฟรี 3 คำแรก เพื่อดูคำแปลและความหมายตามบริบท เมื่อพร้อมใช้งานเต็มระบบ เข้าสู่ระบบด้วย Google ได้ฟรี ไม่มีค่าสมัคร</p>
-      <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span>สิทธิ์ทดลองจิ้มคำศัพท์</span><strong id="guestWordTrialCount" class="tabular-nums">0 / 3 คำ</strong></div>
+      <p class="mt-1 text-xs leading-relaxed">อ่านเรื่องแรกและทดลองแตะคำศัพท์ได้ฟรี 3 คำแรก เพื่อดูคำแปลและความหมายตามบริบท เมื่อพร้อมใช้งานเต็มระบบ เข้าสู่ระบบด้วย Google ได้ฟรี ไม่มีค่าสมัคร</p>
+      <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span>สิทธิ์ทดลองแตะคำศัพท์</span><strong id="guestWordTrialCount" class="tabular-nums">0 / 3 คำ</strong></div>
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
-    <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>Story Library</h2><p>เลือกบทอ่านจากเรื่องที่มีอยู่และเรื่องที่คุณสร้างเอง</p></div>
+    <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>คลังบทอ่าน</h2><p>เลือกบทอ่านจากเรื่องที่มีอยู่และเรื่องที่คุณสร้างเอง</p></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
           <span>📚 เลือกเรื่องที่อยากอ่าน</span>
@@ -613,7 +692,7 @@
 
       </div>
 
-      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><label for="rrLibrarySearch" class="rr-private rr-muted">ค้นหาโดยชื่อเรื่อง หมวดหมู่ หรือระดับ</label><input type="search" id="rrLibrarySearch" class="rr-private" placeholder="ค้นหาบทอ่าน"><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
+      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibrarySource">ประเภท<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
       <!-- Article Cards -->
       <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
         <!-- Populated dynamically -->
@@ -628,26 +707,26 @@
         <div class="rounded-2xl bg-sky-50 dark:bg-sky-950/25 p-3"><div class="text-[10px] text-sky-700 dark:text-sky-300">เปิดอ่านเรื่อง</div><div id="learningReadsStat" class="text-2xl font-bold text-sky-900 dark:text-sky-100 tabular-nums">0</div></div>
         <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/25 p-3"><div class="text-[10px] text-emerald-700 dark:text-emerald-300">ความแม่นยำ Quiz</div><div id="learningAccuracyStat" class="text-2xl font-bold text-emerald-900 dark:text-emerald-100 tabular-nums">—</div></div>
       </div>
-      <div class="flex flex-wrap gap-2 mt-4"><button id="openSmartReviewBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">🧠 ทบทวนคำศัพท์ <span id="reviewDueButtonCount" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20">0</span></button><button id="openLearningProgressBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">📈 ดูพัฒนาการ</button></div>
+      <div class="flex flex-wrap gap-2 mt-4"><button id="openSmartReviewBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">ทบทวนคำศัพท์ <span id="reviewDueButtonCount" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20">0</span></button><button id="openLearningProgressBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">ดูพัฒนาการ</button></div>
     </section>
 
     <details id="rrCalendarPanel" data-rr-pages="progress" class="rr-private" open>
       <summary class="font-semibold cursor-pointer">ปฏิทินการเรียนรู้และรายงาน 7 วัน</summary>
-      <div class="rr-tiles mt-4"><div><h3 class="font-semibold mb-2">28 วันที่ผ่านมา</h3><div id="rrCalendar" aria-label="ปฏิทินกิจกรรม 28 วัน"></div></div><div><h3 class="font-semibold">Weekly Reading Report</h3><p id="rrWeekly" class="mt-2"></p><p id="rrInsight" class="rr-muted mt-2"></p><h3 class="font-semibold mt-4">Vocabulary Mastery</h3><p id="rrMastery" class="rr-muted"></p></div></div>
-      <h3 class="font-semibold mt-4">Activity Timeline · รายวัน</h3><div id="rrTimeline" class="rr-muted mt-2"></div>
+      <div class="rr-tiles mt-4"><div><h3 class="font-semibold mb-2">28 วันที่ผ่านมา</h3><div id="rrCalendar" aria-label="ปฏิทินกิจกรรม 28 วัน"></div></div><div><h3 class="font-semibold">สรุปการอ่านรายสัปดาห์</h3><p id="rrWeekly" class="mt-2"></p><p id="rrInsight" class="rr-muted mt-2"></p><h3 class="font-semibold mt-4">ระดับการจำคำศัพท์</h3><p id="rrMastery" class="rr-muted"></p></div></div>
+      <h3 class="font-semibold mt-4">กิจกรรมรายวัน</h3><div id="rrTimeline" class="rr-muted mt-2"></div>
     </details>
 
-    <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><h2>Vocabulary</h2><p>ทบทวนคำที่บันทึกด้วย Flashcards และ Smart Review</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้างคลังคำศัพท์ส่วนตัว</div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
-    <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><h2>Story Studio</h2><p>สร้างบทอ่านด้วย AI ในระดับและแนวที่คุณเลือก พร้อมคำศัพท์และแบบทดสอบ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้าง Story ส่วนตัว</div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
-          <span>🪄</span>
-          <span id="aiLauncherText" aria-live="polite">สร้างเรื่องใหม่ด้วย AI</span>
+    <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><h2>คลังคำศัพท์</h2><p>ทบทวนคำที่บันทึกด้วย Flashcards และ Smart Review</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้างคลังคำศัพท์ส่วนตัว</div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
+    <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><h2>สร้างบทอ่านด้วย AI</h2><p>สร้างบทอ่านด้วย AI ในระดับและแนวที่คุณเลือก พร้อมคำศัพท์และแบบทดสอบ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้าง Story ส่วนตัว</div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
+          
+          <span id="aiLauncherText" aria-live="polite">สร้างบทอ่านใหม่</span>
         </button></div><div class="rr-private">  <!-- One-click AI Story Generator -->
   <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-start justify-between gap-2">
         <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">สร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
-        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
+        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด"></button>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
         <div class="min-w-0">
@@ -689,7 +768,7 @@
             <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
             <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
             <div class="mt-auto pt-6">
-              <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด Story ที่สร้าง</button>
+              <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด เรื่องที่สร้าง</button>
             </div>
           </div>
           <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
@@ -724,13 +803,13 @@
 
             <!-- Read Aloud Full Article & Delete Custom Article Button -->
             <div class="flex items-center gap-2">
-              <button id="deleteCustomArticleBtn" title="ลบบทความที่สร้างเองเรื่องนี้" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition">
-                <span>🗑️</span>
+              <button id="deleteCustomArticleBtn" title="ลบบทความที่สร้างเองเรื่องนี้" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition" aria-label="ลบเรื่องนี้">
+                
                 <span class="hidden sm:inline">ลบเรื่องนี้</span>
               </button>
               <button id="readFullArticleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
-                <span id="readFullIcon">🔊</span>
-                <span id="readFullText">ฟังเสียงอ่านทั้งเรื่อง</span>
+                <span id="readFullIcon" aria-hidden="true" class="rr-line-icon"></span>
+                <span id="readFullText">ฟังทั้งเรื่อง</span>
               </button>
             </div>
           </div>
@@ -744,6 +823,7 @@
           </p>
 
           <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div class="rr-orb"></div><div class="rr-hills"></div><div class="rr-hills rr-near"></div><div class="rr-front"></div><div class="rr-mist"></div><div class="rr-particles"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
+          <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
           <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
             <span>💡 <strong>เคล็ดลับ:</strong> แตะหรือคลิกคำศัพท์ในเนื้อเรื่องเพื่อดูคำแปลและความหมายตามบริบท (ทดลองฟรี 3 คำแรก)</span>
@@ -754,7 +834,7 @@
           </div>
 
           <div class="rr-controls mb-3"><button id="rrFocus" type="button" aria-pressed="false">Focus Mode</button></div>
-          <details class="rr-settings" id="rrTypeSettings"><summary>Reading Typography · Aa</summary><div class="rr-tiles mt-3">
+          <details class="rr-settings" id="rrTypeSettings"><summary>ตั้งค่าตัวอักษรและการอ่าน</summary><div class="rr-tiles mt-3">
             <label>แบบตัวอักษร<select id="rrFont"><option value="modern">ค่าเริ่มต้น · Inter / Noto Sans Thai</option><option value="editorial">Editorial · Source Serif 4 (บทอ่าน)</option><option value="classic">Classic · Georgia</option></select></label>
             <label>พื้นหลัง<select id="rrPaper"><option value="auto">ตามธีมระบบ</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select></label>
             <label>ขนาด <span id="rrFontValue">19 px</span><input type="range" id="rrSize" min="16" max="30" step="1" value="19"></label>
@@ -793,7 +873,7 @@
         <div id="wordInspectorCard" class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-amber-200/80 dark:border-slate-800 transition-all">
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-              <span>🔍 พจนานุกรมทันใจ</span>
+              <span>🔍 คำแปลตามบริบท</span>
             </span>
             <span class="text-[11px] text-slate-400">คลิกคำศัพท์เพื่อแปล</span>
           </div>
@@ -817,6 +897,7 @@
 
           <!-- Active Word Result State -->
           <div id="inspectorResultState" class="hidden space-y-4">
+            <button id="rrBackToWord" type="button">กลับไปยังคำที่อ่าน</button>
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h3 id="inspectedWord" class="font-sans text-2xl font-bold text-slate-900 dark:text-white break-all">
@@ -829,8 +910,8 @@
               </div>
 
               <!-- Pronounce Word Button -->
-              <button id="pronounceWordBtn" title="ฟังเสียงอ่านคำนี้" class="p-3 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 hover:bg-amber-200 transition shrink-0">
-                🔊
+              <button id="pronounceWordBtn" title="ฟังเสียงอ่านคำนี้" class="p-3 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 hover:bg-amber-200 transition shrink-0" aria-label="ฟังเสียงคำศัพท์">
+                
               </button>
             </div>
 
@@ -850,7 +931,7 @@
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-slate-400">ประโยคในเรื่อง:</span>
                 <button id="pronounceSentenceBtn" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
-                  <span>🔊 ฟังทั้งประโยค</span>
+                  <span>ฟังทั้งประโยค</span>
                 </button>
               </div>
               <p id="inspectedSentence" class="font-sans text-xs italic text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -860,7 +941,7 @@
 
             <!-- Save to My Vocab Button -->
             <button id="saveWordBtn" class="w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
-              <span id="saveWordIcon">🔖</span>
+              <span id="saveWordIcon" aria-hidden="true" class="rr-line-icon"></span>
               <span id="saveWordText">บันทึกเข้าคลังคำศัพท์ของฉัน</span>
             </button>
             <div id="guestInspectorCta" class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-3 space-y-2">
@@ -873,18 +954,18 @@
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.2 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 2.1 · v2.1.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
     <div class="w-full max-w-md my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-2xl">🔓</div>
-        <button id="closeGuestSignupBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="ปิด">✕</button>
+        <button id="closeGuestSignupBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="ปิด"></button>
       </div>
       <div class="space-y-2">
         <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">YOUR FREE LEARNING SPACE</p>
-        <h2 id="guestSignupTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">ลองจิ้มคำศัพท์ครบ 3 คำแล้ว 🎉</h2>
+        <h2 id="guestSignupTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">ลองแตะคำศัพท์ครบ 3 คำแล้ว 🎉</h2>
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">เข้าสู่ระบบด้วย Google ฟรี เพื่อปลดล็อก Read & Reveal เต็มระบบ ทั้งแปลคำศัพท์ บันทึกคลังส่วนตัว ทบทวนคำศัพท์ ทำแบบทดสอบ และสร้างเรื่องอ่านด้วย AI</p>
       </div>
       <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900 p-3 text-xs text-emerald-800 dark:text-emerald-200">
@@ -911,8 +992,8 @@
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">คำศัพท์และบทความ AI ถูกเก็บถาวรบนคลาวด์เฉพาะคุณ</p>
       </div>
-      <button id="closeVocabDrawerBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-        ✕
+      <button id="closeVocabDrawerBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="ปิดคลังคำศัพท์">
+        
       </button>
     </div>
 
@@ -921,13 +1002,13 @@
       <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">สำรอง/ย้ายเครื่อง:</span>
       <div class="flex items-center gap-1.5">
         <button id="exportJsonBtn" title="ดาวน์โหลดไฟล์สำรอง .json" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition">
-          ⬇️ JSON
+          JSON
         </button>
         <button id="exportCsvBtn" title="ดาวน์โหลดไฟล์ Excel (.csv)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-slate-700 dark:text-slate-200 transition">
-          📊 CSV
+          CSV
         </button>
         <button id="importJsonBtn" title="นำเข้าคำศัพท์จากไฟล์ .json" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 hover:bg-amber-600 text-white transition">
-          ⬆️ นำเข้า
+          นำเข้า
         </button>
         <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
       </div>
@@ -936,10 +1017,10 @@
     <!-- Drawer Mode Tabs (List vs Flashcard Review) -->
     <div class="p-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex gap-2">
       <button id="tabListMode" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs">
-        📋 รายการคำศัพท์
+        รายการคำศัพท์
       </button>
       <button id="tabFlashcardMode" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60">
-        🃏 ทบทวนแบบแฟลชการ์ด
+        ทบทวนแบบแฟลชการ์ด
       </button>
     </div>
 
@@ -991,7 +1072,7 @@
             <h2 id="welcomeGuideTitle" class="mt-4 text-2xl sm:text-3xl font-bold leading-tight">อ่านภาษาอังกฤษให้เข้าใจ<br class="hidden sm:block"/> แล้วจดจำได้จริง</h2>
             <p class="mt-3 max-w-xl text-sm text-indigo-100 leading-relaxed">Read & Reveal คือพื้นที่ฝึกอ่านภาษาอังกฤษแบบ Interactive ที่เปลี่ยนทุกบทอ่านให้เป็นโอกาสเรียนรู้คำศัพท์ ฝึกความเข้าใจ และติดตามพัฒนาการของตัวเอง</p>
           </div>
-          <button id="closeWelcomeGuideBtn" type="button" class="shrink-0 p-2 rounded-xl text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="ปิดคำแนะนำ">✕</button>
+          <button id="closeWelcomeGuideBtn" type="button" class="shrink-0 p-2 rounded-xl text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="ปิดคำแนะนำ"></button>
         </div>
         <div class="relative mt-6 flex flex-wrap gap-2 text-[10px] font-semibold text-indigo-100">
           <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">READ · อ่าน</span>
@@ -1041,7 +1122,7 @@
 
         <section class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4">
           <h3 class="text-xs font-bold text-slate-900 dark:text-white">บัญชีและข้อมูลส่วนตัว</h3>
-          <p class="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดลองอ่านเรื่องแรกได้โดยยังไม่เข้าสู่ระบบ หากต้องการใช้คลังศัพท์ บันทึก Story สร้างเรื่องด้วย AI ทำแบบทดสอบ และติดตามพัฒนาการ ให้เข้าสู่ระบบด้วย Google ข้อมูลที่บันทึกจะอยู่ในพื้นที่ส่วนตัวของบัญชีนั้น</p>
+          <p class="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดลองอ่านเรื่องแรกได้โดยยังไม่เข้าสู่ระบบ หากต้องการใช้คลังคำศัพท์ บันทึก Story สร้างเรื่องด้วย AI ทำแบบทดสอบ และติดตามพัฒนาการ ให้เข้าสู่ระบบด้วย Google ข้อมูลที่บันทึกจะอยู่ในพื้นที่ส่วนตัวของบัญชีนั้น</p>
         </section>
       </div>
 
@@ -1059,15 +1140,15 @@
 
   <div id="learningProgressOverlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 space-y-5">
-      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">LEARNING ANALYTICS</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">พัฒนาการของฉัน</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สรุปกิจกรรมจากการอ่าน การทำ Quiz และการทบทวนคำศัพท์</p></div><button id="closeLearningProgressBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button></div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/30"><div class="text-[10px] text-sky-700 dark:text-sky-300">กิจกรรมอ่าน</div><div id="progressTotalReads" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30"><div class="text-[10px] text-indigo-700 dark:text-indigo-300">ทบทวนแล้ว</div><div id="progressTotalReviews" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30"><div class="text-[10px] text-emerald-700 dark:text-emerald-300">Quiz ที่ทำ</div><div id="progressTotalQuizzes" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30"><div class="text-[10px] text-amber-700 dark:text-amber-300">Story ที่สร้าง</div><div id="progressTotalStories" class="text-2xl font-bold tabular-nums">0</div></div></div>
+      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">LEARNING ANALYTICS</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">พัฒนาการของฉัน</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">สรุปกิจกรรมจากการอ่าน การทำ Quiz และการทบทวนคำศัพท์</p></div><button id="closeLearningProgressBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="ปิดรายงาน"></button></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/30"><div class="text-[10px] text-sky-700 dark:text-sky-300">กิจกรรมอ่าน</div><div id="progressTotalReads" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30"><div class="text-[10px] text-indigo-700 dark:text-indigo-300">ทบทวนแล้ว</div><div id="progressTotalReviews" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30"><div class="text-[10px] text-emerald-700 dark:text-emerald-300">Quiz ที่ทำ</div><div id="progressTotalQuizzes" class="text-2xl font-bold tabular-nums">0</div></div><div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30"><div class="text-[10px] text-amber-700 dark:text-amber-300">เรื่องที่สร้าง</div><div id="progressTotalStories" class="text-2xl font-bold tabular-nums">0</div></div></div>
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4"><div class="flex items-center justify-between gap-2 mb-3"><h3 class="text-sm font-bold">กิจกรรม 7 วันล่าสุด</h3><span class="text-[10px] text-slate-400">อ่าน + Quiz + ทบทวน</span></div><div id="learningWeeklyChart" class="grid grid-cols-7 gap-2 items-end min-h-32"></div></div>
       <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-800 dark:text-white">หมายเหตุ:</strong> ตัวเลขนี้สะท้อนกิจกรรมที่ระบบบันทึกไว้ในบัญชีนี้ ไม่ใช่ผลสอบวัดระดับ CEFR อย่างเป็นทางการ</div>
     </div>
   </div>
   <div id="smartReviewOverlay" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-lg my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 space-y-5">
-      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-violet-500">SMART REVIEW</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">ทบทวนคำศัพท์</h2><p id="reviewProgressLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เตรียมคำศัพท์ของคุณ...</p></div><button id="closeSmartReviewBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button></div>
+      <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-violet-500">SMART REVIEW</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">ทบทวนคำศัพท์</h2><p id="reviewProgressLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เตรียมคำศัพท์ของคุณ...</p></div><button id="closeSmartReviewBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="ปิดการทบทวน"></button></div>
       <div id="reviewEmptyState" class="hidden py-10 text-center space-y-3"><div class="text-4xl">🌱</div><p id="reviewEmptyText" class="text-sm font-semibold text-slate-800 dark:text-white">ยังไม่มีคำศัพท์ที่ถึงเวลาทบทวน</p><p class="text-xs text-slate-500 dark:text-slate-400">บันทึกคำศัพท์จากบทอ่าน แล้วกลับมาทบทวนได้ที่นี่</p><button id="reviewAllWordsBtn" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">ฝึกคำศัพท์ทั้งหมดตอนนี้</button></div>
       <div id="reviewCardPanel" class="space-y-4"><div class="rounded-3xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/70 p-6 sm:p-8 text-center min-h-56 flex flex-col items-center justify-center gap-3"><span class="text-[10px] font-bold tracking-wider uppercase text-violet-500">คำศัพท์ภาษาอังกฤษ</span><div id="reviewWord" class="font-sans text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">word</div><div class="flex items-center gap-2"><span id="reviewPhonetic" class="text-xs font-sans text-slate-500 dark:text-slate-400"></span><button id="reviewSpeakBtn" type="button" class="text-sm" title="ฟังเสียงอ่าน">🔊</button></div><div id="reviewAnswerPanel" class="hidden w-full border-t border-violet-200 dark:border-slate-700 pt-4 mt-2 space-y-2"><div id="reviewMeaning" class="text-lg font-bold text-emerald-700 dark:text-emerald-300"></div><p id="reviewExplanation" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p><p id="reviewSentence" class="text-[11px] italic text-slate-500 dark:text-slate-400"></p></div></div><button id="reviewRevealBtn" type="button" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">แสดงความหมาย</button><div id="reviewRatings" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"><button type="button" data-rating="again" class="review-rating-btn px-2 py-3 rounded-xl bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-xs font-bold">อีกครั้ง<br><span class="text-[10px] font-normal">10 นาที</span></button><button type="button" data-rating="hard" class="review-rating-btn px-2 py-3 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold">ยาก<br><span class="text-[10px] font-normal">ประมาณ 1 วัน</span></button><button type="button" data-rating="good" class="review-rating-btn px-2 py-3 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">จำได้<br><span class="text-[10px] font-normal">ตามรอบที่คำนวณ</span></button><button type="button" data-rating="easy" class="review-rating-btn px-2 py-3 rounded-xl bg-sky-100 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200 text-xs font-bold">ง่ายมาก<br><span class="text-[10px] font-normal">เว้นช่วงนานขึ้น</span></button></div></div>
     </div>
@@ -1390,6 +1471,10 @@
       vocabSearchTerm = '';
       vocabFilter = 'all';
       if(document.getElementById('rrLibrarySearch'))document.getElementById('rrLibrarySearch').value='';
+      if(document.getElementById('rrLibraryLevel'))document.getElementById('rrLibraryLevel').value='all';
+      if(document.getElementById('rrLibrarySource'))document.getElementById('rrLibrarySource').value='all';
+      rrResume=null;
+      if(document.body.dataset.rrPage==='reader' && typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'auto'});
       if (vocabSearchInput) vocabSearchInput.value = '';
       if (vocabFilterSelect) vocabFilterSelect.value = 'all';
       flashcardIndex = 0;
@@ -1825,7 +1910,7 @@
         : state === 'success' ? 'Story พร้อมอ่าน · ดูสถานะ'
         : state === 'unsynced' ? 'Story พร้อมอ่าน (ยังไม่ซิงก์)'
         : state === 'error' ? 'สร้างไม่สำเร็จ · ดูรายละเอียด'
-        : 'สร้างเรื่องใหม่ด้วย AI';
+        : 'สร้างบทอ่านใหม่';
       const closeButton = document.getElementById('cancelAiModalBtn');
       if (closeButton) closeButton.textContent = isBusy ? 'อ่านต่อระหว่างรอ' : 'ปิดหน้าต่าง';
       if (aiGenerationProgress) aiGenerationProgress.setAttribute('aria-busy', String(isBusy));
@@ -2199,7 +2284,10 @@
     function renderArticleTabs() {
       articleTabsEl.innerHTML = '';
       const query = (document.getElementById("rrLibrarySearch")?.value || "").trim().toLowerCase();
-      const visible = articles.filter(art => [art.title,art.tabLabel,art.category,art.level].some(value => String(value || "").toLowerCase().includes(query)));
+      const level = document.getElementById("rrLibraryLevel")?.value || "all";
+      const source = document.getElementById("rrLibrarySource")?.value || "all";
+      const visible = articles.filter(art => [art.title,art.tabLabel,art.category,art.level].some(value => String(value || "").toLowerCase().includes(query)) && (level==="all" || String(art.level||"").includes(level)) && (source==="all" || (source==="personal" ? Boolean(art.storageType) : !art.storageType)));
+      const count=document.getElementById("rrLibraryCount");if(count)count.textContent=visible.length+" จาก "+articles.length+" เรื่อง";
       const empty = document.getElementById("rrLibraryEmpty"); if (empty) empty.hidden = visible.length > 0;
       visible.forEach(art => {
         const isActive = art.id === currentArticleId;
@@ -2295,11 +2383,11 @@
       );
       if (isSaved) {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
-        saveWordIcon.textContent = '✅';
+        saveWordIcon.dataset.state = "saved";
         saveWordText.textContent = 'บันทึกในคลังคำศัพท์แล้ว (กดเพื่อลบ)';
       } else {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
-        saveWordIcon.textContent = '🔖';
+        saveWordIcon.dataset.state = "unsaved";
         saveWordText.textContent = 'บันทึกเข้าคลังคำศัพท์ของฉัน';
       }
     }
@@ -3230,8 +3318,8 @@ Return JSON with:
     function stopFullReading() {
       isSpeakingFull = false;
       window.speechSynthesis?.cancel?.();
-      document.getElementById('readFullIcon').textContent = '🔊';
-      document.getElementById('readFullText').textContent = 'ฟังเสียงอ่านทั้งเรื่อง';
+      document.getElementById('readFullIcon').dataset.state = 'play';
+      document.getElementById('readFullText').textContent = 'ฟังทั้งเรื่อง';
     }
 
     document.getElementById('readFullArticleBtn').onclick = () => {
@@ -3243,7 +3331,7 @@ Return JSON with:
       const article = articles.find(a => a.id === currentArticleId);
       if (!article) return;
       isSpeakingFull = true;
-      document.getElementById('readFullIcon').textContent = '⏹️';
+      document.getElementById('readFullIcon').dataset.state = 'stop';
       document.getElementById('readFullText').textContent = 'หยุดเสียงอ่าน';
       const fullText = `${article.title}. ${article.paragraphs.join(' ')}`;
       speakEnglish(fullText, () => {
@@ -3304,7 +3392,7 @@ Return JSON with:
     // Dark/Light Theme toggle
     document.getElementById('themeToggleBtn').onclick = () => {
       const isDark = document.documentElement.classList.toggle('dark');
-      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      rrApplyTheme(isDark); rrWrite("rr2.theme.v1",isDark?"dark":"light");
     };
 
     // Inspector audio & save actions
@@ -3554,7 +3642,7 @@ Return JSON with:
     function rrSetFocus(on) {
       document.body.classList.toggle('rr-focus',on);
       rrEl('rrFocus').setAttribute('aria-pressed',String(on));
-      rrEl('rrFocus').textContent=on?'ออกจาก Focus Mode':'Focus Mode';
+      rrEl('rrFocus').textContent=on?'ออกจากโหมดสมาธิ':'โหมดสมาธิ';
     }
     function rrValidPersonal(raw) {
       const days={};
@@ -3679,18 +3767,31 @@ Return JSON with:
 
 
     // Route presentation only: existing auth, data and generation remain authoritative.
+    let rrResume=null;
+    function rrApplyTheme(dark) {
+      document.documentElement.classList.toggle("dark",Boolean(dark));
+      const btn=rrEl("themeToggleBtn");btn.setAttribute("aria-pressed",String(Boolean(dark)));
+      btn.setAttribute("aria-label",dark?"เปลี่ยนเป็นธีมสว่าง":"เปลี่ยนเป็นธีมมืด");
+      btn.title=dark?"ธีมสว่าง":"ธีมมืด";
+    }
+    const rrTheme=rrRead("rr2.theme.v1",null);
+    rrApplyTheme(rrTheme==="dark" || (rrTheme!=="light" && typeof window.matchMedia==="function" && window.matchMedia("(prefers-color-scheme: dark)").matches));
     const rrRoutes = ['home','reader','library','vocabulary','progress','studio'];
     const rrNavIds = ['rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'];
     function rrNavigate(page, scroll=true) {
       if (!rrRoutes.includes(page)) return;
-      if (page !== 'reader') { rrSetFocus(false); stopFullReading(); }
+      if (document.body.dataset.rrPage===page && page==='reader') scroll=false;
+      if (page !== 'reader') {
+        if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};
+        rrSetFocus(false); stopFullReading();
+      }
       document.body.dataset.rrPage=page;
       rrReaderChanged();
       rrNavIds.forEach((id,index)=>rrEl(id).setAttribute('aria-current',rrRoutes[index]===page?'page':'false'));
       if(page==='studio' && isGoogleSignedIn() && sessionIsCurrent(captureSession()))aiModalOverlay.classList.remove('hidden');
       else aiModalOverlay.classList.add('hidden');
       if(page==='library')renderArticleTabs();
-      if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'auto'});
+      if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:page==='reader'&&rrResume?.id===currentArticleId?rrResume.y:0,behavior:'auto'});
     }
     function rrSceneFor(article) {
       const text=[article.category,article.title].join(' ').toLowerCase();
@@ -3702,6 +3803,8 @@ Return JSON with:
     }
     function rrRenderScene(article) {
       rrEl('rrContinueTitle').textContent=article.title;
+      const wordCount=(article.paragraphs.join(' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
+      rrEl('rrReadingEstimate').textContent=wordCount+' คำ · เวลาอ่านประมาณ '+Math.max(1,Math.ceil(wordCount/140))+' นาที';
       const scene=rrSceneFor(article);
       rrEl('rrScene').dataset.scene=scene;
       rrEl('rrSceneLabel').textContent='Living Story · '+({sea:'ทะเล',city:'เมืองและไซไฟ',warm:'บรรยากาศอบอุ่น',night:'ค่ำคืนลึกลับ',forest:'ธรรมชาติและแฟนตาซี'}[scene])+' (ภาพบรรยากาศประกอบ)';
@@ -3721,6 +3824,10 @@ Return JSON with:
     rrEl('rrOpenBank').onclick=()=>rrEl('openVocabDrawerBtn').click();
     rrEl('rrOpenReview').onclick=()=>rrEl('openSmartReviewBtn').click();
     rrEl('rrLibrarySearch').oninput=renderArticleTabs;
+    rrEl('rrLibraryLevel').onchange=renderArticleTabs;
+    rrEl('rrLibrarySource').onchange=renderArticleTabs;
+    rrEl('rrLibraryClear').onclick=()=>{rrEl('rrLibrarySearch').value='';rrEl('rrLibraryLevel').value='all';rrEl('rrLibrarySource').value='all';renderArticleTabs();};
+    rrEl('rrBackToWord').onclick=()=>{if(activeWordEl){activeWordEl.scrollIntoView?.({block:'center',behavior:'auto'});activeWordEl.focus?.({preventScroll:true});}};
     rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};
     if(typeof window.matchMedia==='function')window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',rrApplyMotion);
     rrApplyMotion();
