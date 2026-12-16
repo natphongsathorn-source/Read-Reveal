@@ -317,8 +317,60 @@
     #rrFooter { text-align:center; color:var(--rr-muted); padding:24px 12px; font-size:12px; border-top:1px solid var(--rr-line); }
     @media(max-width:639px){.rr-tiles{grid-template-columns:1fr;} #rrCalendar{gap:3px;} .rr-controls{gap:6px;}}
   </style>
+  <style id="rrWorkspaceStyles">
+    .rr-nav{display:flex;gap:6px;max-width:72rem;margin:0 auto;padding:8px 16px 12px;overflow-x:auto;scrollbar-width:thin;position:relative;z-index:1}
+    .rr-nav button{white-space:nowrap;padding:10px 16px;min-height:44px;border-radius:12px!important;color:var(--rr-muted);font-weight:650;font-size:13px;background:transparent!important;box-shadow:none!important}
+    .rr-nav button[aria-current="page"]{background:var(--rr-ink)!important;color:var(--rr-surface)!important}
+    .rr-nav button:focus-visible,.rr-action:focus-visible,#articleTabs button:focus-visible{outline:3px solid #899e8a;outline-offset:3px}
+    #rrNavAiState:empty{display:none} #rrNavAiState{color:#b77926;font-size:11px}
+    [data-rr-pages]{display:none!important}
+    body[data-rr-page=home] [data-rr-pages~="home"],body[data-rr-page=reader] [data-rr-pages~="reader"],body[data-rr-page=library] [data-rr-pages~="library"],body[data-rr-page=vocabulary] [data-rr-pages~="vocabulary"],body[data-rr-page=progress] [data-rr-pages~="progress"],body[data-rr-page=studio] [data-rr-pages~="studio"]{display:block!important}
+    body[data-rr-page=reader] #rrReaderWorkspace{display:grid!important}
+    body.guest-mode .rr-private[data-rr-pages],body.guest-mode #learningDashboard[data-rr-pages],body.rr-focus #rrReaderWorkspace #quizSection{display:none!important}
+    body:not(.guest-mode) .rr-guest-only,body:not(.guest-mode) #guestAccessNotice{display:none!important}
+    .rr-page-head{margin:0 0 24px;max-width:760px}
+    .rr-page-head h2{font-size:clamp(30px,5vw,46px);font-weight:750;letter-spacing:-.035em;line-height:1.2}
+    .rr-page-head p{color:var(--rr-muted);margin-top:7px;line-height:1.6}
+    .rr-panel{background:var(--rr-surface);border:1px solid var(--rr-line);border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:18px;box-shadow:var(--rr-shadow)}
+    .rr-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:var(--rr-ink);color:var(--rr-surface);font-weight:650;min-height:44px;font-size:14px}
+    .rr-action.secondary{background:transparent;color:var(--rr-ink);border:1px solid var(--rr-line)}
+    .rr-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:14px}
+    #articleTabs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));overflow:visible!important;gap:14px!important}
+    body.guest-mode #articleTabs{display:none!important}
+    #articleTabs button{white-space:normal!important;min-height:150px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:22px!important;border-radius:20px!important;background:var(--rr-surface)!important;color:var(--rr-ink)!important;border:1px solid var(--rr-line)!important}
+    #articleTabs button[aria-current=true]{border:2px solid var(--rr-accent)!important}
+    #rrLibraryEmpty[hidden]{display:none!important}
+    #articleTabs .rr-library-title{font-size:18px;line-height:1.4}
+    #articleTabs .rr-library-meta{font-size:12px;color:var(--rr-muted)}
+    #rrLibrarySearch{width:100%;max-width:560px;padding:12px 15px;border-radius:12px;border:1px solid var(--rr-line);background:var(--rr-surface);color:var(--rr-ink);margin-top:12px}
+    #rrContinueTitle{font-size:clamp(22px,3vw,32px);line-height:1.35;font-weight:700;margin:8px 0 18px}
+    #rrReaderWorkspace{min-width:0}
+    #rrReaderWorkspace aside{top:155px}
+    .rr-scene{--sky:#293a59;--horizon:#b98a85;--far:#49556e;--near:#28364e;--front:#172738;--orb:#ffdeb1;position:relative;height:clamp(125px,22vw,220px);overflow:hidden;border-radius:18px;isolation:isolate; background:linear-gradient(180deg,var(--sky),var(--horizon));margin-bottom:10px}
+    .rr-scene[data-scene=sea]{--sky:#173b60;--horizon:#7facba;--far:#466b83;--near:#255369;--front:#142e4c;--orb:#e9f1d5}
+    .rr-scene[data-scene=forest]{--sky:#183b49;--horizon:#9dbb9d;--far:#577d69;--near:#35604b;--front:#183d37;--orb:#f4dda5}
+    .rr-scene[data-scene=city]{--sky:#222a60;--horizon:#9c5a99;--far:#554e83;--near:#343d68;--front:#1b244c;--orb:#d8fcff}
+    .rr-scene[data-scene=warm]{--sky:#d88e79;--horizon:#f5d9a3;--far:#b77f75;--near:#886876;--front:#594d64;--orb:#fff1cc}
+    .rr-orb{width:clamp(45px,9vw,86px);aspect-ratio:1;border-radius:50%;position:absolute;top:15%;right:21%;background:var(--orb);box-shadow:0 0 30px var(--orb);opacity:.9}
+    .rr-hills{position:absolute;inset:35% -10% -15%;background:var(--far);clip-path:polygon(0 62%,14% 21%,23% 41%,39% 5%,49% 38%,65% 18%,82% 57%,92% 34%,100% 62%,100% 100%,0 100%);animation:rr-drift 13s ease-in-out infinite alternate}
+    .rr-hills.rr-near{inset:50% -9% -12%;background:var(--near);clip-path:polygon(0 72%,13% 27%,31% 50%,49% 15%,64% 54%,80% 21%,100% 59%,100% 100%,0 100%);animation-duration:9s}
+    .rr-front{position:absolute;inset:67% -2% -1%;background:var(--front);clip-path:polygon(0 25%,5% 19%,7% 0,10% 19%,15% 23%,24% 49%,37% 62%,50% 43%,64% 55%,74% 22%,80% 31%,90% 1%,93% 22%,100% 12%,100% 100%,0 100%)}
+    .rr-scene[data-scene=sea] .rr-front{inset:69% -5% -1%;clip-path:polygon(0 28%,12% 8%,24% 25%,37% 9%,50% 29%,64% 10%,80% 30%,92% 8%,100% 24%,100% 100%,0 100%);animation:rr-drift 6s ease-in-out infinite alternate}
+    .rr-scene[data-scene=city] .rr-near{inset:25% -9% -12%;clip-path:polygon(0 100%,0 35%,9% 35%,9% 18%,19% 18%,19% 63%,25% 63%,25% 25%,36% 25%,36% 50%,45% 50%,45% 7%,55% 7%,55% 41%,62% 41%,62% 21%,73% 21%,73% 52%,82% 52%,82% 12%,93% 12%,93% 43%,100% 43%,100% 100%)}
+    .rr-mist{position:absolute;inset:0;background:repeating-linear-gradient(176deg,transparent 0 18%,#fff1 21%,transparent 28%);animation:rr-mist 11s ease-in-out infinite alternate}
+    .rr-particles{position:absolute;inset:0;background:radial-gradient(circle at 8% 20%,#fff9 1px,transparent 2px),radial-gradient(circle at 18% 44%,#fff9 1px,transparent 2px),radial-gradient(circle at 37% 21%,#fff8 1px,transparent 2px),radial-gradient(circle at 59% 48%,#fff9 1px,transparent 2px),radial-gradient(circle at 82% 31%,#fff8 1px,transparent 2px),radial-gradient(circle at 90% 18%,#fff8 1px,transparent 2px);animation:rr-breathe 5s ease-in-out infinite alternate}
+    @keyframes rr-drift{from{transform:translateX(-2%)}to{transform:translateX(2%)}}@keyframes rr-mist{from{transform:translateX(-5%);opacity:.4}to{transform:translateX(5%);opacity:1}}@keyframes rr-breathe{from{opacity:.25;transform:translateY(3px)}to{opacity:.9;transform:translateY(-9px)}}
+    .rr-scene[data-motion=off] *,body:not([data-rr-page=reader]) .rr-scene *,body.rr-focus .rr-scene *{animation-play-state:paused!important}
+    body.rr-focus #rrLivingStory{display:none!important}
+    #rrMotionToggle{min-height:44px;font-size:12px;color:var(--rr-muted);padding:6px 10px;border:1px solid var(--rr-line);border-radius:10px}
+    #rrStudioShell #aiModalOverlay{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;overflow:visible;display:block;z-index:auto}
+    #rrStudioShell #aiModalOverlay.hidden{display:none!important}
+    #rrStudioShell #aiModalOverlay>div{max-width:none;margin:0 auto;box-shadow:var(--rr-shadow);background:var(--rr-surface)}
+    @media(max-width:639px){.rr-nav{padding:6px 9px 9px}.rr-nav button{padding:8px 12px;font-size:12px}#rrReaderWorkspace aside{top:auto}#articleTabs button{min-height:120px}}
+    @media(prefers-reduced-motion:reduce){.rr-scene *,#articleTabs button{animation:none!important;transition:none!important}}
+  </style>
 </head>
-<body class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
@@ -392,42 +444,48 @@
         </button>
       </div>
     </div>
+    <nav id="rrNavigation" aria-label="เมนูหลัก" class="rr-nav">
+  <button type="button" id="rrNavHome" data-page="home">Home</button><button type="button" id="rrNavReader" data-page="reader" aria-current="page">Reader</button><button type="button" id="rrNavLibrary" data-page="library">Library</button><button type="button" id="rrNavVocabulary" data-page="vocabulary">Vocabulary</button><button type="button" id="rrNavProgress" data-page="progress">Progress</button><button type="button" id="rrNavStudio" data-page="studio">Story Studio <span id="rrNavAiState" aria-live="polite"></span></button>
+</nav>
   </header>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <section id="rrWorkspace" aria-label="Living workspace">
+    <div id="rrHome" data-rr-pages="home">
+      <div class="rr-page-head"><h2>พื้นที่เรียนของคุณ</h2><p>อ่านภาษาอังกฤษ เปิดโลกคำศัพท์ใหม่ และสร้างนิสัยการเรียนในทุกวัน</p></div>
+      <div class="rr-panel"><div class="rr-muted">เรื่องที่กำลังอ่าน</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div>
+    </div>
+    <section id="rrWorkspace" data-rr-pages="home" aria-label="Living workspace">
       <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4"><div><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2></div><time id="rrClock" class="text-2xl font-semibold tabular-nums"></time></div>
       <div class="rr-tiles"><div class="rr-tile"><p class="rr-muted">Word of the Day</p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
       <div class="rr-tile"><p class="rr-muted">Daily Quote</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p></div></div>
     </section>
-    <section id="rrGoal" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
-    <div id="guestAccessNotice" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
+    <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>Learning Progress</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
+    <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
+    <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
       <strong>เริ่มอ่านและทดลองได้ฟรี</strong>
       <p class="mt-1 text-xs leading-relaxed">อ่านเรื่องแรกและทดลองจิ้มคำศัพท์ได้ฟรี 3 คำแรก เพื่อดูคำแปลและความหมายตามบริบท เมื่อพร้อมใช้งานเต็มระบบ เข้าสู่ระบบด้วย Google ได้ฟรี ไม่มีค่าสมัคร</p>
       <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span>สิทธิ์ทดลองจิ้มคำศัพท์</span><strong id="guestWordTrialCount" class="tabular-nums">0 / 3 คำ</strong></div>
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
-    <section id="rrStorySelector" class="mb-6">
+    <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>Story Library</h2><p>เลือกบทอ่านจากเรื่องที่มีอยู่และเรื่องที่คุณสร้างเอง</p></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
           <span>📚 เลือกเรื่องที่อยากอ่าน</span>
           <span class="text-xs font-normal text-slate-400">(ระดับ B1–B2 อ่านสนุก เข้าใจง่าย)</span>
         </h2>
-        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
-          <span>🪄</span>
-          <span id="aiLauncherText" aria-live="polite">สร้างเรื่องใหม่ด้วย AI</span>
-        </button>
+
       </div>
 
-      <!-- Article Pills -->
+      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><label for="rrLibrarySearch" class="rr-private rr-muted">ค้นหาโดยชื่อเรื่อง หมวดหมู่ หรือระดับ</label><input type="search" id="rrLibrarySearch" class="rr-private" placeholder="ค้นหาบทอ่าน"><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
+      <!-- Article Cards -->
       <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
         <!-- Populated dynamically -->
       </div>
     </section>
 
-    <section id="learningDashboard" class="mb-6 rounded-3xl border border-indigo-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm">
+    <section id="learningDashboard" data-rr-pages="home progress" class="mb-6 rounded-3xl border border-indigo-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500 dark:text-indigo-300">YOUR LEARNING SNAPSHOT</p><h2 class="text-base font-bold text-slate-900 dark:text-white mt-1">เส้นทางการเรียนรู้ของคุณ</h2></div><div class="text-xs text-slate-500 dark:text-slate-400">🔥 <strong id="learningStreakStat">0</strong> วันต่อเนื่อง</div></div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/25 p-3"><div class="text-[10px] text-amber-700 dark:text-amber-300">คำศัพท์ของฉัน</div><div id="learningWordsStat" class="text-2xl font-bold text-amber-900 dark:text-amber-100 tabular-nums">0</div></div>
@@ -438,13 +496,82 @@
       <div class="flex flex-wrap gap-2 mt-4"><button id="openSmartReviewBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">🧠 ทบทวนคำศัพท์ <span id="reviewDueButtonCount" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20">0</span></button><button id="openLearningProgressBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">📈 ดูพัฒนาการ</button></div>
     </section>
 
-    <details id="rrCalendarPanel" class="rr-private">
+    <details id="rrCalendarPanel" data-rr-pages="progress" class="rr-private" open>
       <summary class="font-semibold cursor-pointer">ปฏิทินการเรียนรู้และรายงาน 7 วัน</summary>
       <div class="rr-tiles mt-4"><div><h3 class="font-semibold mb-2">28 วันที่ผ่านมา</h3><div id="rrCalendar" aria-label="ปฏิทินกิจกรรม 28 วัน"></div></div><div><h3 class="font-semibold">Weekly Reading Report</h3><p id="rrWeekly" class="mt-2"></p><p id="rrInsight" class="rr-muted mt-2"></p><h3 class="font-semibold mt-4">Vocabulary Mastery</h3><p id="rrMastery" class="rr-muted"></p></div></div>
       <h3 class="font-semibold mt-4">Activity Timeline · รายวัน</h3><div id="rrTimeline" class="rr-muted mt-2"></div>
     </details>
+
+    <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><h2>Vocabulary</h2><p>ทบทวนคำที่บันทึกด้วย Flashcards และ Smart Review</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้างคลังคำศัพท์ส่วนตัว</div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
+    <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><h2>Story Studio</h2><p>สร้างบทอ่านด้วย AI ในระดับและแนวที่คุณเลือก พร้อมคำศัพท์และแบบทดสอบ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้าง Story ส่วนตัว</div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
+          <span>🪄</span>
+          <span id="aiLauncherText" aria-live="polite">สร้างเรื่องใหม่ด้วย AI</span>
+        </button></div><div class="rr-private">  <!-- One-click AI Story Generator -->
+  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+      <div class="flex items-start justify-between gap-2">
+        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">สร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
+        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
+        <div class="min-w-0">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
+          <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">แนวเรื่อง</label>
+          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Mystery" selected>Mystery · ลึกลับ</option><option value="Horror">Horror · สยองขวัญ</option><option value="Science Fiction">Science Fiction · ไซไฟ</option><option value="Historical Fiction">Historical Fiction · อิงประวัติศาสตร์</option><option value="Psychological Thriller">Psychological Thriller · จิตวิทยาระทึกขวัญ</option><option value="Adventure">Adventure · ผจญภัย</option><option value="Fantasy">Fantasy · แฟนตาซี</option><option value="Slice of Life">Slice of Life · ชีวิตประจำวัน</option><option value="Romance">Romance · โรแมนติก</option><option value="Comedy">Comedy · ตลก</option>
+          </select>
+        </div>
+        <div class="space-y-1.5 sm:col-span-2">
+          <label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ความยาวของเรื่อง</label>
+          <select id="aiLengthSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="Short">สั้น · 250–300 คำ</option><option value="Medium" selected>กลาง · 500–600 คำ</option><option value="Long">ยาว · 800–900 คำ</option>
+          </select>
+        </div>
+        <div class="space-y-1.5 sm:col-span-2">
+          <label for="aiCustomPrompt" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ไอเดียหรือ Prompt เพิ่มเติม <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
+          <textarea id="aiCustomPrompt" rows="3" maxlength="800" placeholder="เช่น A student discovers a hidden room beneath an old library. Make the atmosphere mysterious, with an unexpected twist..." class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
+          <p class="text-[10px] text-slate-400">บอกตัวละคร ฉาก เหตุการณ์ หรือบรรยากาศที่อยากได้ สูงสุด 800 ตัวอักษร</p>
+        </div>
+        <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">เมื่อเปิด ระบบจะส่งเฉพาะคำศัพท์ภาษาอังกฤษที่เลือก (ไม่ส่งความหมายหรือประโยคที่บันทึก) ไปยัง AI เพื่อใช้ในบริบทใหม่</p></div>
+        <input id="aiTopicInput" type="hidden" value="" />
+      </div>
+        </div>
+        <aside class="space-y-3 lg:sticky lg:top-6">
+          <div id="aiGenerationProgress" class="rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-5 min-h-[250px] flex flex-col" role="status" aria-live="polite">
+            <div class="flex items-center gap-3">
+              <span id="aiProgressSpinner" class="hidden w-5 h-5 shrink-0 rounded-full border-2 border-indigo-300 border-t-indigo-600 dark:border-indigo-800 dark:border-t-indigo-300 animate-spin" aria-hidden="true"></span>
+              <span id="aiProgressIcon" class="w-5 h-5 shrink-0 flex items-center justify-center text-lg text-indigo-600 dark:text-indigo-300" aria-hidden="true">✦</span>
+              <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">STORY GENERATION</span>
+            </div>
+            <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
+            <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
+            <div class="mt-auto pt-6">
+              <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด Story ที่สร้าง</button>
+            </div>
+          </div>
+          <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
+        </aside>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
+        <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ปิดหน้าต่าง</button>
+        <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
+          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
+      </div>
+      <p class="text-[10px] text-center text-slate-400">ต้องเข้าสู่ระบบด้วย Google ก่อนใช้งาน · Story จะถูกบันทึกในคลังส่วนตัวของคุณ</p>
+    </div>
+  </div>
+
+</div></section>
     <!-- Two-Column Workspace: Left = Reader, Right = Instant Vocab Inspector -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div id="rrReaderWorkspace" data-rr-pages="reader" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
       <!-- Left Column: Reading Card (8 cols) -->
       <div class="lg:col-span-8 space-y-6">
@@ -481,6 +608,7 @@
             <!-- Thai Subtitle -->
           </p>
 
+          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div class="rr-orb"></div><div class="rr-hills"></div><div class="rr-hills rr-near"></div><div class="rr-front"></div><div class="rr-mist"></div><div class="rr-particles"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
           <!-- Helper Tip Banner -->
           <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
             <span>💡 <strong>เคล็ดลับ:</strong> แตะหรือคลิกคำศัพท์ในเนื้อเรื่องเพื่อดูคำแปลและความหมายตามบริบท (ทดลองฟรี 3 คำแรก)</span>
@@ -610,7 +738,7 @@
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 2.0 · v2.0.1 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -714,69 +842,6 @@
   <!-- Toast Notification -->
   <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
     ข้อความแจ้งเตือน
-  </div>
-
-  <!-- One-click AI Story Generator -->
-  <div id="aiModalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full my-6 p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
-      <div class="flex items-start justify-between gap-2">
-        <div><div class="flex items-center gap-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">สร้างเรื่องใหม่</h3><span class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">AI STORY</span></div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบจะเลือกพล็อตและเขียนเรื่องภาษาอังกฤษให้โดยอัตโนมัติ พร้อมคำศัพท์และแบบทดสอบ</p></div>
-        <button id="closeAiModalBtn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400" aria-label="ปิด">✕</button>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
-        <div class="min-w-0">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="space-y-1.5">
-          <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
-          <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option>
-          </select>
-        </div>
-        <div class="space-y-1.5">
-          <label for="aiGenreSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">แนวเรื่อง</label>
-          <select id="aiGenreSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="Mystery" selected>Mystery · ลึกลับ</option><option value="Horror">Horror · สยองขวัญ</option><option value="Science Fiction">Science Fiction · ไซไฟ</option><option value="Historical Fiction">Historical Fiction · อิงประวัติศาสตร์</option><option value="Psychological Thriller">Psychological Thriller · จิตวิทยาระทึกขวัญ</option><option value="Adventure">Adventure · ผจญภัย</option><option value="Fantasy">Fantasy · แฟนตาซี</option><option value="Slice of Life">Slice of Life · ชีวิตประจำวัน</option><option value="Romance">Romance · โรแมนติก</option><option value="Comedy">Comedy · ตลก</option>
-          </select>
-        </div>
-        <div class="space-y-1.5 sm:col-span-2">
-          <label for="aiLengthSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ความยาวของเรื่อง</label>
-          <select id="aiLengthSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="Short">สั้น · 250–300 คำ</option><option value="Medium" selected>กลาง · 500–600 คำ</option><option value="Long">ยาว · 800–900 คำ</option>
-          </select>
-        </div>
-        <div class="space-y-1.5 sm:col-span-2">
-          <label for="aiCustomPrompt" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ไอเดียหรือ Prompt เพิ่มเติม <span class="font-normal text-slate-400">(ไม่บังคับ)</span></label>
-          <textarea id="aiCustomPrompt" rows="3" maxlength="800" placeholder="เช่น A student discovers a hidden room beneath an old library. Make the atmosphere mysterious, with an unexpected twist..." class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
-          <p class="text-[10px] text-slate-400">บอกตัวละคร ฉาก เหตุการณ์ หรือบรรยากาศที่อยากได้ สูงสุด 800 ตัวอักษร</p>
-        </div>
-        <div class="sm:col-span-2 rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20 p-3.5 space-y-1.5"><label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 dark:text-indigo-200"><input id="aiPersonalizeToggle" type="checkbox" class="accent-indigo-600 w-4 h-4" />ปรับ Story จากคลังคำศัพท์ส่วนตัวของฉัน</label><p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">เมื่อเปิด ระบบจะส่งเฉพาะคำศัพท์ภาษาอังกฤษที่เลือก (ไม่ส่งความหมายหรือประโยคที่บันทึก) ไปยัง AI เพื่อใช้ในบริบทใหม่</p></div>
-        <input id="aiTopicInput" type="hidden" value="" />
-      </div>
-        </div>
-        <aside class="space-y-3 lg:sticky lg:top-6">
-          <div id="aiGenerationProgress" class="rounded-2xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-5 min-h-[250px] flex flex-col" role="status" aria-live="polite">
-            <div class="flex items-center gap-3">
-              <span id="aiProgressSpinner" class="hidden w-5 h-5 shrink-0 rounded-full border-2 border-indigo-300 border-t-indigo-600 dark:border-indigo-800 dark:border-t-indigo-300 animate-spin" aria-hidden="true"></span>
-              <span id="aiProgressIcon" class="w-5 h-5 shrink-0 flex items-center justify-center text-lg text-indigo-600 dark:text-indigo-300" aria-hidden="true">✦</span>
-              <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">STORY GENERATION</span>
-            </div>
-            <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
-            <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
-            <div class="mt-auto pt-6">
-              <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด Story ที่สร้าง</button>
-            </div>
-          </div>
-          <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
-        </aside>
-      </div>
-      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
-        <button id="cancelAiModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ปิดหน้าต่าง</button>
-        <button id="generateAiStoryBtn" type="button" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 flex items-center justify-center gap-2 transition">
-          <span id="aiGenSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span id="aiGenBtnText">สร้าง Story ด้วย Gemini ✨</span></button>
-      </div>
-      <p class="text-[10px] text-center text-slate-400">ต้องเข้าสู่ระบบด้วย Google ก่อนใช้งาน · Story จะถูกบันทึกในคลังส่วนตัวของคุณ</p>
-    </div>
   </div>
 
   <!-- First-visit Welcome Guide -->
@@ -1189,6 +1254,7 @@
       reviewSessionTotal = reviewSessionDone = 0;
       vocabSearchTerm = '';
       vocabFilter = 'all';
+      if(document.getElementById('rrLibrarySearch'))document.getElementById('rrLibrarySearch').value='';
       if (vocabSearchInput) vocabSearchInput.value = '';
       if (vocabFilterSelect) vocabFilterSelect.value = 'all';
       flashcardIndex = 0;
@@ -1295,6 +1361,8 @@
       if (label && !googleSignInInProgress) label.textContent = isGuest ? 'เข้าสู่ระบบด้วย Google' : 'เข้าสู่ระบบแล้ว';
       if (button) button.disabled = Boolean(!isGuest || googleSignInInProgress || logoutInProgress);
       updateGuestWordTrialCount();
+      if(isGuest && ['library','vocabulary','progress','studio'].includes(document.body.dataset.rrPage)) rrNavigate('reader');
+      if(!isGuest && document.body.dataset.rrPage==='studio') rrNavigate('studio',false);
     }
 
     function subscribeUserCloudData() {
@@ -1626,6 +1694,7 @@
       const closeButton = document.getElementById('cancelAiModalBtn');
       if (closeButton) closeButton.textContent = isBusy ? 'อ่านต่อระหว่างรอ' : 'ปิดหน้าต่าง';
       if (aiGenerationProgress) aiGenerationProgress.setAttribute('aria-busy', String(isBusy));
+      const navState=document.getElementById('rrNavAiState'); if(navState)navState.textContent=isBusy?'· กำลังสร้าง':state==='success'||state==='unsynced'?'· พร้อมอ่าน':state==='error'?'· ลองใหม่':'';
     }
 
     // =========================================================================
@@ -1994,13 +2063,18 @@
     // =========================================================================
     function renderArticleTabs() {
       articleTabsEl.innerHTML = '';
-      articles.forEach(art => {
+      const query = (document.getElementById("rrLibrarySearch")?.value || "").trim().toLowerCase();
+      const visible = articles.filter(art => [art.title,art.tabLabel,art.category,art.level].some(value => String(value || "").toLowerCase().includes(query)));
+      const empty = document.getElementById("rrLibraryEmpty"); if (empty) empty.hidden = visible.length > 0;
+      visible.forEach(art => {
         const isActive = art.id === currentArticleId;
         const btn = document.createElement('button');
         btn.className = isActive
           ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
           : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
-        btn.textContent = art.tabLabel;
+        btn.type = "button"; btn.setAttribute("aria-current", String(isActive));
+        const name=document.createElement("strong");name.className="rr-library-title";name.textContent=art.title || art.tabLabel;btn.appendChild(name);
+        const meta=document.createElement("span");meta.className="rr-library-meta";meta.textContent=[art.category,art.level,art.storageType ? "เรื่องส่วนตัว" : "คลังเรื่อง"].filter(Boolean).join(" · ");btn.appendChild(meta);
         btn.onclick = () => {
           if (!isGoogleSignedIn()) return;
           stopFullReading();
@@ -2009,6 +2083,7 @@
           resetInspector();
           renderArticleTabs();
           renderCurrentArticle();
+          rrNavigate("reader");
         };
         articleTabsEl.appendChild(btn);
       });
@@ -2022,6 +2097,7 @@
       articleLevelBadgeEl.textContent = article.level;
       articleTitleEl.textContent = article.title;
       articleThaiSubtitleEl.textContent = article.thaiSubtitle;
+      rrRenderScene(article);
 
       // Both custom articles and AI stories belong to the signed-in user's private library.
       const deleteBtn = document.getElementById('deleteCustomArticleBtn');
@@ -2472,6 +2548,8 @@ Return JSON with:
         if (element) element.textContent = String(values[id]);
       });
       rrRenderLearning();
+      document.getElementById("rrVocabPageCount").textContent=String(savedVocab.length);
+      document.getElementById("rrVocabPageDue").textContent=String(dueCount);
     }
 
     const WELCOME_GUIDE_SEEN_KEY = 'readReveal.welcomeGuideSeen.v2';
@@ -3271,8 +3349,8 @@ Return JSON with:
       if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession())) return;
       aiModalOverlay.classList.remove('hidden');
     };
-    document.getElementById('closeAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
-    document.getElementById('cancelAiModalBtn').onclick = () => aiModalOverlay.classList.add('hidden');
+    document.getElementById('closeAiModalBtn').onclick = () => rrNavigate('reader');
+    document.getElementById('cancelAiModalBtn').onclick = () => rrNavigate('reader');
     document.querySelectorAll('.ai-preset-btn').forEach(btn => {
       btn.onclick = () => {
         aiTopicInput.value = btn.dataset.topic;
@@ -3294,6 +3372,7 @@ Return JSON with:
       renderArticleTabs();
       renderCurrentArticle();
       aiModalOverlay.classList.add('hidden');
+      rrNavigate('reader');
     };
 
     // Google sign-in opens the existing Google account and loads that account's Firestore data.
@@ -3436,7 +3515,7 @@ Return JSON with:
       const hour=now.getHours();rrEl('rrGreeting').textContent=hour<12?'อรุณสวัสดิ์':hour<18?'สวัสดีตอนบ่าย':'สวัสดีตอนเย็น';
       const session=captureSession(),rect=articleContentEl.getBoundingClientRect?.();
       const blocked=['welcomeGuideOverlay','guestSignupOverlay','aiModalOverlay','learningProgressOverlay','smartReviewOverlay','vocabDrawerOverlay'].some(id=>{const node=rrEl(id);return node&&!node.classList.contains('hidden');});
-      const active=rrUid&&session.uid===rrUid&&sessionIsCurrent(session)&&!document.hidden&&!blocked&&rect&&rect.bottom>0&&rect.top<window.innerHeight;
+      const active=document.body.dataset.rrPage==='reader'&&rrUid&&session.uid===rrUid&&sessionIsCurrent(session)&&!document.hidden&&!blocked&&rect&&rect.bottom>0&&rect.top<window.innerHeight;
       if(active&&rrLastTick){
         const elapsed=stamp-rrLastTick;if(elapsed>0&&elapsed<=6000){
           rrPersonal.days[key]=Math.min(86400,(rrPersonal.days[key]||0)+elapsed/1000);
@@ -3462,6 +3541,55 @@ Return JSON with:
     rrTick();
     if(typeof window.setInterval==='function')window.setInterval(rrTick,5000);
     document.addEventListener('visibilitychange',()=>{rrLastTick=0;});
+
+
+    // Route presentation only: existing auth, data and generation remain authoritative.
+    const rrRoutes = ['home','reader','library','vocabulary','progress','studio'];
+    const rrNavIds = ['rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'];
+    function rrNavigate(page, scroll=true) {
+      if (!rrRoutes.includes(page)) return;
+      if (page !== 'reader') { rrSetFocus(false); stopFullReading(); }
+      document.body.dataset.rrPage=page;
+      rrReaderChanged();
+      rrNavIds.forEach((id,index)=>rrEl(id).setAttribute('aria-current',rrRoutes[index]===page?'page':'false'));
+      if(page==='studio' && isGoogleSignedIn() && sessionIsCurrent(captureSession()))aiModalOverlay.classList.remove('hidden');
+      else aiModalOverlay.classList.add('hidden');
+      if(page==='library')renderArticleTabs();
+      if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'auto'});
+    }
+    function rrSceneFor(article) {
+      const text=[article.category,article.title].join(' ').toLowerCase();
+      if(/ทะเล|เรือ|ocean|lighthouse|sea|ship|island|beach/.test(text))return 'sea';
+      if(/ไซไฟ|วิทยาศาสตร์|science|cyber|space|technology|robot|city/.test(text))return 'city';
+      if(/ชีวิต|รัก|ตลก|romance|comedy|slice of life|cafe|coffee/.test(text))return 'warm';
+      if(/ปริศนา|สยอง|ลึกลับ|mystery|horror|thriller|historical/.test(text))return 'night';
+      return 'forest';
+    }
+    function rrRenderScene(article) {
+      rrEl('rrContinueTitle').textContent=article.title;
+      const scene=rrSceneFor(article);
+      rrEl('rrScene').dataset.scene=scene;
+      rrEl('rrSceneLabel').textContent='Living Story · '+({sea:'ทะเล',city:'เมืองและไซไฟ',warm:'บรรยากาศอบอุ่น',night:'ค่ำคืนลึกลับ',forest:'ธรรมชาติและแฟนตาซี'}[scene])+' (ภาพบรรยากาศประกอบ)';
+    }
+    let rrMotion=rrRead('rr2.livingMotion.v1',true)!==false;
+    function rrApplyMotion(){
+      const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rrEl('rrScene').dataset.motion=rrMotion&&!reduced?'on':'off';
+      rrEl('rrMotionToggle').setAttribute('aria-pressed',String(rrMotion&&!reduced));
+      rrEl('rrMotionToggle').textContent=reduced?'ลดการเคลื่อนไหวตามระบบ':rrMotion?'หยุดภาพเคลื่อนไหว':'เล่นภาพเคลื่อนไหว';
+      rrEl('rrMotionToggle').disabled=Boolean(reduced);
+    }
+    rrNavIds.forEach((id,index)=>rrEl(id).onclick=()=>rrNavigate(rrRoutes[index]));
+    rrEl('rrContinue').onclick=()=>rrNavigate('reader');
+    rrEl('rrBrowseStories').onclick=()=>rrNavigate('library');
+    rrEl('rrGuestRead').onclick=()=>rrNavigate('reader');
+    rrEl('rrOpenBank').onclick=()=>rrEl('openVocabDrawerBtn').click();
+    rrEl('rrOpenReview').onclick=()=>rrEl('openSmartReviewBtn').click();
+    rrEl('rrLibrarySearch').oninput=renderArticleTabs;
+    rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};
+    if(typeof window.matchMedia==='function')window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',rrApplyMotion);
+    rrApplyMotion();
+    rrNavigate('reader',false);
 
     // Boot App
     document.body.classList.add('guest-mode');
