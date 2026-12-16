@@ -34,7 +34,7 @@ let results=[];
 async function test(name,fn){try{const detail=await fn();results.push({name,result:'PASS',detail:detail||''});}catch(e){results.push({name,result:'FAIL',detail:e.message});}}
 const story={title:'Fixture story',tabLabel:'Fixture',category:'Mystery',thaiSubtitle:'เรื่องจำลอง', paragraphs:['A quiet library contains a secret map.','A friend finds the map in a book.'],vocabList:['quiet','library','secret','map','friend'].map(word=>({word,meaning:'จำลอง',phonetic:'',pos:'noun',explanation:'synthetic'})),quiz:Array.from({length:3},(_,i)=>({question:'Fixture question '+i,options:['A','B','C'],answerIndex:0,explanationThai:'จำลอง'}))};
 const make=async(uid=null)=>{const f=fixture(uid);await pause();assert.equal(f.q.state.authStateReady,true);return f};
-const signed=async()=>{const f=await make();await f.q.linkGoogleAccount();await pause();return f};
+const signed=async()=>{const f=await make();await f.q.linkGoogleAccount();await pause();f.E("rr41Provider").value="gemini";f.E("rr41Model").value="gemini-3.5-flash-lite";f.E("rr41Key").value="fixture-key-only-123";f.E("rr41Consent").checked=true;return f};
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
 const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').length;
 (async()=>{
