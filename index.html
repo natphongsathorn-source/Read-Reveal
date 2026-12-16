@@ -899,6 +899,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:480px){.rr32-history-filters{grid-template-columns:1fr}.rr32-history-row{grid-template-columns:76px minmax(0,1fr);gap:10px}.rr32-history-row .rr-action{grid-column:2;justify-self:start}.rr32-history-row .rr31-cover{height:68px}#articleTabs .rr31-card-cover{height:160px}}
 </style>
 
+  <link rel="stylesheet" href="./assets/editorial.css">
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -986,9 +987,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       <div class="rr22-hero"><div class="rr22-window" aria-hidden="true"></div><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
     <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
       
-      <div class="rr-panel rr31-resume"><div id="rr31ResumeArt" class="rr31-cover" aria-hidden="true"></div><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div>
+      <div class="rr-panel rr31-resume"><div id="rr31ResumeArt" class="rr31-cover" aria-hidden="true"></div><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><div id="rr4RecommendArt" class="rr31-cover" aria-hidden="true"></div><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
     </div>
-      <div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div>
+      <div class="rr4-daily-header"><h3 id="rr4DailyHeading">บทเรียนวันนี้</h3><div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
       <div class="rr-tiles"><div class="rr-tile rr31-word"><p class="rr-muted">คำศัพท์วันนี้ · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
       <div class="rr-tile rr31-sentence"><p class="rr-muted">ประโยควันนี้</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>
       <div class="rr-tiles mt-4"><div class="rr-tile rr31-task"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
@@ -1004,26 +1005,18 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     
     <!-- Article Selector & AI Story Generator Bar -->
     <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>คลังบทอ่าน</h2><p>เลือกบทอ่านจากเรื่องที่มีอยู่และเรื่องที่คุณสร้างเอง</p></div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-        <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-          <span>📚 เลือกเรื่องที่อยากอ่าน</span>
-          <span class="text-xs font-normal text-slate-400">(ระดับ B1–B2 อ่านสนุก เข้าใจง่าย)</span>
-        </h2>
-
-      </div>
-
       <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibraryGenre">แนวเรื่อง<select id="rrLibraryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label><label for="rrLibrarySource">แหล่งที่มา<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
-<div class="rr-panel rr-private" id="rr3LibraryExtra">
+      <!-- Article Cards -->
+      <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
+        <!-- Populated dynamically -->
+      </div>
+    <div class="rr-panel rr-private" id="rr3LibraryExtra">
   <div class="rr3-library-grid"><div id="rr32AdventurePromotion" class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
   <details class="rr31-import"><summary>นำเข้าบทอ่านของฉัน</summary><p class="rr-muted">วางข้อความภาษาอังกฤษหรือเลือกไฟล์ .txt (ไม่เกิน 20,000 ตัวอักษร) เก็บเฉพาะอุปกรณ์นี้</p><label for="rr3ImportTitle">ชื่อบทอ่าน</label><input type="text" id="rr3ImportTitle" maxlength="120" placeholder="ชื่อเรื่อง"><label for="rr3ImportText">ข้อความภาษาอังกฤษ</label><textarea id="rr3ImportText" maxlength="20000" rows="4"></textarea><label for="rr3ImportFile">หรือเลือกไฟล์ .txt</label><input id="rr3ImportFile" type="file" accept=".txt,text/plain"><div class="rr3-controls"><button id="rr3Import" type="button" class="rr-action">เพิ่มเข้าคลังส่วนตัว</button></div><p id="rr3ImportStatus" role="status" class="rr-muted"></p></details></div>
   <div id="rr3ImportList"></div>
 </div>
 
-      <!-- Article Cards -->
-      <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
+</section>
 
     <section id="learningDashboard" data-rr-pages="home progress" class="mb-6 rounded-3xl border border-indigo-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500 dark:text-indigo-300">YOUR LEARNING SNAPSHOT</p><h2 class="text-base font-bold text-slate-900 dark:text-white mt-1">เส้นทางการเรียนรู้ของคุณ</h2></div><div class="text-xs text-slate-500 dark:text-slate-400">🔥 <strong id="learningStreakStat">0</strong> วันต่อเนื่อง</div></div>
@@ -1061,7 +1054,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
         <div class="min-w-0">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rr4-studio-fields grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
           <select id="aiLevelSelect" class="w-full px-3 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -1163,7 +1156,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div id="rr32SceneArt" class="rr-art"></div><div class="rr32-scene-effects" aria-hidden="true"><span class="rr32-effect rr32-effect-a"></span><span class="rr32-effect rr32-effect-b"></span><span class="rr32-effect rr32-effect-c"></span></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
           <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
-          <div class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+          <div id="rr4ReaderHint" class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
             <span><strong>แตะคำศัพท์</strong> เพื่อดูความหมายตามบริบท <span class="rr-guest-only">(ทดลองฟรี 3 คำ)</span></span>
             <div class="flex md:hidden items-center gap-1 shrink-0">
               <button id="mobileFontDec" class="px-2 py-1 bg-white dark:bg-slate-700 rounded-lg font-bold">A-</button>
@@ -4131,6 +4124,7 @@ Return JSON with:
    const match=candidates.filter(x=>String(x.level||'').includes(targetLevel)&&x.id!==currentArticleId);
    rrRecommendation=(match.length?match:candidates.filter(x=>x.id!==currentArticleId))[0]||candidates[0];
    rrEl('rr22Recommend').textContent=rrRecommendation?.title||'ยังไม่มีบทอ่าน';
+   if(rrRecommendation)rr32SetCover(rrEl('rr4RecommendArt'),rrRecommendation,true);else {const cover=rrEl('rr4RecommendArt');cover.textContent='';delete cover.dataset.coverPath;delete cover.dataset.art;}
    if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;rr32SetCover(rrEl('rr31ResumeArt'),saved,true);}}
    rrEl('rr22RecommendWhy').textContent=match.length?(targetLevel!==rrLearningLevel?'แนะนำระดับ '+targetLevel+' เพื่อฝึกพื้นฐานจากผลควิซในสัปดาห์นี้':'ตรงกับระดับ '+rrLearningLevel):own?'บทอ่านที่มีในคลัง · '+(rrRecommendation?.level||''):'เรื่องทดลองอ่านฟรี';
  }
