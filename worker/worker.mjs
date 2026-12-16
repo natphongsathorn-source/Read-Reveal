@@ -88,7 +88,12 @@ async function readBody(request) {
 export function createWorker({ engine = router, verify = verifyFirebaseToken, byok = rr41Byok } = {}) {
   const activeByok = new Set();
   return {
-    async scheduled(event, env, ctx) { ctx.waitUntil(rr41Daily(env, engine, event.scheduledTime)); },
+    async scheduled(event, env) {
+      // Await the job itself: the HTTP-backed dashboard tester can cancel
+      // background waitUntil tasks before generation and KV writes finish.
+      const result = await rr41Daily(env, engine, event.scheduledTime);
+      if (result.enabled && result.published < 2) throw new Error("DAILY_INCOMPLETE");
+    },
     async fetch(request, env) {
       const origin = request.headers.get("Origin");
       const respond = (data, status = 200) => json(data, status, origin);
