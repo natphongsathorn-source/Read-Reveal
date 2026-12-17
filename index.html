@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Read &amp; Reveal — อ่าน ค้นพบ จดจำ</title>
+  <title>Read &amp; Reveal — STAGING</title>
   <link rel="icon" type="image/svg+xml" href="data:,">
   <meta name="theme-color" content="#ffffff">
   <script>
@@ -2715,7 +2715,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
 
     // Validate and copy only the supported Story fields before storage or rendering.
-    function validateGeneratedStory(value) {
+    function validateGeneratedStory(value, { omitUnmatchedVocab = false } = {}) {
       const invalid = () => { throw aiFailure('AI_RESPONSE_INVALID'); };
       const object = item => Boolean(item && typeof item === 'object' && !Array.isArray(item));
       const field = (item, key, max, allowEmpty = false) => {
@@ -2741,14 +2741,21 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       if (paragraphs.join(' ').length > 32000) invalid();
       const words = new Set(paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []);
       const seen = new Set();
-      const vocabList = list(value, 'vocabList', 5, 20).map(item => {
+      const vocabList = list(value, 'vocabList', 5, 20).flatMap(item => {
         const word = field(item, 'word', 64).toLowerCase();
         if (!/^[a-z]+(?:'[a-z]+)?$/.test(word) || ['constructor', 'prototype', '__proto__'].includes(word) ||
-            seen.has(word) || !words.has(word)) invalid();
+            seen.has(word)) invalid();
         seen.add(word);
-        return { word, phonetic: field(item, 'phonetic', 100, true), pos: field(item, 'pos', 80),
+        const entry = { word, phonetic: field(item, 'phonetic', 100, true), pos: field(item, 'pos', 80),
           meaning: field(item, 'meaning', 1000), explanation: field(item, 'explanation', 1500) };
+        if (!words.has(word)) {
+          // A generated story can retain verified words, but never store an absent word.
+          if (!omitUnmatchedVocab) invalid();
+          return [];
+        }
+        return [entry];
       });
+      if (vocabList.length < 5) invalid();
       const quiz = list(value, 'quiz', 3, 3).map(item => {
         const question = field(item, 'question', 500);
         const options = list(item, 'options', 3, 3).map(option => string(option, 500));
@@ -3780,7 +3787,7 @@ Return JSON with:
           "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
           "Write a complete story with a coherent plot and satisfying ending.",
           "Return one JSON object in this order: title, paragraphs (array of strings), tabLabel, category, thaiSubtitle, vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
-          "Vocabulary must appear in the story and match CEFR " + level + "."
+          "Every vocabulary word must be a single English word occurring verbatim in the paragraphs (case-insensitive, same inflected spelling). Use no multi-word phrases, hyphenated terms, synonyms or dictionary lemmas absent from the story. Check each word against the story. Match CEFR " + level + "."
         ].join("\n");
         const storySchema = {
           type: "OBJECT",
@@ -3836,7 +3843,7 @@ Return JSON with:
         if(job.cancelled)throw aiFailure('AI_CANCELLED');
         job.phase='checking';
         setAiGenerationState('checking', 'กำลังตรวจสอบเนื้อหา', 'ได้รับร่าง Story แล้ว ระบบกำลังตรวจสอบย่อหน้า คำศัพท์ และแบบทดสอบก่อนบันทึก');
-        const generated = validateGeneratedStory(rawGenerated);
+        const generated = validateGeneratedStory(rawGenerated, { omitUnmatchedVocab: true });
         rrShowStreamPreview(generated.title,generated.paragraphs,true);
         const vocabDict = Object.fromEntries(generated.vocabList.map(({word, ...entry}) => [word, entry]));
         const generatedWordSet = new Set((generated.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []));
@@ -5042,7 +5049,7 @@ Return JSON with:
     function rr3OfflineHTML(article){
       const words=new Set(article.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]);
       const glossary=Object.entries(article.vocab||{}).filter(([word,v])=>words.has(word)&&v&&typeof v.meaning==='string').slice(0,40).map(([word,v])=>'<details><summary>'+escapeHtml(word)+'</summary><p lang="th">'+escapeHtml(v.meaning)+'</p></details>').join('');
-      return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+escapeHtml(article.title)+'</title><style>body{max-width:740px;margin:32px auto;padding:0 20px;background:#f5f2e9;color:#293a37;font:18px/1.85 Georgia,serif}h1{line-height:1.25}details{border-bottom:1px solid #b9c8bf;padding:8px}small{font:13px system-ui}summary{cursor:pointer}@media(prefers-color-scheme:dark){body{background:#182421;color:#e8eee9}}</style></head><body><small>Read &amp; Reveal · Offline reading copy</small><h1>'+escapeHtml(article.title)+'</h1><small>'+escapeHtml(article.level)+'</small>'+article.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+(glossary?'<h2>Vocabulary / คลังคำศัพท์ในเรื่อง</h2>'+glossary:'')+'<p lang="th"><small>สำเนาอ่านออฟไลน์ · ไม่มีการแปล AI หรือซิงค์ข้อมูล</small></p><div role="status" style="position:fixed;bottom:8px;left:8px;padding:5px 10px;border-radius:6px;background:#7c2d12;color:#fff;font:600 11px sans-serif;z-index:2147483647;pointer-events:none">STAGING — ข้อมูลจำลองเท่านั้น</div></body></html>';
+      return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+escapeHtml(article.title)+'</title><style>body{max-width:740px;margin:32px auto;padding:0 20px;background:#f5f2e9;color:#293a37;font:18px/1.85 Georgia,serif}h1{line-height:1.25}details{border-bottom:1px solid #b9c8bf;padding:8px}small{font:13px system-ui}summary{cursor:pointer}@media(prefers-color-scheme:dark){body{background:#182421;color:#e8eee9}}</style></head><body><small>Read &amp; Reveal · Offline reading copy</small><h1>'+escapeHtml(article.title)+'</h1><small>'+escapeHtml(article.level)+'</small>'+article.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+(glossary?'<h2>Vocabulary / คลังคำศัพท์ในเรื่อง</h2>'+glossary:'')+'<p lang="th"><small>สำเนาอ่านออฟไลน์ · ไม่มีการแปล AI หรือซิงค์ข้อมูล</small></p></body></html>';
     }
     function rr3Download(text,type,name){
       const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -5132,5 +5139,5 @@ Return JSON with:
     initCloudStorage();
     if(typeof window.requestAnimationFrame==='function')rr41LoadDaily();
   </script>
-</body>
+<div role="status" style="position:fixed;bottom:8px;left:8px;padding:5px 10px;border-radius:6px;background:#7c2d12;color:#fff;font:600 11px sans-serif;z-index:2147483647;pointer-events:none">STAGING — ข้อมูลจำลองเท่านั้น</div></body>
 </html>
