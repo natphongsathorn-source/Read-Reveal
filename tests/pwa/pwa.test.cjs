@@ -5,15 +5,17 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'../..');
 const swSource=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-function swHarness(scope){
+const publicHTML=fs.readFileSync(path.join(root,'assets/pwa/offline/index.html'),'utf8');
+function swHarness(scope,serverResponse=null){
   let handlers={},added=[],deleted=[],claims=0,networkRequests=[],offline=false;
-  const cached=new Response('public offline');
-  const cache={addAll:async reqs=>added.push(...reqs),match:async url=>url===new URL('offline.html',scope).href?cached.clone():null};
+  const offlineURL=new URL('assets/pwa/offline/',scope).href;
+  let cached=null;
+  const cache={put:async(url,response)=>{added.push(url);cached=response.clone()},match:async url=>url===offlineURL&&cached?cached.clone():null};
   const prefix='rr-pwa-public-'+encodeURIComponent(scope)+'-';
-  const all=[prefix+'v0',prefix+'v1','unrelated-app','rr-pwa-public-'+encodeURIComponent('https://example.test/other/')+'-v0'];
+  const all=[prefix+'v0',prefix+'v1',prefix+'v2','unrelated-app','rr-pwa-public-'+encodeURIComponent('https://example.test/other/')+'-v0'];
   const self={registration:{scope},clients:{claim:async()=>{claims++}},addEventListener:(event,fn)=>{handlers[event]=fn}};
-  const caches={open:async name=>{assert.equal(name,prefix+'v1');return cache},keys:async()=>all,delete:async name=>deleted.push(name)};
-  vm.runInNewContext(swSource,{self,caches,URL,Request,Response,fetch:async request=>{networkRequests.push(request);if(offline)throw Error('offline');return new Response('network app')}});
+  const caches={open:async name=>{assert.equal(name,prefix+'v2');return cache},keys:async()=>all,delete:async name=>deleted.push(name)};
+  vm.runInNewContext(swSource,{self,caches,URL,Request,Response,fetch:async request=>{networkRequests.push(request);if(offline)throw Error('offline');if(request.url===offlineURL){const response=serverResponse?serverResponse(offlineURL):new Response(publicHTML,{headers:{'Content-Type':'text/html; charset=utf-8'}});if(!response.url)Object.defineProperty(response,'url',{value:offlineURL});return response;}return new Response('network app')}});
   const lifecycle=async name=>{let p;handlers[name]({waitUntil:x=>{p=x}});await p;};
   function request(url,opts={}){let p;const req={url,method:'GET',mode:'navigate',headers:new Headers(),...opts};handlers.fetch({request:req,respondWith:x=>{p=x}});return p;}
   return {lifecycle,request,added,deleted,networkRequests,setOffline:v=>offline=v,claims:()=>claims,prefix};
@@ -21,14 +23,14 @@ function swHarness(scope){
 for(const scope of ['https://example.test/','https://example.test/Read-Reveal/']){
  test('public-only install and scoped cache cleanup '+scope,async()=>{
   const h=swHarness(scope);await h.lifecycle('install');
-  assert.equal(h.added.length,1);assert.equal(h.added[0].url,new URL('offline.html',scope).href);
-  assert.equal(h.added[0].credentials,'omit');assert.equal(h.added[0].redirect,'error');
-  await h.lifecycle('activate');assert.deepEqual(h.deleted,[h.prefix+'v0']);assert.equal(h.claims(),1);
+  assert.equal(h.added.length,1);assert.equal(h.added[0],new URL('assets/pwa/offline/',scope).href);
+  assert.equal(h.networkRequests[0].credentials,'omit');assert.equal(h.networkRequests[0].redirect,'error');
+  await h.lifecycle('activate');assert.deepEqual(h.deleted,[h.prefix+'v0',h.prefix+'v1']);assert.equal(h.claims(),1);
  });
  test('network-first clean launch and cached offline reading '+scope,async()=>{
   const h=swHarness(scope);assert.equal(await (await h.request(scope)).text(),'network app');
-  h.setOffline(true);assert.equal(await (await h.request(new URL('index.html',scope).href)).text(),'public offline');
-  assert.equal(await (await h.request(scope)).text(),'public offline');assert.equal(h.added.length,0);
+  await h.lifecycle('install');h.setOffline(true);assert.match(await (await h.request(new URL('index.html',scope).href)).text(),/The Quiet Corner/);
+  const body=await (await h.request(scope)).text();assert.ok(body.includes('href="'+scope+'"'));assert.equal(h.added.length,1);
  });
  test('never intercept auth callback, API, private resource, POST or other origin '+scope,()=>{
   const h=swHarness(scope);
@@ -39,6 +41,20 @@ for(const scope of ['https://example.test/','https://example.test/Read-Reveal/']
   assert.equal(h.networkRequests.length,0);assert.equal(h.added.length,0);
  });
 }
+test('wrong SPA HTML, missing file, wrong MIME or redirected response fails closed',async()=>{
+ const scope='https://example.test/';
+ for(const makeResponse of [
+  ()=>new Response('<html>Main app</html>',{headers:{'Content-Type':'text/html'}}),
+  ()=>new Response('missing',{status:404}),
+  ()=>new Response(publicHTML,{headers:{'Content-Type':'application/javascript'}}),
+  ()=>{const r=new Response(publicHTML,{headers:{'Content-Type':'text/html'}});Object.defineProperty(r,'url',{value:'https://example.test/'});return r},
+  ()=>new Response(publicHTML+'<script>bad</script>',{headers:{'Content-Type':'text/html'}})
+ ]){
+  const h=swHarness(scope,makeResponse);
+  await assert.rejects(h.lifecycle('install'));assert.equal(h.added.length,0);
+  h.setOffline(true);assert.equal((await h.request(scope)).status,503);
+ }
+});
 test('manifest scope identity and icon dimensions',()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
  assert.equal(manifest.scope,'./');assert.equal(manifest.id,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.display,'standalone');
@@ -47,8 +63,8 @@ test('manifest scope identity and icon dimensions',()=>{
  const apple=fs.readFileSync(path.join(root,'assets/pwa/apple-touch-icon.png'));assert.equal(apple.readUInt32BE(16),180);assert.equal(apple.readUInt32BE(20),180);
 });
 test('offline page is independent and has no active scripts or external assets',()=>{
- const html=fs.readFileSync(path.join(root,'offline.html'),'utf8');
- assert.doesNotMatch(html,/<script\b|<img\b|https?:\/\//i);assert.match(html,/default-src 'none'/);assert.match(html,/The Quiet Corner/);assert.match(html,/href="\.\/"/);
+ const html=fs.readFileSync(path.join(root,'assets/pwa/offline/index.html'),'utf8');
+ assert.doesNotMatch(html,/<script\b|<img\b|https?:\/\//i);assert.match(html,/default-src 'none'/);assert.match(html,/The Quiet Corner/);assert.match(html,/href="\.\.\/\.\.\/\.\.\/"/);assert.match(html,/rr-offline-public/);
 });
 function uiHarness(standalone=false){
  const makeEl=()=>({hidden:false,open:false,disabled:false,attrs:{},dataset:{},handlers:{},textContent:'',

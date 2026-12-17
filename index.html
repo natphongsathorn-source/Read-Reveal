@@ -2,13 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Read &amp; Reveal — อ่าน ค้นพบ จดจำ</title>
-  <link rel="icon" type="image/png" href="./assets/pwa/icon-192.png">
-  <link rel="apple-touch-icon" href="./assets/pwa/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Read &amp; Reveal">
+  <link rel="icon" type="image/svg+xml" href="data:,">
   <meta name="theme-color" content="#ffffff">
   <script>
     (() => {
@@ -878,9 +874,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <link rel="stylesheet" href="./assets/minimal.css">
   <link rel="stylesheet" href="./assets/motion.css">
   <link rel="stylesheet" href="./assets/story-stream.css">
-  <link rel="stylesheet" href="./assets/pwa.css">
   <script defer src="./assets/motion.js"></script>
-  <script defer src="./assets/pwa.js"></script>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -939,8 +933,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     <p>เพิ่มเติม</p>
     <button type="button" id="sideSettings">ตั้งค่าการอ่าน</button>
 
-    <button type="button" id="rrInstallMenu" hidden>ติดตั้งแอป</button>
-
         <!-- Welcome guide: available to guests and signed-in learners -->
         <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน" aria-label="คู่มือ">
           <span id="rrGuideLabel">คู่มือ</span>
@@ -948,23 +940,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 
     <button type="button" id="sideCollapse" aria-controls="rrNavigation">พับเมนู</button>
   </nav>
-
-  <nav id="rrMobileTabBar" aria-label="เมนูแอป">
-    <button type="button" data-route="home" aria-current="false">หน้าหลัก</button>
-    <button type="button" data-route="reader" aria-current="page">อ่าน</button>
-    <button type="button" data-route="library" aria-current="false">คลังเรื่อง</button>
-    <button type="button" data-route="studio" aria-current="false">สร้างเรื่อง</button>
-    <button type="button" data-route="vocabulary" aria-current="false">คำศัพท์</button>
-    <button type="button" data-route="progress" aria-current="false">สถิติ</button>
-  </nav>
-  <dialog id="rrInstallDialog" aria-labelledby="rrInstallTitle">
-    <div class="rr-install-heading"><img src="./assets/pwa/icon-192.png" alt="" width="56" height="56"><div><h2 id="rrInstallTitle">ติดตั้ง Read &amp; Reveal</h2><p>เปิดอ่านจากไอคอนบนหน้าจอของคุณ</p></div></div>
-    <p id="rrInstallHint"></p>
-    <p>ถ้าเปิดจากแอปแชท ให้เปิดลิงก์ใน Safari หรือ Chrome ก่อน</p>
-    <button type="button" id="rrInstallNative" hidden>ติดตั้งแอป</button>
-    <p id="rrInstallStatus" role="status" aria-live="polite"></p>
-    <button type="button" id="rrInstallClose" autofocus>ปิด</button>
-  </dialog>
 
   <!-- Main Content -->
   <a id="rrSkipContent" href="#rrMain">ข้ามไปยังเนื้อหา</a>
@@ -982,7 +957,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted"><span class="rr-guest-only">บทอ่านทดลอง</span><span class="rr-private">อ่านต่อจากครั้งล่าสุด</span></div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend rr-private"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
     </div>
       <section id="rr41DailyPanel" class="rr-panel" hidden aria-labelledby="rr41DailyTitle"><h3 id="rr41DailyTitle">เรื่องใหม่ประจำวัน</h3><p id="rr41DailyStatus" class="rr-muted" role="status">กำลังตรวจสอบเรื่องใหม่…</p><div id="rr41DailyList"></div></section>
-      <button type="button" class="rr-action secondary" id="rrInstallHome" hidden>ติดตั้งแอปบนอุปกรณ์</button>
       <div class="rr4-daily-header"><h3 id="rr4DailyHeading">บทเรียนวันนี้</h3><div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div></div>
       <div class="rr-tiles"><div class="rr-tile rr31-word"><p class="rr-muted">คำศัพท์วันนี้ · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
       <div class="rr-tile rr31-sentence"><p class="rr-muted">ประโยควันนี้</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>

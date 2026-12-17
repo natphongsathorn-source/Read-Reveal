@@ -81,12 +81,12 @@ with sync_playwright() as p:
    assert 'ยังไม่ได้ติดตั้ง' in page.locator('#rrInstallStatus').inner_text()
    page.locator('#rrInstallClose').click()
   cache_urls=page.evaluate("async()=>{let keys=await caches.keys();return (await Promise.all(keys.filter(k=>k.startsWith('rr-pwa-public-')).map(async k=>(await (await caches.open(k)).keys()).map(r=>r.url)))).flat()}")
-  assert cache_urls==[base+'offline.html'],cache_urls
+  assert cache_urls==[base+'assets/pwa/offline/'],cache_urls
   c.set_offline(True);page.goto(base,wait_until='domcontentloaded')
   assert 'ไม่ได้เชื่อมต่ออินเทอร์เน็ต' in page.locator('h1').inner_text()
   assert page.get_by_text('The Quiet Corner').is_visible()
   assert page.locator('details').count()==5
-  c.set_offline(False);page.locator('a[href="./"]').click()
+  c.set_offline(False);page.locator(f'a[href="{base}"]').click()
   page.wait_for_function("document.querySelector('#articleTitle')?.textContent.trim().length>0")
   assert not errors,errors
   print(f'PASS PWA {width}px standalone={standalone} scope={base.replace(origin,"")}: install UI, tabs, auth fixture, scope, service worker public cache, offline sample and online recovery')
