@@ -231,3 +231,5 @@ body.guest-mode #rrMain #rrHome.rr31-home-path{grid-template-columns:minmax(0,1f
  #rrMain .f-preview{grid-template-columns:minmax(0,1fr)}
  #rrMain :is(#fFlash,.f-log){min-height:160px;padding:16px}
 }
+/* Each word is an inline-block. Only its paragraph should be indented. */
+#rrMain #readerCard #articleContent .word-token{text-indent:0}
