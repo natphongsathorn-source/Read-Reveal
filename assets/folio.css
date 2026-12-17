@@ -202,3 +202,32 @@ body #rrFooter{color:var(--rr4-muted);border-top:1px solid var(--rr4-border);fon
 }
 @media(prefers-reduced-motion:reduce){header.sticky #rrNavigation button[data-page],.f-leaf #startUsingReadRevealBtn span,#rrMain #articleTabs button{transition:none}}
 @media(prefers-reduced-transparency:reduce){html body header.sticky{background:var(--rr4-white)!important;backdrop-filter:none!important}}
+/* Guest pages demonstrate a single real action before sign-in. */
+body.guest-mode #rrMain #rrHome .rr31-recommend{display:none!important}
+body.guest-mode #rrMain #rrHome.rr31-home-path{grid-template-columns:minmax(0,1fr)!important}
+#rrMain .f-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,48px)}
+#rrMain .f-preview h3,#rrMain .f-specimen{font:500 clamp(24px,2.5vw,36px)/1.3 var(--rr4-head);letter-spacing:-.025em;margin:12px 0}
+#rrMain .f-preview p:not(.f-specimen){font-size:15px;color:var(--rr4-muted)}
+#rrMain .rr-guest-only.rr-panel .rr-action{margin-top:18px}
+#rrMain :is(#fFlash,.f-log){display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;border-radius:9px;border:1px solid var(--rr4-border);background:var(--wash);color:var(--tint);min-height:210px;text-align:center}
+#rrMain #fFace,#rrMain #fCount{font:500 clamp(32px,3.6vw,54px)/1.25 var(--rr4-head)}
+#rrMain #fFlash{box-shadow:0 4px var(--rr4-white),0 5px var(--rr4-border)}
+#rrMain #fFlash[aria-pressed=true]{background:var(--tint);color:var(--wash)}
+#rrMain #fTrial{max-width:100%;height:10px}
+#rrMain #fLogLogin{min-height:44px;font-weight:600}
+#rrMain .f-ideas{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#rrMain .f-ideas button{padding:8px 13px;min-height:44px;border-radius:24px;border:1px solid var(--rr4-border);font-size:14px}
+#rrMain .f-ideas button[aria-pressed=true]{background:var(--tint);color:var(--wash)}
+#rrMain #fPitch{font-size:clamp(22px,2.2vw,30px);font-style:italic;text-wrap:balance}
+#rrMain #readerCard #articleContent p{text-align:start!important;word-spacing:normal!important}
+#rrMain #readerCard:not([data-rr3-highlight=on]) #articleContent .word-token[data-rr3-current=true]:not(.active-word):not(:hover){background-color:transparent}
+#rrMain #readerCard[data-paper=auto] #articleContent.highlight-mode .key-vocab:not(.active-word),#rrMain #readerCard[data-paper=auto].highlight-mode #articleContent .key-vocab:not(.active-word),body.highlight-mode #rrMain #readerCard[data-paper=auto] #articleContent .key-vocab:not(.active-word){color:var(--rr4-green)!important;background:linear-gradient(transparent 73%,var(--rr31-read-bg) 73%)!important;border-bottom-color:var(--rr4-green)!important}
+#rrMain #rrReaderMeta{justify-content:center}
+#rrMain #wordInspectorCard>div:first-child>span{color:var(--rr4-gold)!important}
+#rrMain #readerCard .f-rule{margin-block:-6px 8px}
+.f-sample>div{text-wrap:balance}
+#welcomeGuideOverlay #startUsingReadRevealBtn:focus-visible{outline:2px solid var(--rr4-gold)!important;outline-offset:3px}
+@media(max-width:720px){
+ #rrMain .f-preview{grid-template-columns:minmax(0,1fr)}
+ #rrMain :is(#fFlash,.f-log){min-height:160px;padding:16px}
+}
