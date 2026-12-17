@@ -40,6 +40,19 @@ const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').leng
 (async()=>{
  await test('R01 welcome first/dismiss/revisit logic',async()=>{const f=await make();assert(!f.E('welcomeGuideOverlay').classList.contains('hidden'));f.q.closeWelcomeGuide();assert(f.E('welcomeGuideOverlay').classList.contains('hidden'));assert.equal(f.q.shouldShowWelcomeGuide(),false)});
  await test('R01 storage unavailable remains usable',async()=>{const f=await make();f.blockStorage(true);f.q.closeWelcomeGuide();assert.equal(f.q.shouldShowWelcomeGuide(),true);assert(f.E('articleContent').children.length>0)});
+ await test('Folio sample and flashcard do not consume guest words or AI quota',async()=>{
+   const f=await make();
+   f.E('folioExample').click();assert.match(f.E('folioAnswer').textContent,/เล็กน้อย/);
+   f.E('fFlash').click();assert.equal(f.E('fFace').textContent,'ประภาคาร');
+   f.E('fFlash').click();assert.equal(f.E('fFace').textContent,'lighthouse');
+   assert.equal(f.E('fTrial').value,0);assert.equal(f.requests.length,0);
+ });
+ await test('Folio studio hands the selected example to the editor without generating',async()=>{
+   const f=await make();f.q.closeWelcomeGuide();f.E('rrNavStudio').click();
+   f.E('fIdea2').click();await f.E('fStudioLogin').click();await pause();
+   assert.match(f.E('aiCustomPrompt').value,/last train/);assert.equal(f.requests.length,0);
+   f.switchAuth('B');await pause();assert.equal(f.E('aiCustomPrompt').value,'');
+ });
  await test('R02 three unique + repeat + blocked fourth',async()=>{const f=await make();let w=['remote','eerily','deserted','steep'];for(let word of [w[0],w[0],w[1],w[2]])assert(f.q.canGuestInspectWord(word));assert.equal(f.q.readGuestWordTrialWords().length,3);assert.equal(f.q.canGuestInspectWord(w[3]),false);assert(!f.E('guestSignupOverlay').classList.contains('hidden'))});
  await test('R03 mock login/signout account state',async()=>{const f=await signed();assert.equal(f.q.state.currentUser.uid,'A');assert.equal(f.E('accountUserName').textContent,'Fixture A');await f.q.logoutGoogleAccount();assert.equal(f.q.state.currentUser,null);assert(f.document.body.classList.contains('guest-mode'))});
  await test('R05 initial reader, local translation, quiz count',async()=>{const f=await make();assert(f.E('articleContent').children.length>=2);assert.equal(f.E('quizContainer').children.length,3);const word=f.E('articleContent').children.flatMap(e=>e.children).find(e=>e.dataset.word?.toLowerCase()==='remote');assert(word);await f.q.handleWordClick(word,'remote',word.dataset.sentence,f.q.first);assert(f.E('inspectedMeaning').textContent.length>0);assert.equal(f.requests.length,0)});
