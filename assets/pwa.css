@@ -1,0 +1,44 @@
+/* Mobile Edition — only the installed, narrow app receives bottom tabs.
+   Keep the existing sidebar/document navigation as the source of route behavior. */
+#rrMobileTabBar{display:none}
+html body #rrNavigation #rrInstallMenu[hidden],#rrMain #rrInstallHome[hidden],#rrInstallDialog[hidden]{display:none!important}
+html body #rrNavigation #rrInstallMenu::before{mask:var(--rr-motion-book) center/contain no-repeat}
+#rrInstallHome{margin-top:12px;min-height:44px}
+#rrInstallDialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px!important;padding:24px;width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto}
+#rrInstallDialog::backdrop{background:#1018289e}
+#rrInstallDialog .rr-install-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#rrInstallDialog img{width:56px;height:56px;border-radius:13px!important}
+#rrInstallDialog h2{font-size:20px;font-weight:700;line-height:1.2;margin:0}
+#rrInstallDialog p{font-size:14px;line-height:1.6;margin:8px 0;color:var(--muted)}
+#rrInstallDialog ol{list-style:decimal;padding-left:1.5rem;line-height:1.65;font-size:14px}
+#rrInstallDialog li{margin:.65rem 0}
+#rrInstallDialog button{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px!important;width:100%;padding:10px;font-weight:650;margin-top:12px}
+#rrInstallDialog #rrInstallNative{background:var(--blue);color:var(--rr4-green-on);border-color:var(--blue)}
+#rrInstallDialog #rrInstallNative[hidden]{display:none!important}
+#rrMobileTabBar button[data-route=home]{--rr-tab-icon:var(--rr-motion-home)}
+#rrMobileTabBar button[data-route=reader]{--rr-tab-icon:var(--rr-motion-book)}
+#rrMobileTabBar button[data-route=library]{--rr-tab-icon:var(--rr-motion-library)}
+#rrMobileTabBar button[data-route=studio]{--rr-tab-icon:var(--rr-motion-sparkles)}
+#rrMobileTabBar button[data-route=vocabulary]{--rr-tab-icon:var(--rr-motion-words)}
+#rrMobileTabBar button[data-route=progress]{--rr-tab-icon:var(--rr-motion-progress)}
+@media(max-width:900px){
+  html body[data-rr-display="standalone"]:not(.rr-focus):not([data-menu="open"]) #rrMobileTabBar{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;
+    position:fixed;z-index:28;inset:auto 0 0;margin:0;min-width:0;
+    padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    background:var(--surface)!important;border-top:1px solid var(--line);color:var(--ink);
+  }
+  html body[data-rr-display="standalone"]:not(.rr-focus){padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+  html body[data-rr-display="standalone"] header.sticky{padding-top:env(safe-area-inset-top)}
+  html body[data-rr-display="standalone"] #rrMobileTabBar button{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;min-width:0;
+    background:transparent!important;border:0;color:var(--muted);border-radius:9px!important;gap:4px;
+    font:600 10px/1.2 var(--rr4-ui);padding:3px 1px;word-break:normal;overflow-wrap:normal;text-align:center
+  }
+  #rrMobileTabBar button::before{content:"";display:block;width:21px;height:21px;background:currentColor;mask:var(--rr-tab-icon) center/contain no-repeat}
+  html body[data-rr-display="standalone"] #rrMobileTabBar button[aria-current="page"]{color:var(--blue);background:var(--selected)!important}
+  #rrMobileTabBar button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+  html body[data-rr-display="standalone"] #rrMobileTabBar button[data-working="true"]::after{content:"";position:absolute;top:5px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+  #rrMobileTabBar button{position:relative}
+}
+@media(max-width:360px){html body[data-rr-display="standalone"] #rrMobileTabBar button{font-size:9px}}

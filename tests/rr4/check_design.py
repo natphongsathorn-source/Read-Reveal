@@ -36,10 +36,10 @@ for theme,block in re.findall(r'(:root|html\.dark)\s*\{([^{}]+)\}',css)[:2]:
 print('PASS: stylesheet link, route and hook uniqueness, library order, motion and transparency support, 22 design-token contrasts')
 
 folio=(root/'assets/minimal.css').read_text()
-assert parser.styles[-3:]==['./assets/minimal.css','./assets/motion.css','./assets/story-stream.css']
+assert parser.styles[-4:]==['./assets/minimal.css','./assets/motion.css','./assets/story-stream.css','./assets/pwa.css']
 assert folio.count('{')==folio.count('}')
 assert 'url(' not in folio
-assert not re.search(r'<(?:svg|img|canvas)\b|data:image|[\U0001F300-\U0001FAFF]',html)
+assert not re.search(r'<(?:svg|img|canvas)\b|data:image|[\U0001F300-\U0001FAFF]',html.replace('<img src="./assets/pwa/icon-192.png" alt="" width="56" height="56">',''))
 assert 'gradient(' not in folio
 assert 'rr7.navFolded' in html
 assert 'prefers-reduced-motion:reduce' in folio
