@@ -625,11 +625,11 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 #rrWorkspace[data-part=night] .rr22-hero{background:linear-gradient(120deg,#142b46,#424c75);color:#fff}
 #rrWorkspace .rr22-hero .rr-muted{color:inherit;opacity:.85}
 .rr22-hero-copy{position:relative;z-index:1;min-width:0}
-.rr22-window{position:absolute;right:0;top:0;bottom:0;width:42%;overflow:hidden;opacity:.82;background:linear-gradient(90deg,transparent,#ffffff35),url('assets/story-warm.webp') center/cover;mask-image:linear-gradient(90deg,transparent,#000 38%);pointer-events:none}
-#rrWorkspace[data-part=morning] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-morning.webp)}
-#rrWorkspace[data-part=afternoon] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-afternoon.webp)}
-#rrWorkspace[data-part=evening] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-evening.webp)}
-#rrWorkspace[data-part=night] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),url(assets/home-night.webp)}
+.rr22-window{position:absolute;right:0;top:0;bottom:0;width:42%;overflow:hidden;opacity:.82;background:linear-gradient(90deg,transparent,#ffffff35),none center/cover;mask-image:linear-gradient(90deg,transparent,#000 38%);pointer-events:none}
+#rrWorkspace[data-part=morning] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),none}
+#rrWorkspace[data-part=afternoon] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),none}
+#rrWorkspace[data-part=evening] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),none}
+#rrWorkspace[data-part=night] .rr22-window{background-image:linear-gradient(90deg,transparent,#ffffff15),none}
 .rr22-window:before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:#fff4b6;right:27%;top:15%;box-shadow:0 0 34px #ffedac;animation:rr-breathe 7s infinite alternate}
 [data-part=night] .rr22-window:before{background:#c9e2ff;box-shadow:0 0 30px #a9c5ef}
 .rr22-window:after{content:"";position:absolute;inset:20% 0 0;background:radial-gradient(ellipse at 20% 38%,#fff8 0 8%,transparent 10%),radial-gradient(ellipse at 68% 53%,#fff5 0 12%,transparent 14%);animation:rr-drift 10s infinite alternate}
@@ -649,16 +649,16 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 #rrScene{height:clamp(150px,28vw,260px);background:linear-gradient(120deg,#244652,#5f817a)}
 #rrScene .rr-art{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;animation:rr-art-breathe 18s ease-in-out infinite alternate;transform-origin:center}
 @keyframes rr-art-breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
-#rrScene[data-art=lighthouse] .rr-art{background-image:url('assets/story-lighthouse.webp')}
-#rrScene[data-art=town] .rr-art{background-image:url('assets/story-town.webp')}
-#rrScene[data-art=manuscript] .rr-art{background-image:url('assets/story-manuscript.webp')}
-#rrScene[data-art=cat] .rr-art{background-image:url('assets/story-cat.webp')}
-#rrScene[data-art=ship] .rr-art{background-image:url('assets/story-ship.webp')}
-#rrScene[data-art=ocean] .rr-art{background-image:url('assets/story-ocean.webp')}
-#rrScene[data-art=plane] .rr-art{background-image:url('assets/story-plane.webp')}
-#rrScene[data-art=warm] .rr-art{background-image:url('assets/story-warm.webp')}
-#rrScene[data-art=city] .rr-art{background-image:url('assets/story-city.webp')}
-#rrScene[data-art=sea] .rr-art{background-image:url('assets/story-lighthouse.webp')}
+#rrScene[data-art=lighthouse] .rr-art{background-image:none}
+#rrScene[data-art=town] .rr-art{background-image:none}
+#rrScene[data-art=manuscript] .rr-art{background-image:none}
+#rrScene[data-art=cat] .rr-art{background-image:none}
+#rrScene[data-art=ship] .rr-art{background-image:none}
+#rrScene[data-art=ocean] .rr-art{background-image:none}
+#rrScene[data-art=plane] .rr-art{background-image:none}
+#rrScene[data-art=warm] .rr-art{background-image:none}
+#rrScene[data-art=city] .rr-art{background-image:none}
+#rrScene[data-art=sea] .rr-art{background-image:none}
 #rrScene[data-art=generic] .rr-art{background-image:none;background:linear-gradient(120deg,#233c49,#6b8b83)}
 #rrScene[data-art=generic] .rr-art:after{content:"";position:absolute;left:35%;right:35%;top:26%;bottom:22%;border-radius:10px 36px 36px 10px;background:linear-gradient(90deg,#e6dbc4 48%,#a9a58f 49% 51%,#e6dbc4 52%);box-shadow:0 12px 24px #13292b88;transform:rotate(-5deg)}
 #rrScene[data-motion=off] .rr-art,#rrWorkspace[data-motion=off] .rr22-window:before,#rrWorkspace[data-motion=off] .rr22-window:after,body:not([data-rr-page=home]) .rr22-window:before,body:not([data-rr-page=home]) .rr22-window:after{animation-play-state:paused!important}
@@ -702,7 +702,7 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 .rr3-item{border:1px solid var(--rr-line);border-radius:13px;padding:12px;overflow-wrap:anywhere}
 .rr3-item p{white-space:pre-wrap;font-size:.88rem}
 #rr3AdventurePanel{border-top:1px solid var(--rr-line);padding-top:16px;margin-top:14px}
-#rrScene[data-art=station] .rr-art{background-image:url('assets/story-station.webp')}
+#rrScene[data-art=station] .rr-art{background-image:none}
 [hidden]{display:none!important}
 @media(max-width:680px){.rr3-library-grid{grid-template-columns:1fr}.rr3-tools{padding:12px}.rr3-controls{gap:6px}.rr3-controls button{flex:1 1 auto}.rr3-legend{gap:8px}}
 </style>
@@ -728,17 +728,17 @@ body:not([data-rr-page=reader]) #rrHeaderFont,body:not([data-rr-page=reader]) #t
 #rrHome .rr-action{margin:3px 3px 3px 0}
 .rr31-cover{display:block;background:linear-gradient(135deg,#28484e,#6f9490);background-size:cover;background-position:center;overflow:hidden;border-radius:12px}
 #rr31ResumeArt{width:clamp(75px,11vw,125px);aspect-ratio:3/4;flex-shrink:0}
-.rr31-cover[data-art=lighthouse],.rr31-cover[data-art=sea]{background-image:url('assets/story-lighthouse.webp')}
-.rr31-cover[data-art=town]{background-image:url('assets/story-town.webp')}
-.rr31-cover[data-art=manuscript]{background-image:url('assets/story-manuscript.webp')}
-.rr31-cover[data-art=cat]{background-image:url('assets/story-cat.webp')}
-.rr31-cover[data-art=ship]{background-image:url('assets/story-ship.webp')}
-.rr31-cover[data-art=ocean]{background-image:url('assets/story-ocean.webp')}
-.rr31-cover[data-art=plane]{background-image:url('assets/story-plane.webp')}
-.rr31-cover[data-art=city]{background-image:url('assets/story-city.webp')}
-.rr31-cover[data-art=warm]{background-image:url('assets/story-warm.webp')}
+.rr31-cover[data-art=lighthouse],.rr31-cover[data-art=sea]{background-image:none}
+.rr31-cover[data-art=town]{background-image:none}
+.rr31-cover[data-art=manuscript]{background-image:none}
+.rr31-cover[data-art=cat]{background-image:none}
+.rr31-cover[data-art=ship]{background-image:none}
+.rr31-cover[data-art=ocean]{background-image:none}
+.rr31-cover[data-art=plane]{background-image:none}
+.rr31-cover[data-art=city]{background-image:none}
+.rr31-cover[data-art=warm]{background-image:none}
 .rr31-cover[data-art=generic]{position:relative}.rr31-cover[data-art=generic]:after{content:"";position:absolute;inset:28% 35%;background:#e9e0cc;mask:var(--rr-i-reader) center/contain no-repeat;-webkit-mask:var(--rr-i-reader) center/contain no-repeat}
-.rr31-cover[data-art=station]{background-image:url('assets/story-station.webp')}
+.rr31-cover[data-art=station]{background-image:none}
 #rrWorkspace .rr-tile{padding:clamp(14px,2vw,22px);border:1px solid var(--rr-line);border-radius:18px}
 #rrWorkspace .rr31-word{background:var(--rr31-word-bg);color:var(--rr31-word)}
 #rrWorkspace .rr31-sentence{background:var(--rr31-listen-bg);color:var(--rr31-listen)}
@@ -901,6 +901,40 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   <link rel="stylesheet" href="./assets/editorial.css">
   <link rel="stylesheet" href="./assets/rr41.css">
+  <style>
+    #rr5Advanced[hidden],#rr5Alternative[hidden],#readerCard .rr5-bar[hidden],#rr5Return[hidden],#articleContent p[hidden]{display:none!important}
+    #rrWorkspace .rr22-hero{min-height:0!important;padding:clamp(20px,4vw,46px)!important;background:transparent!important;grid-template-columns:1fr!important;color:inherit!important}
+    #rrWorkspace .rr22-hero::after,#rrWorkspace .rr22-hero::before{display:none!important}
+    #rrWorkspace .rr22-hero-copy{max-width:100%}
+    #rrWorkspace .rr22-hero #rrGreeting,#rrWorkspace .rr22-hero-copy p{color:inherit!important;text-shadow:none!important}
+    #rr32History .rr32-history-row .rr-action{grid-column:1!important;justify-self:start}
+    #readerCard .rr5-bar button:focus-visible,#readerCard .rr5-bar select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    #articleContent p.rr5-bookmark{border-inline-start:3px solid #be743e;padding-inline-start:.8em}
+    #articleContent .rr5-pin{min-width:36px;min-height:36px;vertical-align:middle;text-indent:0;color:inherit}
+    #articleContent .rr5-pin::after{content:'☆'}
+    #articleContent .rr5-bookmark .rr5-pin::after{content:'★';color:#ba7636}
+    #rr5Full[hidden]{display:none!important}
+    #rrWorkspace .rr31-resume,#rrWorkspace .rr31-recommend,#rr32History .rr32-history-row,#rr3LibraryExtra #rr32AdventurePromotion,#rrWorkspace .rr41-daily-story,body #articleTabs{grid-template-columns:minmax(0,1fr)!important}
+    body #articleTabs{gap:0!important;counter-reset:chapter}
+    body #articleTabs button{counter-increment:chapter;min-height:0!important;align-items:flex-start!important;padding:1.2rem!important;border-radius:0!important;border-width:0 0 1px!important;box-shadow:none!important}
+    body #articleTabs button::before{content:counter(chapter,decimal-leading-zero);font:italic 1rem Georgia;color:#b27946}
+    body #articleTabs .rr-library-title,#readerCard #articleTitle,#rrContinueTitle,#rr22Recommend{font-family:Lora,Georgia,serif!important;line-height:1.4!important}
+    html:not(.dark) body #readerCard[data-paper=auto]{background:#fffaf0!important;color:#342c24!important;border-color:#e6dac5!important}
+    body #readerCard{border-radius:5px 16px 16px 5px!important;box-shadow:inset 6px 0 10px #8059360d,0 3px 0 #96795135,0 6px 0 #96795120,0 14px 35px #49391e0d!important}
+    #readerCard #articleTitle{text-align:center;letter-spacing:-.02em}
+    #readerCard #articleContent{max-width:65ch;margin-inline:auto}
+    #readerCard #articleContent p{scroll-margin-top:8rem;text-indent:1.35em}
+    #readerCard #articleContent p:first-child{text-indent:0}
+    #readerCard #articleContent [data-rr3-current=true]{background-color:#daa43730}
+    #rr3NotebookList{border-inline-start:3px double #bb704770;padding-inline-start:1rem}
+    .rr5-option{display:block;padding:1rem 0;cursor:pointer}
+    #readerCard .rr5-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 0;margin:1rem auto;border-block:1px solid #ae936354;font-size:.875rem}
+    #readerCard .rr5-bar :is(button,select){min-height:44px;max-width:100%;padding:.45rem .7rem;border:1px solid #ae936368;border-radius:.6rem;color:inherit;background:#ae936310}
+    #readerCard .rr5-bar select{min-width:0;flex:1 1 12rem}
+    #readerCard .rr5-bar option{color:#342c24;background:#fffaf0}
+    #readerCard .rr5-bar button:disabled{opacity:.45}
+    #readerCard .rr5-bar button[aria-pressed=true]{background:#894127;color:white}
+  </style>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -985,13 +1019,13 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <a id="rrSkipContent" href="#rrMain">ข้ามไปยังเนื้อหา</a>
   <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <section id="rrWorkspace" data-rr-pages="home" aria-label="บทเรียนประจำวัน" data-part="afternoon" data-motion="on">
-      <div class="rr22-hero"><div class="rr22-window" aria-hidden="true"></div><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
+      <div class="rr22-hero"><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
     <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
       
-      <div class="rr-panel rr31-resume"><div id="rr31ResumeArt" class="rr31-cover" aria-hidden="true"></div><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><div id="rr4RecommendArt" class="rr31-cover" aria-hidden="true"></div><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
+      <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
     </div>
       <section id="rr41DailyPanel" class="rr-panel" hidden aria-labelledby="rr41DailyTitle"><h3 id="rr41DailyTitle">เรื่องใหม่ประจำวัน</h3><p id="rr41DailyStatus" class="rr-muted" role="status">กำลังตรวจสอบเรื่องใหม่…</p><div id="rr41DailyList"></div></section>
-      <div class="rr4-daily-header"><h3 id="rr4DailyHeading">บทเรียนวันนี้</h3><div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><button type="button" id="rrHomeMotion" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
+      <div class="rr4-daily-header"><h3 id="rr4DailyHeading">บทเรียนวันนี้</h3><div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div></div>
       <div class="rr-tiles"><div class="rr-tile rr31-word"><p class="rr-muted">คำศัพท์วันนี้ · <span id="rrDailyBadge">B1</span></p><h3 id="rrDailyWord" class="text-xl font-semibold"></h3><p id="rrDailyMeaning"></p><p id="rrDailyExample" class="rr-muted"></p><div class="rr-controls mt-2"><button type="button" id="rrDailySpeak">ฟังคำศัพท์</button><button type="button" id="rrDailySave" class="rr-private">เก็บเข้าคลัง</button></div></div>
       <div class="rr-tile rr31-sentence"><p class="rr-muted">ประโยควันนี้</p><blockquote id="rrDailyQuote" class="text-lg font-sans"></blockquote><p id="rrDailyQuoteThai" class="rr-muted"></p><p id="rrDailyGrammar" class="rr-muted mt-2"></p><div class="rr-controls mt-2"><button id="rrSentenceSpeak" type="button">ฟังประโยค</button></div></div></div>
       <div class="rr-tiles mt-4"><div class="rr-tile rr31-task"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
@@ -1013,7 +1047,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         <!-- Populated dynamically -->
       </div>
     <div class="rr-panel rr-private" id="rr3LibraryExtra">
-  <div class="rr3-library-grid"><div id="rr32AdventurePromotion" class="rr3-adventure-card"><img src="assets/story-station.webp" loading="lazy" alt="ชานชาลารถไฟยามค่ำคืน"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
+  <div class="rr3-library-grid"><div id="rr32AdventurePromotion" class="rr3-adventure-card"><div><p class="rr3-eyebrow">Interactive Story · A1–C2</p><h3>The Last Train to Lumen</h3><p id="rr3AdventureSummary" class="rr-muted">ค้นหาเส้นทางและตอนจบ 3 แบบ</p><button type="button" id="rr3AdventureStart" class="rr-action">เริ่มเรื่อง</button></div></div>
   <details class="rr31-import"><summary>นำเข้าบทอ่านของฉัน</summary><p class="rr-muted">วางข้อความภาษาอังกฤษหรือเลือกไฟล์ .txt (ไม่เกิน 20,000 ตัวอักษร) เก็บเฉพาะอุปกรณ์นี้</p><label for="rr3ImportTitle">ชื่อบทอ่าน</label><input type="text" id="rr3ImportTitle" maxlength="120" placeholder="ชื่อเรื่อง"><label for="rr3ImportText">ข้อความภาษาอังกฤษ</label><textarea id="rr3ImportText" maxlength="20000" rows="4"></textarea><label for="rr3ImportFile">หรือเลือกไฟล์ .txt</label><input id="rr3ImportFile" type="file" accept=".txt,text/plain"><div class="rr3-controls"><button id="rr3Import" type="button" class="rr-action">เพิ่มเข้าคลังส่วนตัว</button></div><p id="rr3ImportStatus" role="status" class="rr-muted"></p></details></div>
   <div id="rr3ImportList"></div>
 </div>
@@ -1056,6 +1090,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
         <div class="min-w-0">
+      <p class="rr-muted">เข้าสู่ระบบด้วย Google แล้วสร้างเรื่องได้โดยไม่ต้องใส่คีย์ ระบบจะส่งแนวเรื่อง ไอเดีย และคำศัพท์ที่เลือกให้ AI กลางตามโควตาที่มี</p>
+      <label class="rr5-option"><input type="checkbox" id="rr5Personal" aria-controls="rr5Advanced"> ขั้นสูง · ใช้ API Key ของฉัน</label>
+      <div id="rr5Advanced" hidden>
       <section class="rr41-connect" aria-labelledby="rr41ConnectTitle">
         <h4 id="rr41ConnectTitle">เชื่อมต่อ AI ของคุณ</h4><p class="rr-muted">สร้างเรื่องส่วนตัวด้วย API Key ของคุณเอง · ไม่ใช้โควตากลาง</p>
         <label for="rr41Provider">ผู้ให้บริการ</label><select id="rr41Provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI GPT</option><option value="claude">Anthropic Claude</option></select>
@@ -1073,6 +1110,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <button id="rr41ManualClose" type="button" class="rr-action">เข้าใจแล้ว</button>
         </dialog>
       </section>
+      </div>
       <div class="rr4-studio-fields grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label for="aiLevelSelect" class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับภาษาอังกฤษ</label>
@@ -1115,6 +1153,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             </div>
           </div>
           <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
+          <div id="rr5Alternative" hidden><button class="rr-action secondary" type="button" id="rr5Library">เลือกเรื่องที่มีอยู่ในคลัง</button></div>
         </aside>
       </div>
       <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
@@ -1172,7 +1211,13 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <!-- Thai Subtitle -->
           </p>
 
-          <div id="rrLivingStory" class="mb-5"><div id="rrScene" class="rr-scene" data-scene="forest" data-motion="on" aria-hidden="true"><div id="rr32SceneArt" class="rr-art"></div></div><div class="flex items-center justify-between gap-2"><span id="rrSceneLabel" class="rr-muted">Living Story · ฉากบรรยากาศประกอบ</span><button type="button" id="rrMotionToggle" aria-pressed="true">หยุดภาพเคลื่อนไหว</button></div></div>
+          <nav class="rr5-bar" aria-label="เครื่องมือหนังสือ">
+            <select id="rr5Contents" aria-label="สารบัญ"></select>
+            <button type="button" id="rr5Full" hidden>เต็มจอ</button>
+            <button type="button" id="rr5Mode"></button>
+            <button type="button" id="rr5Mark"></button>
+            <button type="button" id="rr5Return" hidden>ไปที่คั่น</button>
+          </nav>
           <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <!-- Helper Tip Banner -->
           <div id="rr4ReaderHint" class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
@@ -1191,7 +1236,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <button id="rr31Settings" type="button" aria-expanded="false" aria-controls="rrTypeSettings"><span class="rr31-tool-icon" aria-hidden="true"></span>ตั้งค่า</button>
 </div>
           <details class="rr-settings" id="rrTypeSettings"><summary>ตั้งค่าตัวอักษรและการอ่าน</summary><div class="rr-controls"><button id="rrFocus" type="button" aria-pressed="false">โหมดอ่านแบบมีสมาธิ</button></div><div class="rr-tiles mt-3">
-            <label>แบบตัวอักษร<select id="rrFont"><option value="modern">ค่าเริ่มต้น · Inter / Noto Sans Thai</option><option value="editorial">Editorial · Source Serif 4 (บทอ่าน)</option><option value="classic">Classic · Georgia</option></select></label>
+            <label>แบบตัวอักษร<select id="rrFont"><option value="modern">ทันสมัย · Inter / Noto Sans Thai</option><option value="editorial">หนังสือ · Source Serif 4 (ค่าเริ่มต้น)</option><option value="classic">Classic · Georgia</option></select></label>
             <label>พื้นหลัง<select id="rrPaper"><option value="auto">ตามธีมระบบ</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select></label>
             <label>ขนาด <span id="rrFontValue">19 px</span><input type="range" id="rrSize" min="16" max="30" step="1" value="19"></label>
             <label>ระยะบรรทัด <span id="rrLeadingValue">1.9</span><input type="range" id="rrLeading" min="1.4" max="2.2" step="0.1" value="1.9"></label>
@@ -1221,6 +1266,11 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <div id="articleContent" class="article-body text-lg sm:text-[19px] text-slate-800 dark:text-slate-200 space-y-5 select-none">
             <!-- Interactive clickable tokens injected here -->
           </div>
+          <nav class="rr5-bar" id="rr5Footer" aria-label="พลิกหน้า" hidden>
+            <button type="button" id="rr5Back">← ก่อนหน้า</button>
+            <span id="rr5Number" aria-live="polite"></span>
+            <button type="button" id="rr5Next">ถัดไป →</button>
+          </nav>
           <section id="rr3AdventurePanel" hidden><h3>คุณจะทำอะไรต่อ?</h3><label for="rr3AdventureLevel">ระดับภาษาของฉาก <select id="rr3AdventureLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><p id="rr3AdventureStatus" class="rr-muted"></p><div id="rr3AdventureChoices"></div><button type="button" id="rr3AdventureRestart" class="rr-action secondary">เริ่มใหม่</button></section>
         </article>
 
@@ -1330,7 +1380,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 3.1 · v3.1.0 · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 5.0 · Reading Journal · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -1829,6 +1879,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     function resetAccountState() {
       // Invalidate work before disposing subscriptions or clearing UI.
       rr41Disconnect();rr3Reset();rrResetPersonal();
+      rrEl('rr5Alternative').hidden=true;
       accountEpoch += 1;
       activeGeneration = null;
       lastGeneratedStoryId = null;
@@ -2695,22 +2746,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       const genre=rr32Genre(article);
       return [article.title,article.tabLabel,article.category,article.level,genre,rr32GenreLabels()[genre]].some(v=>String(v||'').toLowerCase().includes(query));
     }
-    function rr32CoverPath(art) {
-      const paths={lighthouse:'lighthouse',sea:'lighthouse',town:'town',manuscript:'manuscript',cat:'cat',ship:'ship',ocean:'ocean',plane:'plane',city:'city',warm:'warm',station:'station',generic:'manuscript'};
-      return 'assets/story-'+(Object.hasOwn(paths,art)?paths[art]:'manuscript')+'.webp';
-    }
-    function rr32SetCover(box,article,eager=false) {
-      const art=rrSceneFor(article),src=rr32CoverPath(art);
-      if(box.dataset.coverPath===src&&box.dataset.art===art&&box.dataset.storySeed===String(rr41Seed(article)))return;
-      box.dataset.storySeed=String(rr41Seed(article));
-      box.dataset.art=art;box.dataset.coverPath=src;box.dataset.fallback='false';
-      box.textContent='';
-      const img=document.createElement('img');img.className='rr32-cover-img';img.alt='';img.setAttribute('aria-hidden','true');img.loading=eager?'eager':'lazy';img.decoding='async';
-      let fallbackTried=src===rr32CoverPath('generic');
-      img.onerror=()=>{if(box.dataset.coverPath!==src)return;if(!fallbackTried){fallbackTried=true;img.src=rr32CoverPath('generic');}else{img.hidden=true;box.dataset.fallback='true';}};
-      img.src=src;box.appendChild(img);
-      if(box.id!=="rr32SceneArt")rr41Poster(box,article,art,img);
-    }
     function rr32DateMs(article) {
       const t=article.createdAt;
       if(typeof t==='number'&&Number.isFinite(t)&&t>0&&t<=8640000000000000)return t;
@@ -2733,7 +2768,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       else if(!visible.length)status.textContent='ไม่พบเรื่องที่ตรงกับตัวกรอง';
       for(const a of visible.slice(0,rr32HistoryLimit)){
         const row=document.createElement('article');row.className='rr32-history-row';
-        const cover=document.createElement('span');cover.className='rr31-cover';cover.setAttribute('aria-hidden','true');rr32SetCover(cover,a);row.appendChild(cover);
         const body=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('span'),date=document.createElement('span');
         title.className='rr32-history-name';title.textContent=a.title;
         meta.className='rr32-history-meta';meta.textContent=[rr32GenreLabels()[rr32Genre(a)],a.cefrLevel||a.level||'ไม่ระบุระดับ',a.storyLength==='Short'?'สั้น':a.storyLength==='Medium'?'กลาง':a.storyLength==='Long'?'ยาว':''].filter(Boolean).join(' · ');
@@ -2764,7 +2798,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           ? 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition'
           : 'shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition';
         btn.type = "button"; btn.setAttribute("aria-current", String(isActive));
-        const cover=document.createElement("span");cover.className="rr31-cover rr31-card-cover";rr32SetCover(cover,art);cover.setAttribute("aria-hidden","true");btn.appendChild(cover);
         const name=document.createElement("strong");name.className="rr-library-title";name.textContent=art.title || art.tabLabel;btn.appendChild(name);
         const meta=document.createElement("span");meta.className="rr-library-meta";meta.textContent=[rr32GenreLabels()[rr32Genre(art)],art.category,art.level,art.storageType ? "เรื่องส่วนตัว" : "คลังเรื่อง"].filter(Boolean).join(" · ");btn.appendChild(meta);
         if(rr3Own()){const stat=rr3ArticleCoverage(art,rr3Vocabulary);const coverage=document.createElement("span");coverage.className="rr-library-meta";coverage.textContent=stat.total?"รู้แล้ว "+Math.round(stat.known/stat.total*100)+"% · "+stat.unknown+" ตำแหน่งคำยังไม่ระบุ":"ยังไม่มีข้อมูล";btn.appendChild(coverage);}
@@ -2791,7 +2824,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       articleLevelBadgeEl.textContent = article.level;
       articleTitleEl.textContent = article.title;
       articleThaiSubtitleEl.textContent = article.thaiSubtitle;
-      rrRenderScene(article);
+      rrRenderBookMeta(article);
 
       // Both custom articles and AI stories belong to the signed-in user's private library.
       const deleteBtn = document.getElementById('deleteCustomArticleBtn');
@@ -2834,6 +2867,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       });
 
       renderQuiz(article);rr3AfterReader(article);
+      rr5Book(article);
       rrReaderChanged();
     }
 
@@ -3640,7 +3674,7 @@ Return JSON with:
       if (activeGeneration || rr3AIJob) {if(rr3AIJob)showToast('กรุณารอคำขอ AI ที่กำลังทำงาน');return;}
       const session = captureSession();
       if (!sessionIsCurrent(session)) return;
-      let credential;try{credential=rr41Credential();}catch(e){const msg=aiErrorMessage(e);rrEl('rr41ConnectionStatus').textContent=msg.message;showToast(msg.message);return;}
+      let credential;try{credential=rrEl('rr5Personal').checked ? rr41Credential() : null;}catch(e){const msg=aiErrorMessage(e);rrEl('rr41ConnectionStatus').textContent=msg.message;showToast(msg.message);return;}
       const job = { session };
       activeGeneration = job;
       const jobIsCurrent = () => activeGeneration === job && sessionIsCurrent(session);
@@ -3663,6 +3697,7 @@ Return JSON with:
       }
       const aiGenerationError = document.getElementById('aiGenerationError');
       aiGenerationError.classList.add('hidden');
+      rrEl('rr5Alternative').hidden=true;
       aiGenerationError.textContent = '';
       generateAiStoryBtn.disabled = true;
       aiGenSpinner.classList.remove('hidden');
@@ -3752,7 +3787,7 @@ Return JSON with:
           storyIdea: customPrompt,
           learningProfileApplied: personalizeStory,
           reinforcedWords: usedProfileWords,
-          aiProvider: credential.provider,
+          aiProvider: credential?.provider || 'central',
           createdAt: Date.now()
         };
 
@@ -3779,6 +3814,7 @@ Return JSON with:
         console.warn('Story generation:', code);
         aiGenerationError.textContent = message + '\nรหัสข้อผิดพลาด: ' + code;
         aiGenerationError.classList.remove('hidden');
+        rrEl('rr5Alternative').hidden=false;
         setAiGenerationState('error', 'สร้าง Story ไม่สำเร็จ', 'ระบบหยุดการสร้างแล้ว อ่านรายละเอียดด้านล่างแล้วลองใหม่ได้');
         showToast('สร้าง Story ไม่สำเร็จ ดูรายละเอียดในแผงสถานะ');
       } finally {
@@ -4081,7 +4117,7 @@ Return JSON with:
 
     // Integrated 2.0: local device preferences and account-scoped visible-reader time.
     const rrEl = id => document.getElementById(id);
-    const rrDefaults = Object.freeze({font:'modern', paper:'auto', size:19, leading:1.9, speech:0.92});
+    const rrDefaults = Object.freeze({font:'editorial', paper:'auto', size:19, leading:1.9, speech:0.92});
     const rrRead = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
     const rrWrite = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } };
     function rrValidType(value) {
@@ -4153,8 +4189,7 @@ Return JSON with:
    const match=candidates.filter(x=>String(x.level||'').includes(targetLevel)&&x.id!==currentArticleId);
    rrRecommendation=(match.length?match:candidates.filter(x=>x.id!==currentArticleId))[0]||candidates[0];
    rrEl('rr22Recommend').textContent=rrRecommendation?.title||'ยังไม่มีบทอ่าน';
-   if(rrRecommendation)rr32SetCover(rrEl('rr4RecommendArt'),rrRecommendation,true);else {const cover=rrEl('rr4RecommendArt');cover.textContent='';delete cover.dataset.coverPath;delete cover.dataset.art;delete cover.dataset.storySeed;}
-   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;rr32SetCover(rrEl('rr31ResumeArt'),saved,true);}}
+   if(own&&!rrResume&&rrUid){const resume=rrRead('rr22.resume.'+rrUid,null);const saved=resume&&articles.find(x=>x.id===resume.id);if(saved){rrEl('rrContinueTitle').textContent=saved.title;}}
    rrEl('rr22RecommendWhy').textContent=match.length?(targetLevel!==rrLearningLevel?'แนะนำระดับ '+targetLevel+' เพื่อฝึกพื้นฐานจากผลควิซในสัปดาห์นี้':'ตรงกับระดับ '+rrLearningLevel):own?'บทอ่านที่มีในคลัง · '+(rrRecommendation?.level||''):'เรื่องทดลองอ่านฟรี';
  }
 
@@ -4319,12 +4354,12 @@ Return JSON with:
       if (!rrRoutes.includes(page)) return;
       if (document.body.dataset.rrPage===page && page==='reader') scroll=false;
       if (page !== 'reader') {
+        if(document.fullscreenElement && document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
         rr3LeaveReader();resetInspector();rr31Tool('read');
         if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) {rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};if(rrUid&&sessionIsCurrent(captureSession()))rrWrite('rr22.resume.'+rrUid,rrResume);}
         rrSetFocus(false); stopFullReading();
       }
       document.body.dataset.rrPage=page;
-      rr41SyncScene();
       rrReaderChanged();
       rrNavIds.forEach((id,index)=>rrEl(id).setAttribute('aria-current',rrRoutes[index]===page?'page':'false'));
       if(page==='studio' && isGoogleSignedIn() && sessionIsCurrent(captureSession()))aiModalOverlay.classList.remove('hidden');
@@ -4334,143 +4369,105 @@ Return JSON with:
       if(page==='vocabulary'){rr3RenderMistakes();rr3RenderNotebook();rr3RenderSpell();}
       if(scroll && typeof window.scrollTo==='function')window.scrollTo({top:page==='reader'&&rrResume?.id===currentArticleId?rrResume.y:0,behavior:'auto'});
     }
-    function rrSceneFor(article) {
-      const title=String(article.title||'').toLowerCase(),text=[article.category,title,...(Array.isArray(article.paragraphs)?article.paragraphs.slice(0,2):[])].join(' ').toLowerCase();
-      if(article.id==='rr3-adventure')return 'station';
-      if(/lighthouse|ประภาคาร/.test(title))return 'lighthouse';
-      if(/dancing plague|strasbourg/.test(title))return 'town';
-      if(/voynich|manuscript|library|ห้องสมุด/.test(title))return 'manuscript';
-      if(/\bcats?\b|แมว/.test(title))return 'cat';
-      if(/mary celeste|ghost ship|\bship\b|เรือ/.test(title))return 'ship';
-      if(/\btrain\b|railway|รถไฟ/.test(title))return 'station';
-      if(/\b(?:city|robot|spacecraft)\b|เมือง|หุ่นยนต์/.test(title))return 'city';
-      if(/octopus|octopuses|ปลาหมึก/.test(title))return 'ocean';
-      if(/d\.b\. cooper|airplane|aircraft|เครื่องบิน/.test(title))return 'plane';
-      if(/\boctopus(?:es)?\b|ปลาหมึก/.test(text))return 'ocean';
-      if(/\b(?:cat|cats|kitten|kittens)\b|แมว/.test(text))return 'cat';
-      if(/\b(?:airplane|aircraft|aviation)\b|เครื่องบิน/.test(text))return 'plane';
-      if(/\bship\b|sailboat|เรือ/.test(text))return 'ship';
-      if(/ทะเล|ocean|\bsea\b|island|beach|coast/.test(text))return 'sea';
-      if(/\btrain\b|railway|รถไฟ/.test(text))return 'station';
-      if(/ไซไฟ|วิทยาศาสตร์|science|cyber|space|technology|robot|city/.test(text))return 'city';
-      if(/ชีวิต|รัก|ตลก|romance|comedy|slice of life|cafe|coffee/.test(text))return 'warm';
-      if(/historical|ประวัติศาสตร์|medieval|village|old town/.test(text))return 'town';
-      if(/library|manuscript|bookshop|ห้องสมุด/.test(text))return 'manuscript';
-      const genre=rr32Genre(article);
-      if(genre==='Science Fiction')return 'city';
-      if(genre==='Historical Fiction')return 'town';
-      if(['Romance','Comedy','Slice of Life'].includes(genre))return 'warm';
-      if(genre==='Fantasy')return 'fantasy';
-      if(genre==='Adventure')return 'forest';
-      return 'generic';
+    const rr5Root=document.documentElement;
+    if(rr5Root?.requestFullscreen&&document.fullscreenEnabled){
+      const full=rrEl('rr5Full');
+      full.hidden=false;
+      full.onclick=async()=>{
+        try{
+          if(document.fullscreenElement)await document.exitFullscreen();
+          else await rr5Root.requestFullscreen();
+        }catch{showToast('เปิดเต็มจอไม่ได้ ลองใช้โหมดสมาธิแทน');}
+      };
+      document.addEventListener('fullscreenchange',()=>{
+        const active=document.fullscreenElement===rr5Root;
+        full.textContent=active?'ออกจากเต็มจอ':'เต็มจอ';
+        rrSetFocus(active);
+      });
     }
-    // Each story gets a reproducible original illustrated composition with moving subjects.
-    // Canvas is only enabled where supported; static local originals remain as fallback.
-    let rr41SceneState=null,rr41Frame=0;
-    function rr41Seed(article){
-      let h=2166136261;for(const c of [article.id,article.title,article.genre,article.paragraphs?.[0]?.slice(0,300)].join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;
-    }
-    function rr41Draw(ctx,article,scene,t){
-      const seed=rr41Seed(article),r=(n)=>((Math.imul(seed^Math.imul(n+1,2654435761),2246822519)>>>0)%10000)/10000;
-      const W=640,H=360,phase=t*Math.PI*2;
-      const color=(h,s,l)=>'hsl('+h+' '+s+'% '+l+'%)';
-      const hue=({city:213,station:225,sea:188,lighthouse:196,ship:192,ocean:181,plane:211,manuscript:36,cat:28,town:24,warm:32,fantasy:137,forest:145,generic:154})[scene]||150;
-      const tint=hue+Math.floor(r(2)*22)-11, night=['city','station','lighthouse','ship','ocean'].includes(scene);
-      const sky=ctx.createLinearGradient(0,0,0,H);
-      sky.addColorStop(0,color(tint,38,night?13:45));sky.addColorStop(.7,color(tint+20,36,night?34:77));sky.addColorStop(1,color(tint,25,night?22:54));
-      ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-      const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
-      const ellipse=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();};
-      const poly=(points,c)=>{ctx.fillStyle=c;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();};
-      const line=(points,c,width=2)=>{ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();};
-      // Grain, distant hills and silhouettes establish depth, without a light-overlay illusion.
-      for(let i=0;i<55;i++){const x=r(i+20)*W,y=r(i+100)*190;ellipse(x,y,night?1.2:1,1,night?'#e3d9b477':'#f7ead633');}
-      ellipse(70+r(4)*500,55+r(6)*45,24+r(8)*15,24+r(8)*15,night?'#d7ddc4':'#f4d9a5');
-      for(let layer=0;layer<3;layer++){
-        const p=[[0,H]];for(let x=0;x<=W;x+=40)p.push([x,160+layer*37+Math.sin(x*.009+layer*2+seed%12)*28+r(x+layer)*23]);p.push([W,H]);poly(p,color(tint+layer*5,25+layer*4,night?17+layer*5:42-layer*6));
+    function rr5Book(article){
+      const paragraphs=Array.from(articleContentEl.children);
+      if(!paragraphs.length)return;
+      const owner=googleUid(currentUser)||'guest';
+      const prefix='rr5.'+encodeURIComponent(owner)+'.';
+      const key=prefix+'story.'+encodeURIComponent(article.id);
+      const saved=rrRead(key,{});
+      const valid=n=>Number.isInteger(n)&&n>=0&&n<paragraphs.length;
+      let at=valid(saved?.at)?saved.at:0;
+      let mark=valid(saved?.mark)?saved.mark:null;
+      let paged=rrRead(prefix+'paged',false)===true;
+      const contents=rrEl('rr5Contents');
+      contents.textContent='';
+      paragraphs.forEach((p,i)=>{
+        const option=document.createElement('option');
+        option.value=String(i);
+        option.textContent=(i+1)+' · '+String(article.paragraphs[i]).slice(0,46);
+        contents.appendChild(option);
+      });
+      function show(i,jump=false,save=true){
+        if(!valid(i))return;
+        at=i;
+        paragraphs.forEach((p,n)=>{p.hidden=paged&&n!==at;p.classList.toggle("rr5-bookmark",n===mark);pins[n].setAttribute("aria-pressed",String(n===mark));});
+        contents.value=String(at);
+        rrEl('rr5Mode').textContent=paged?'เลื่อนต่อเนื่อง':'แบ่งหน้า';
+        rrEl('rr5Mark').textContent=mark===at?'เอาที่คั่นออก':'คั่นหน้านี้';
+        rrEl('rr5Mark').setAttribute('aria-pressed',String(mark===at));
+        rrEl('rr5Return').hidden=mark===null;
+        rrEl('rr5Footer').hidden=!paged;
+        rrEl('rr5Number').textContent='หน้า '+(at+1)+' / '+paragraphs.length;
+        rrEl('rr5Back').disabled=at===0;
+        rrEl('rr5Next').disabled=at===paragraphs.length-1;
+        if(save&&!rrWrite(key,{at,mark}))showToast('บันทึกตำแหน่งในเครื่องไม่ได้');
+        if(jump){
+          paragraphs[at].tabIndex=-1;
+          paragraphs[at].focus?.({preventScroll:true});
+          paragraphs[at].scrollIntoView?.({block:'start'});
+        }
       }
-      const ground=()=>{rect(0,262,W,98,color(tint,24,night?15:26));for(let i=0;i<32;i++){let x=r(350+i)*W,y=266+r(440+i)*94;line([[x,y],[x+5+r(i)*18,y]],color(tint,23,35),1);}};
-      const water=()=>{rect(0,204,W,156,color(tint,44,night?19:35));for(let i=0;i<12;i++){let y=211+i*13,p=[];for(let x=-10;x<=W+10;x+=10)p.push([x,y+Math.sin(x/34+phase+i*.46)*3]);line(p,color(tint+12,39,night?32+i:51+i),1.5);}};
-      const bird=(x,y,size)=>{const wing=Math.sin(phase*2+x/50)*size*.70;line([[x-size,y+wing],[x,y],[x+size,y+wing]],night?'#e7ddbd':'#2d423e',2);};
-      const person=(x,y,scale=1)=>{const k=Math.sin(phase*2)*11*scale;ellipse(x,y-42*scale,8*scale,9*scale,'#d6a586');poly([[x-8*scale,y-31*scale],[x+8*scale,y-31*scale],[x+13*scale,y-5*scale],[x-13*scale,y-5*scale]],color(tint+145,44,53));line([[x-6*scale,y-6*scale],[x+k,y+8*scale]],'#263431',3*scale);line([[x+6*scale,y-6*scale],[x-k,y+8*scale]],'#263431',3*scale);line([[x-7*scale,y-26*scale],[x-11*scale-k*.3,y-10*scale]],'#b98464',3*scale);};
-      const travel=160+260*(.5-.5*Math.cos(phase));
-      if(['sea','ship','lighthouse'].includes(scene)){
-        water();
-        if(scene==='lighthouse'){poly([[0,204],[110,165],[216,216],[0,253]],'#414b42');poly([[86,181],[100,85],[131,85],[146,181]],'#e5d7b5');rect(97,99,37,14,'#a44f42');rect(91,67,48,18,'#283e42');poly([[87,68],[115,49],[143,68]],'#ad6350');rect(104,71,22,13,'#f6cc84');}
-        const x=travel,y=245+Math.sin(phase)*7;poly([[x-56,y],[x+57,y],[x+35,y+22],[x-35,y+22]],'#a36b42');line([[x,y],[x,y-89]],'#e1cfaa',3);poly([[x-5,y-84],[x-5,y-5],[x-53,y-5]],'#e6cf9b');poly([[x+4,y-70],[x+4,y-5],[x+48,y-5]],'#bc8062');
-        for(let i=0;i<3;i++)bird(80+i*120+Math.sin(phase)*32,110+i*19,12);
-      }else if(scene==='ocean'){
-        rect(0,0,W,H,color(tint,48,23));for(let i=0;i<9;i++){let x=r(i+90)*W;line([[x,360],[x-10,325],[x+Math.sin(phase+i)*12,287]],color(tint+i*6,40,38),7);}
-        const x=travel,y=165+Math.sin(phase)*28;ellipse(x,y,37,34,'#b87862');for(let i=0;i<8;i++){const p=[];for(let j=0;j<=12;j++)p.push([x+(i-3.5)*8+(j/12)*Math.sin(phase*2+i+j*.2)*34,y+15+j*7]);line(p,'#b87862',9-i*.3);}ellipse(x-12,y-6,4,4,'#f4debb');ellipse(x+12,y-6,4,4,'#f4debb');
-        for(let i=0;i<5;i++){let fx=(i*131+travel*.8)%W,fy=65+i*41;ellipse(fx,fy,14,6,'#8fbdb4');poly([[fx-10,fy],[fx-23,fy-7],[fx-23,fy+7]],'#8fbdb4');}
-      }else if(scene==='plane'){
-        for(let i=0;i<5;i++){let x=(i*137+Math.sin(phase)*80+W)%W;ellipse(x,95+i*33,55,12,'#f1e8d5aa');ellipse(x+32,96+i*33,35,9,'#f1e8d5aa');}
-        let x=travel,y=133+Math.sin(phase)*21;poly([[x-70,y+8],[x+70,y-5],[x+91,y],[x+54,y+13],[x-64,y+16]],'#e5dccc');poly([[x,y+3],[x-40,y+58],[x-5,y+58],[x+35,y+7]],'#b9c4be');poly([[x-67,y+11],[x-85,y-15],[x-61,y-12],[x-44,y+9]],'#b86c54');for(let i=0;i<7;i++)ellipse(x-34+i*13,y+3,3,3,'#45666f');
-      } else if(scene==='city'||scene==='station'||scene==='town'){
-        ground();for(let i=0;i<10;i++){const x=i*70-15,h=50+r(i+9)*110,y=263-h;rect(x,y,56,h,color(tint+i*3,23,night?23+i%3*7:38+i%3*8));if(scene==='town')poly([[x-7,y],[x+28,y-26],[x+63,y]],'#7a4838');for(let j=0;j<3;j++)for(let k=0;k<2;k++)rect(x+9+k*23,y+12+j*22,11,13,night?'#d0ac68':'#b1baa6');}
-        if(scene==='station'){rect(0,277,W,6,'#a1a199');rect(0,303,W,5,'#9a9a90');let x=travel-150;rect(x,222,270,64,'#3b7771');rect(x,231,270,7,'#c9af81');for(let i=0;i<6;i++)rect(x+14+i*42,242,29,21,'#b8d2c6');for(let i=0;i<5;i++)ellipse(x+28+i*51,287,10,10,'#252e2e');}
-        else if(scene==='city'){let x=travel,y=115+Math.sin(phase)*17;poly([[x-47,y],[x+40,y],[x+62,y+12],[x-40,y+20]],'#acd0c7');ellipse(x+1,y,22,12,'#627e9e');person(95+Math.sin(phase)*38,306,.85);}
-        else {person(travel,308,1.05);person(580-travel,293,.75);}
-      }else if(scene==='manuscript'||scene==='warm'||scene==='cat'){
-        rect(0,0,W,260,color(tint,30,27));rect(20,20,185,157,'#b59769');rect(30,30,165,137,'#6d9691');line([[112,30],[112,167]],'#a8875c',8);line([[30,105],[195,105]],'#a8875c',8);
-        for(let j=0;j<3;j++){rect(280,38+j*65,340,5,'#aa8057');for(let i=0;i<16;i++){let h=25+r(i+j*30)*31;rect(286+i*20,38+j*65-h,13,h,color(tint+i*20,27,36+r(i)*23));}}
-        poly([[45,247],[580,247],[640,360],[0,360]],'#805e49');for(let i=0;i<7;i++)line([[i*95,247],[i*100-28,360]],'#aa8461',2);
-        if(scene==='cat'){let x=travel,y=285;ellipse(x,y,42,20,'#c58e58');ellipse(x+36,y-16,19,20,'#c58e58');poly([[x+21,y-35],[x+24,y-53],[x+35,y-35]],'#c58e58');poly([[x+39,y-35],[x+51,y-51],[x+53,y-32]],'#c58e58');line([[x-35,y],[x-67,y-16+Math.sin(phase)*17],[x-75,y-32+Math.sin(phase)*10]],'#c58e58',8);for(let i=0;i<4;i++)line([[x-24+i*17,y+10],[x-24+i*17+Math.sin(phase*2+i)*10,y+28]],'#c58e58',7);ellipse(x+42,y-20,3,3,'#2d3730');}
-        else if(scene==='manuscript'){poly([[195,241],[318,220],[320,311],[175,324]],'#e7d6ae');poly([[318,220],[449,242],[468,323],[320,311]],'#ebddba');const flip=Math.sin(phase);poly([[320,220],[320+Math.abs(flip)*125,208-38*Math.abs(flip)],[320+Math.abs(flip)*134,311],[320,311]],'#fcf0cb');for(let i=0;i<7;i++)line([[211,250+i*9],[302,240+i*9]],'#826951',1);}
-        else {ellipse(328,290,51,12,'#d6c7a4');rect(295,245,65,40,'#d8c3a0');ellipse(327,246,32,8,'#684630');ellipse(365,263,11,12,'#d8c3a0');person(115+Math.sin(phase)*35,300,1);}
-      }else{
-        ground();for(let i=0;i<10;i++){let x=r(i+77)*W,y=230+r(i+55)*45;rect(x,y-80,9,90,'#5c5140');ellipse(x+4,y-77,30+r(i)*19,45,color(tint+i*3,30,28+i%2*7));}
-        person(travel,300,1.1);for(let i=0;i<5;i++){let x=80+i*100+Math.sin(phase+i)*35,y=120+Math.cos(phase+i)*35;let wing=4+Math.abs(Math.sin(phase*3+i))*8;ellipse(x-wing/2,y,wing,5,'#e0b872');ellipse(x+wing/2,y,wing,5,'#cf9b70');}
+      function visible(){
+        if(paged)return at;
+        const i=paragraphs.findIndex(p=>p.getBoundingClientRect?.().bottom>110);
+        return i<0?at:i;
       }
+      // A reader can bookmark a paragraph in place without scrolling back to the toolbar.
+      const pins=paragraphs.map((p,i)=>{
+        const pin=document.createElement('button');
+        pin.type='button';
+        pin.className='rr5-pin';
+        pin.dataset.rr5Pin=String(i);
+        pin.setAttribute('aria-label','คั่นย่อหน้าที่ '+(i+1));
+        pin.onclick=()=>{mark=mark===i?null:i;show(i);};
+        p.appendChild(pin);
+        return pin;
+      });
+      contents.onchange=()=>show(Number(contents.value),true);
+      rrEl('rr5Mode').onclick=()=>{
+        const i=visible();
+        paged=!paged;
+        rrWrite(prefix+'paged',paged);
+        show(i,true);
+      };
+      rrEl('rr5Back').onclick=()=>show(at-1,true);
+      rrEl('rr5Next').onclick=()=>show(at+1,true);
+      rrEl('rr5Mark').onclick=()=>{
+        const i=visible();
+        mark=mark===i?null:i;
+        show(i);
+      };
+      rrEl('rr5Return').onclick=()=>show(mark,true);
+      rr5Book.follow=index=>{
+        if(!paged)return;
+        const token=rr3Tokens.find(t=>Number(t.dataset.rr3Index)===index);
+        const i=paragraphs.indexOf(token?.parentElement);
+        if(i!==at&&valid(i))show(i);
+      };
+      show(at,false,false);
     }
-    function rr41Canvas(article,scene,width=640){
-      const canvas=document.createElement('canvas');if(typeof canvas.getContext!=='function')return null;
-      canvas.width=width;canvas.height=Math.round(width*9/16);canvas.setAttribute('aria-hidden','true');canvas.className='rr41-art';
-      const ctx=canvas.getContext('2d');if(!ctx)return null;
-      ctx.setTransform(width/640,0,0,width/640,0,0);rr41Draw(ctx,article,scene,0);
-      return {canvas,ctx,article,scene};
-    }
-    function rr41Poster(box,article,scene,img){
-      if(box===rrEl('rr32SceneArt'))return;
-      const frame=rr41Canvas(article,scene,240);if(frame){img.hidden=true;box.appendChild(frame.canvas);}
-    }
-    function rr41StartScene(article,scene){
-      if(typeof window.requestAnimationFrame!=='function')return;
-      if(rr41Frame)window.cancelAnimationFrame(rr41Frame);rr41Frame=0;
-      const box=rrEl('rr32SceneArt'),frame=rr41Canvas(article,scene,960);rr41SceneState=frame;if(!frame)return;
-      box.textContent='';box.appendChild(frame.canvas);rr41SyncScene();
-    }
-    function rr41SyncScene(){
-      if(typeof window.requestAnimationFrame!=='function')return;
-      if(rr41Frame)window.cancelAnimationFrame(rr41Frame);rr41Frame=0;
-      const f=rr41SceneState;if(!f)return;
-      const run=()=>document.body.dataset.rrPage==='reader'&&rrEl('rrScene').dataset.motion==='on'&&!document.hidden;
-      let start;
-      const tick=now=>{if(!run()){rr41Frame=0;return;}if(start===undefined)start=now;rr41Draw(f.ctx,f.article,f.scene,((now-start)%6000)/6000);rr41Frame=window.requestAnimationFrame(tick);};
-      if(run())rr41Frame=window.requestAnimationFrame(tick);
-    }
-    document.addEventListener('visibilitychange',rr41SyncScene);
-
-    function rrRenderScene(article) {
-      rrEl('rrContinueTitle').textContent=article.title;rr32SetCover(rrEl('rr31ResumeArt'),article,true);
+    function rrRenderBookMeta(article) {
+      rrEl('rrContinueTitle').textContent=article.title;
       const wordCount=(article.paragraphs.join(' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
       rrEl('rrReadingEstimate').textContent=wordCount+' คำ · เวลาอ่านประมาณ '+Math.max(1,Math.ceil(wordCount/140))+' นาที';
-      const scene=rrSceneFor(article);
-      const labels={station:'สถานีรถไฟยามค่ำคืน',lighthouse:'ประภาคาร',town:'เมืองประวัติศาสตร์',manuscript:'หนังสือและห้องสมุด',cat:'แมว',ship:'เรือกลางทะเล',ocean:'ใต้ทะเล',plane:'การเดินทางทางอากาศ',warm:'ชีวิตประจำวัน',city:'เมืองและเทคโนโลยี',sea:'ชายฝั่งทะเล',fantasy:'โลกแฟนตาซี',forest:'ป่าและการผจญภัย',generic:'บทอ่าน'};
-      const el=rrEl('rrScene');el.dataset.scene=scene;el.dataset.art=scene;rr32SetCover(rrEl('rr32SceneArt'),article,true);
-      rrEl('rrSceneLabel').textContent='ภาพประกอบเรื่อง · '+labels[scene];
-      rr41StartScene(article,scene);
       rrRenderLearning();
-    }
-    let rrMotion=rrRead('rr2.livingMotion.v1',true)!==false;
-    function rrApplyMotion(){
-      const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      rrEl('rrScene').dataset.motion=rrMotion&&!reduced?'on':'off';
-      rr41SyncScene();
-      rrEl('rrMotionToggle').setAttribute('aria-pressed',String(rrMotion&&!reduced));
-      rrEl('rrMotionToggle').textContent=reduced?'ลดการเคลื่อนไหวตามระบบ':rrMotion?'หยุดภาพเคลื่อนไหว':'เล่นภาพเคลื่อนไหว';
-      rrEl('rrMotionToggle').disabled=Boolean(reduced);
-      rrEl('rrWorkspace').dataset.motion=rrMotion&&!reduced?'on':'off';rrEl('rrHomeMotion').setAttribute('aria-pressed',String(rrMotion&&!reduced));rrEl('rrHomeMotion').textContent=rrEl('rrMotionToggle').textContent;rrEl('rrHomeMotion').disabled=Boolean(reduced);
     }
     rrNavIds.forEach((id,index)=>rrEl(id).onclick=()=>rrNavigate(rrRoutes[index]));
     rrEl('rrContinue').onclick=()=>{if(!rrResume&&rrUid&&sessionIsCurrent(captureSession())){const saved=rrRead('rr22.resume.'+rrUid,null);const target=saved&&articles.find(a=>a.id===saved.id);if(target&&Number.isFinite(saved.y)&&saved.y>=0){rrResume={id:target.id,y:Math.min(saved.y,100000)};currentArticleId=target.id;resetInspector();renderArticleTabs();renderCurrentArticle();}}rrNavigate('reader');};
@@ -4510,9 +4507,6 @@ Return JSON with:
       rrEl('readerCard').dataset.rr31Tool=mode;rr3Highlight();
     }
     for(const [id,mode] of [['rr31Read','read'],['rr31Listen','listen'],['rr31Translate','translate'],['rr31Notes','notes'],['rr31Settings','settings']])rrEl(id).onclick=()=>rr31Tool(mode);
-    rrEl('rrMotionToggle').onclick=()=>{rrMotion=!rrMotion;rrWrite('rr2.livingMotion.v1',rrMotion);rrApplyMotion();};rrEl('rrHomeMotion').onclick=rrEl('rrMotionToggle').onclick;
-    if(typeof window.matchMedia==='function')window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',rrApplyMotion);
-    rrApplyMotion();
     rrNavigate('reader',false);
 
 
@@ -4646,6 +4640,7 @@ Return JSON with:
       return value.match(/[^.!?]+(?:[.!?]+["')\]]*\s*|$)|[.!?]+\s*/g)||[value];
     }
     function rr3BeforeReader(article){
+      rr5Book.follow=null;
       resetInspector();rr31Tool("read");stopFullReading();rr3Epoch++;rr3View=article;rr3Sentences=[];rr3Tokens=[];rr3Index=0;
       rrEl('rr3Phrase').value='';rrEl('rr3PhraseResult').textContent='';rrEl('rr3SentenceThai').textContent='';rrEl('rr3TranslationStatus').textContent='';rrEl('rr3NoteStatus').textContent='';
       rrEl('rr3Note').value=rr3Own()?rr3State.notes.find(x=>x.id===article.id)?.text||'':'';
@@ -4686,6 +4681,7 @@ Return JSON with:
       rr3Highlight();
       if(!fromAudio&&rr3Audio)rr3StopAudio();
       const next=Math.max(0,Math.min(rr3Sentences.length-1,Number(index)||0));
+      rr5Book.follow?.(next);
       const changed=next!==rr3Index;rr3Index=next;
       for(const token of rr3Tokens)token.dataset.rr3Current=String(Number(token.dataset.rr3Index)===rr3Index);
       const sentence=rr3Sentences[rr3Index]||'';
@@ -4874,7 +4870,16 @@ Return JSON with:
     rrEl('rr3SpellNext').onclick=()=>{if(rr3Own()){rr3SpellIndex++;rrEl('rr3SpellInput').value='';rrEl('rr3SpellStatus').textContent='';rr3RenderSpell();}};
     rrEl('rr3SpellAudio').onclick=()=>{if(rr3Own()&&rr3SpellItem)speakEnglish(rr3SpellItem.word);};rrEl('rr3SpellReveal').onclick=()=>{if(rr3Own()&&rr3SpellItem)rrEl('rr3SpellStatus').textContent='คำตอบ: '+rr3SpellItem.word;};
 
-    function rr41Disconnect(){
+    rrEl('rr5Library').onclick=()=>rrNavigate('library');
+    rrEl('rr5Personal').onchange=()=>{
+      rrEl('rr5Advanced').hidden=!rrEl('rr5Personal').checked;
+      if(!rrEl('rr5Personal').checked)rr41Disconnect();
+    };
+    function rr41Disconnect(keepOpen=false){
+      if(keepOpen!==true){
+        rrEl('rr5Personal').checked=false;
+        rrEl('rr5Advanced').hidden=true;
+      }
       for(const id of ['rr41Key','rr41Consent']){const el=document.getElementById(id);if(el){el.value='';el.checked=false;}}
       const status=document.getElementById('rr41ConnectionStatus');if(status)status.textContent='ยังไม่ได้เชื่อมต่อ · คีย์ไม่ถูกบันทึก';
       const dialog=document.getElementById('rr41Manual');if(dialog?.open)dialog.close();
@@ -4884,7 +4889,7 @@ Return JSON with:
       if(!['gemini','openai','claude'].includes(provider)||!rrEl('rr41Consent').checked||!/^[\x21-\x7e]{12,300}$/.test(key)||!/^[A-Za-z0-9][A-Za-z0-9._-]{1,95}$/.test(model))throw aiFailure('BYOK_REQUIRED');
       return {provider,model,key,consent:true};
     }
-    rrEl('rr41Provider').onchange=()=>{rr41Disconnect();rrEl('rr41Model').value=({gemini:'gemini-3.5-flash-lite',openai:'gpt-6.1-terra',claude:'claude-haiku-5-5'})[rrEl('rr41Provider').value];};
+    rrEl('rr41Provider').onchange=()=>{rr41Disconnect(true);rrEl('rr41Model').value=({gemini:'gemini-3.5-flash-lite',openai:'gpt-6.1-terra',claude:'claude-haiku-5-5'})[rrEl('rr41Provider').value];};
     rrEl('rr41Disconnect').onclick=rr41Disconnect;
     rrEl('rr41ManualOpen').onclick=()=>rrEl('rr41Manual').showModal?.();
     rrEl('rr41ManualClose').onclick=()=>rrEl('rr41Manual').close?.();
@@ -4916,7 +4921,7 @@ Return JSON with:
         const data=await response.json();if(data.enabled!==true)return;
         rr41PublicStories=rr41AcceptDaily(data.stories);articles=rr3Library();panel.hidden=false;list.textContent='';
         status.textContent=rr41PublicStories.length?'เรื่องล่าสุดจากคลังสาธารณะ':'ยังไม่มีเรื่องใหม่ที่ผ่านการตรวจสอบ';
-        for(const story of rr41PublicStories.slice(0,2)){const button=document.createElement('button');button.type='button';button.className='rr41-daily-story';const cover=document.createElement('span');cover.className='rr31-cover';rr32SetCover(cover,story);button.appendChild(cover);const copy=document.createElement('span');copy.textContent=story.title+' · '+story.cefrLevel;button.appendChild(copy);button.onclick=()=>{if(!articles.some(a=>a.id===story.id))return;currentArticleId=story.id;resetInspector();renderCurrentArticle();renderArticleTabs();rrNavigate('reader');};list.appendChild(button);}
+        for(const story of rr41PublicStories.slice(0,2)){const button=document.createElement('button');button.type='button';button.className='rr41-daily-story';const copy=document.createElement('span');copy.textContent=story.title+' · '+story.cefrLevel;button.appendChild(copy);button.onclick=()=>{if(!articles.some(a=>a.id===story.id))return;currentArticleId=story.id;resetInspector();renderCurrentArticle();renderArticleTabs();rrNavigate('reader');};list.appendChild(button);}
         renderArticleTabs();
       }catch{/* offline: existing library remains available */}finally{clearTimeout(timer);}
     }
