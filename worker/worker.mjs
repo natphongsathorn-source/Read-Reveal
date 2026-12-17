@@ -85,6 +85,36 @@ async function readBody(request) {
   finally { reader.releaseLock(); }
 }
 
+// A separate negotiated wire format preserves the existing JSON contract.
+// The client must receive a validated final event before storing anything.
+function streamResponse(engine, env, identity, input, request, origin) {
+  const controller = new AbortController(), encoder = new TextEncoder();
+  const abort = () => controller.abort();
+  request.signal?.addEventListener("abort",abort,{once:true});
+  if(request.signal?.aborted)abort();
+  const safe = new Set(["INVALID_SCHEMA","AI_CONFIGURATION","AI_QUOTA","AI_WORKER_TIMEOUT","AI_BUSY","AI_PROVIDER","AI_RESPONSE_INVALID"]);
+  let closed=false;
+  const body = new ReadableStream({
+    start(sink) {
+      const emit=value=>{if(!closed&&!controller.signal.aborted)sink.enqueue(encoder.encode(JSON.stringify(value)+"\n"));};
+      void (async()=>{
+        try {
+          const result=await engine.stream(env,identity.sub,input,text=>emit({type:"delta",text}),controller.signal);
+          emit({type:"final",success:true,...result});
+        } catch(error) {
+          const known=safe.has(error?.code)&&[400,429,500,502,503,504].includes(error.status);
+          emit({type:"error",error:known?error.code:"AI_PROVIDER",status:known?error.status:502});
+        } finally {
+          request.signal?.removeEventListener("abort",abort);
+          if(!closed){closed=true;sink.close();}
+        }
+      })();
+    },
+    cancel() {closed=true;abort();request.signal?.removeEventListener("abort",abort);}
+  });
+  return new Response(body,{headers:{...headers(origin),"Content-Type":"application/x-ndjson; charset=utf-8","X-Content-Type-Options":"nosniff"}});
+}
+
 export function createWorker({ engine = router, verify = verifyFirebaseToken, byok = rr41Byok } = {}) {
   const activeByok = new Set();
   return {
@@ -129,9 +159,13 @@ export function createWorker({ engine = router, verify = verifyFirebaseToken, by
         if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 30000) throw failure(400, "INVALID_PROMPT", false);
         if (schema !== null && (typeof schema !== "object" || Array.isArray(schema) || JSON.stringify(schema).length > 20000)) throw failure(400, "INVALID_SCHEMA", false);
         if (!Number.isInteger(maxOutputTokens) || maxOutputTokens < 1 || maxOutputTokens > 4096) throw failure(400, "INVALID_OUTPUT_LIMIT", false);
+        const input={prompt,schema,maxOutputTokens,allowExternalFallback:data?.allowExternalFallback===true};
+        if(path==="/generate"&&data?.stream===true&&!input.allowExternalFallback&&request.headers.get("Accept")?.includes("application/x-ndjson")&&typeof engine.stream==="function"&&env.ENABLE_STORY_STREAM==="true"){
+          return streamResponse(engine,env,identity,input,request,origin);
+        }
         let result;
         if(path==="/byok"){activeByok.add(identity.sub);try{result=await byok(data?.credential,{prompt,schema,maxOutputTokens});}finally{activeByok.delete(identity.sub);}}
-        else result = await engine.generate(env, identity.sub, { prompt, schema, maxOutputTokens, allowExternalFallback: data?.allowExternalFallback === true });
+        else result = await engine.generate(env, identity.sub, input);
         return respond({ success: true, ...result });
       } catch (error) {
         const known = ["INVALID_REQUEST_BODY", "INVALID_JSON", "REQUEST_TOO_LARGE", "INVALID_PROMPT", "INVALID_SCHEMA", "INVALID_OUTPUT_LIMIT", "AI_CONFIGURATION", "AI_QUOTA", "AI_WORKER_TIMEOUT", "AI_BUSY", "AI_PROVIDER", "AI_RESPONSE_INVALID","BYOK_REQUIRED","BYOK_KEY_INVALID","BYOK_MODEL_INVALID","BYOK_DISABLED"];
