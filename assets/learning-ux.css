@@ -1,0 +1,91 @@
+/* Learning UX refresh: reuse the original visual tokens and existing static layout. */
+:root{
+ --rr-danger:#a5243e;--rr-danger-bg:#fff1f3;--rr-correct:#11634a;--rr-correct-bg:#e8f8f0;
+ --rr-wrong:#9b2537;--rr-wrong-bg:#fff0f2;
+ --rr-trash-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h16M9%206V3h6v3M6%206l1%2015h10l1-15M10%2010v7m4-7v7%22%2F%3E%3C%2Fsvg%3E");
+}
+html.dark{--rr-danger:#ffb1bf;--rr-danger-bg:#3c1d2b;--rr-correct:#a4f0ca;--rr-correct-bg:#15382d;--rr-wrong:#ffb8c2;--rr-wrong-bg:#432532}
+body[data-rr-page=wordquiz] #rrWordQuiz{display:block!important}
+#rrNavQuiz{--rr-motion-icon:var(--rr-motion-words)}
+#rrWqHome{grid-column:1/-1;justify-self:start}
+#rrWordQuiz .rr-wordquiz-layout{display:grid;grid-template-columns:minmax(205px,.8fr) minmax(0,1.65fr);gap:16px;align-items:start}
+#rrWordQuiz .rr-wordquiz-setup{display:grid;gap:10px;min-width:0}
+#rrWordQuiz .rr-wordquiz-setup h3,#rrWqIntro h3,#rrWqResult h3{font-size:19px;font-weight:700}
+#rrWordQuiz .rr-wordquiz-setup select,#rrSettingsDialog :is(select,input[type=range]){width:100%;max-width:100%;min-height:44px}
+#rrWordQuiz .rr-wordquiz-setup label,#rrSettingsDialog label{font-weight:650}
+#rrWordQuiz select,#rrSettingsDialog select{border:1px solid var(--line);background:var(--surface);padding:8px 12px;color:var(--ink)}
+#rrWordQuiz .rr-wordquiz-play{min-height:310px;display:grid;gap:18px;min-width:0}
+#rrWordQuiz [hidden],.rr-ux-dialog [hidden]{display:none!important}
+.rr-wq-meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:600}
+#rrWqProgress{width:100%;height:8px;accent-color:var(--blue)}
+#rrWqQuestion{display:grid;gap:12px}
+#rrWqWord{font-size:clamp(30px,4.8vw,52px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere;font-weight:700;color:var(--ink)}
+#rrWqContext{font-size:16px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+#rrWqOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rrWqOptions button{min-width:0;min-height:66px;padding:14px;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+#rrWqOptions button:not(:disabled):hover{border-color:var(--blue);background:var(--selected);text-decoration:none}
+#rrWqOptions button[data-result=correct],#rrWqFeedback[data-result=correct]{color:var(--rr-correct)!important;background:var(--rr-correct-bg)!important;border-color:var(--rr-correct)!important}
+#rrWqOptions button[data-result=wrong],#rrWqFeedback[data-result=wrong]{color:var(--rr-wrong)!important;background:var(--rr-wrong-bg)!important;border-color:var(--rr-wrong)!important}
+#rrWqOptions button[data-result=neutral]{opacity:.7}
+#rrWqFeedback{border:1px solid var(--line);padding:14px;line-height:1.65}
+#rrWqResult{display:grid;gap:10px}
+#rrWqResultScore{font-size:22px;font-weight:650}
+#rrWqMistakes ul{list-style:disc;padding-left:20px;line-height:1.65;margin:8px 0}
+#rrWqMistakes h4{font-weight:700}
+#rrWqQuit{justify-self:start;font-size:13px}
+html body[data-rr-page] [data-rr-delete=true]{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;color:var(--rr-danger)!important}
+html body[data-rr-page] [data-rr-delete=true]:hover{background:var(--rr-danger-bg)!important}
+html body[data-rr-page] [data-rr-delete=true]::before,.rr-delete-emblem::before{content:"";display:inline-block;width:17px;height:17px;flex:0 0 17px;background:currentColor;mask:var(--rr-trash-icon) center/contain no-repeat}
+html body[data-rr-page] #saveWordBtn[data-rr-delete=true]{background:var(--rr-danger-bg)!important;color:var(--rr-danger)!important}
+html body[data-rr-page] [data-rr-delete=true].hidden{display:none!important}
+html body[data-rr-page] .rr-ux-dialog{position:fixed;margin:auto;width:min(calc(100% - 32px),450px);max-height:calc(100dvh - 32px);overflow:auto;padding:22px;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:14px!important;box-shadow:0 24px 90px #10233a45}
+html body[data-rr-page] .rr-ux-dialog:not([open]){display:none!important}
+.rr-ux-dialog::backdrop{background:#101827a6;backdrop-filter:blur(3px)}
+.rr-dialog-head{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:15px}
+.rr-dialog-head h2{font-size:21px;font-weight:700;margin:0;flex:1}
+.rr-delete-emblem{height:40px;width:40px;display:inline-grid;place-items:center;color:var(--rr-danger);background:var(--rr-danger-bg);border-radius:10px}
+#rrDeleteMessage{overflow-wrap:anywhere;line-height:1.7}
+.rr-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.rr-ux-dialog button,#welcomeGuideOverlay .rr-guide-steps button{min-height:44px;padding:9px 14px;border:1px solid var(--line);font-weight:600;background:var(--surface);color:var(--ink)}
+.rr-ux-dialog .rr-danger{color:white!important;background:#a5243e!important;border-color:#a5243e!important}
+html body[data-rr-page] .rr-settings-dialog{width:min(calc(100% - 32px),600px)}
+.rr-setting-group{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.rr-setting-group h3{font-size:16px;font-weight:700;grid-column:1/-1}
+.rr-setting-group p{grid-column:1/-1;margin:0;font-size:13px}
+.rr-setting-group button{min-width:0;white-space:normal;text-align:center}
+.rr-setting-group #rrSettingsFocus,.rr-setting-group #rrSettingsReset,.rr-setting-group #rrSettingsGuide{grid-column:1/-1}
+#rrSettingsTheme[aria-pressed=true],#rrMotionControl[aria-pressed=true],#rrSettingsHighlight[aria-pressed=true]{border-color:var(--blue);color:var(--rr31-read);background:var(--selected)}
+#rrMotionControl:disabled{opacity:.7;cursor:not-allowed}
+#rrMain #rrWorkspace .rr-motion-hero .rr-motion-visual{transform:none!important;will-change:auto!important}
+html body #rrMain #rrWorkspace .rr-motion-hero{min-height:clamp(230px,26vw,320px)!important}
+#rrMain #rrWorkspace .rr-motion-hero .rr22-hero-copy{grid-column:1/-1}
+html body #welcomeGuideOverlay .f-book{width:min(100%,620px)!important}
+#rrMain .rr-quiz-link{border:1px solid var(--line)!important}
+#welcomeGuideOverlay .rr-guide-steps{padding:0;list-style:none;display:grid;gap:10px;margin:16px 0}
+#welcomeGuideOverlay .rr-guide-steps li{border-bottom:1px solid var(--line);padding:0 0 12px;line-height:1.55}
+#welcomeGuideOverlay .rr-guide-steps strong{font-size:15px;font-weight:700}
+#welcomeGuideOverlay .rr-guide-steps p{color:var(--muted)!important;margin:4px 0!important;font-size:13px}
+#welcomeGuideOverlay .rr-guide-steps button{font-size:12px;min-height:40px;margin-top:4px}
+.rr-cat-flight{position:fixed;width:96px;height:70px;z-index:140;pointer-events:none;display:grid;justify-items:center;align-items:end;filter:drop-shadow(0 4px 6px #14294730)}
+.rr-cat-mini{display:block;position:relative;width:58px;height:43px;color:#263953}
+.rr-cat-body{position:absolute;left:7px;top:22px;width:35px;height:21px;border-radius:50%!important;background:#263953}
+.rr-cat-head{position:absolute;left:26px;top:4px;width:32px;height:30px;border-radius:12px!important;background:#263953}
+.rr-cat-head::before,.rr-cat-head::after{content:"";position:absolute;top:-6px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #263953}
+.rr-cat-head::before{left:0;transform:rotate(-14deg)}.rr-cat-head::after{right:0;transform:rotate(14deg)}
+.rr-cat-head{background:radial-gradient(circle at 30% 52%,#fff 0 1.7px,transparent 2px),radial-gradient(circle at 72% 52%,#fff 0 1.7px,transparent 2px),#263953}
+.rr-cat-tail{position:absolute;left:0;top:17px;width:18px;height:21px;border:5px solid #263953;border-right:0;border-top:0;border-radius:0 0 0 15px!important;transform:rotate(-32deg)}
+.rr-cat-paw{position:absolute;left:40px;top:31px;width:15px;height:9px;background:#263953;border-radius:10px!important;transform:rotate(-25deg)}
+.rr-cat-word{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#112b56!important;background:#f0f5ff!important;border:1px solid #a0b9ee;padding:2px 8px;font-size:12px;font-weight:750;border-radius:7px!important}
+@media(max-width:700px){
+ #rrWordQuiz .rr-wordquiz-layout{grid-template-columns:1fr}
+ #rrWqOptions{grid-template-columns:1fr}
+ #rrWordQuiz .rr-wordquiz-play{min-height:250px}
+ .rr-setting-group{grid-template-columns:minmax(0,1fr)}
+ html body[data-rr-page] .rr-ux-dialog{padding:16px}
+ .rr-dialog-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.rr-cat-flight{display:none!important}}
+body[data-rr-effects=off] .rr-cat-flight{display:none!important}
+@media(forced-colors:active){#rrWqOptions button[data-result=correct],#rrWqOptions button[data-result=wrong]{outline:2px solid Highlight}}
+html body[data-rr-page] .rr-cat-head{background-image:radial-gradient(circle at 30% 52%,#fff 0 1.7px,transparent 2px),radial-gradient(circle at 72% 52%,#fff 0 1.7px,transparent 2px)!important}
+#rrNavQuiz{--rr-motion-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22m6%2010%202%202%203-4m3%202h4M6%2016h12%22%2F%3E%3C%2Fsvg%3E")}

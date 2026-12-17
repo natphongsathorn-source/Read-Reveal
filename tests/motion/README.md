@@ -1,4 +1,6 @@
-# Motion Edition — QA & release notes
+# Motion Edition — historical QA & release notes
+
+**Superseded by Learning UX refresh (#91)**: home photo remains static; motion preference controls the vocabulary-save cat only. See docs/studio/LEARNING_UX.md. The test fixtures in this folder now target the interaction effect rather than the old scroll parallax. Historical results below apply to #83, not the new revision.
 
 Issue #83; base main `e8096e1ac95af4d8ae1d6852f24511407ebd8af5`.
 

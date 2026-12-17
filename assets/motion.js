@@ -1,53 +1,65 @@
-/* Home-only scroll parallax. Progressive enhancement; never blocks navigation,
-   reading, authentication or data operations. No external APIs. */
+/* Interaction-only effects. The home photo stays static. No network or user storage. */
 (() => {
   'use strict';
-  const workspace = document.getElementById('rrWorkspace');
-  const hero = workspace?.querySelector('.rr-motion-hero');
-  const control = document.getElementById('rrMotionControl');
-  if (!hero || !control) return;
-  const key = 'rr.motion.home.v1';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = true;
-  try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
-  let frame = 0;
-  function active() {
-    return enabled && !reduced.matches && document.body.dataset.rrPage === 'home' && !document.hidden;
+  const control=document.getElementById('rrMotionControl');
+  if(!control)return;
+  const key='rr.effects.v1';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled=true,active=null;
+  try{const saved=localStorage.getItem(key);enabled=saved?saved!=='off':localStorage.getItem('rr.motion.home.v1')!=='off';}catch{}
+  const allowed=()=>enabled&&!reduced.matches&&!document.hidden;
+  function cancel(){
+    if(!active)return;
+    const old=active;active=null;
+    old.animation?.cancel();old.node.remove();
   }
-  function render() {
-    frame = 0;
-    if (!active()) {
-      hero.style.removeProperty('--rr-motion-y');
-      return;
-    }
-    const rect = hero.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
-    const header = document.querySelector('header.sticky');
-    const top = header?.getBoundingClientRect().bottom || 0;
-    const distance = Math.min(36, Math.max(0, (top - rect.top + 40) * 0.16));
-    hero.style.setProperty('--rr-motion-y', distance.toFixed(2) + 'px');
+  function sync(){
+    const on=enabled&&!reduced.matches;
+    document.body.dataset.rrEffects=on?'on':'off';
+    const workspace=document.getElementById('rrWorkspace');if(workspace)workspace.dataset.motion='off';
+    control.setAttribute('aria-pressed',String(on));
+    control.textContent=reduced.matches?'ปิดตามการตั้งค่าอุปกรณ์':on?'เอฟเฟกต์: เปิด':'เอฟเฟกต์: ปิด';
+    control.disabled=reduced.matches;
+    if(!allowed())cancel();
   }
-  function schedule() {
-    if (!frame) frame = window.requestAnimationFrame(render);
-  }
-  function sync() {
-    workspace.dataset.motion = enabled && !reduced.matches ? 'on' : 'off';
-    control.setAttribute('aria-pressed', String(workspace.dataset.motion === 'on'));
-    control.textContent = reduced.matches ? 'ลดการเคลื่อนไหว (ระบบ)' : enabled ? 'ภาพเคลื่อนไหว: เปิด' : 'ภาพเคลื่อนไหว: ปิด';
-    control.disabled = reduced.matches;
-    if (!active()) hero.style.removeProperty('--rr-motion-y');
-    schedule();
-  }
-  control.addEventListener('click', () => {
-    enabled = !enabled;
-    try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
-    sync();
+  control.addEventListener('click',()=>{
+    if(reduced.matches)return;
+    enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off');}catch{}sync();
   });
-  control.hidden = false;
-  reduced.addEventListener?.('change', sync);
-  window.addEventListener('scroll', () => { if (active()) schedule(); }, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  document.addEventListener('visibilitychange', sync);
-  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-rr-page'] });
+  const visible=rect=>!!rect&&rect.width>0&&rect.height>0&&rect.bottom>0&&rect.right>0&&rect.top<innerHeight&&rect.left<innerWidth;
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  function saved(anchor,destination,word){
+    if(!allowed()||document.body.dataset.rrPage!=='reader'||!anchor?.getBoundingClientRect)return false;
+    const from=anchor.getBoundingClientRect(),to=destination?.getBoundingClientRect?.();
+    if(!visible(from))return false;
+    cancel();
+    const sprite=document.createElement('div');sprite.className='rr-cat-flight';sprite.setAttribute('aria-hidden','true');
+    const cat=document.createElement('span');cat.className='rr-cat-mini';
+    for(const name of ['tail','body','head','paw']){const part=document.createElement('span');part.className='rr-cat-'+name;cat.appendChild(part);}
+    const card=document.createElement('span');card.className='rr-cat-word';card.textContent=String(word||'').slice(0,24);
+    sprite.appendChild(cat);sprite.appendChild(card);
+    const x=clamp(from.left+from.width/2-48,4,Math.max(4,innerWidth-100)),y=clamp(from.top-50,4,Math.max(4,innerHeight-76));
+    sprite.style.left=x+'px';sprite.style.top=y+'px';
+    document.body.appendChild(sprite);
+    if(typeof sprite.animate!=='function'){sprite.remove();return false;}
+    const tx=visible(to)?clamp(to.left+to.width/2-48,4,Math.max(4,innerWidth-100))-x:0;
+    const ty=visible(to)?clamp(to.top-20,4,Math.max(4,innerHeight-76))-y:0;
+    const hop=Math.min(42,Math.max(0,y-4));
+    let animation;
+    try{animation=sprite.animate([
+      {transform:'translate(0, 8px) scale(.68)',opacity:0,offset:0},
+      {transform:'translate(0, 0) scale(1)',opacity:1,offset:.18},
+      {transform:'translate('+tx*.45+'px, '+Math.max(4-y,ty*.45-hop)+'px) rotate(-5deg)',opacity:1,offset:.52},
+      {transform:'translate('+tx+'px, '+ty+'px) scale(.48)',opacity:0,offset:1}
+    ],{duration:920,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'});}catch{sprite.remove();return false;}
+    active={node:sprite,animation};
+    const finish=()=>{if(active?.node===sprite){active=null;sprite.remove();}};
+    animation.onfinish=finish;animation.oncancel=finish;
+    return true;
+  }
+  reduced.addEventListener?.('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('resize',cancel,{passive:true});
+  window.rrEffects={saved,cancel};
   sync();
 })();

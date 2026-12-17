@@ -875,6 +875,8 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <link rel="stylesheet" href="./assets/motion.css">
   <link rel="stylesheet" href="./assets/story-stream.css">
   <script defer src="./assets/motion.js"></script>
+  <link rel="stylesheet" href="./assets/learning-ux.css">
+  <script defer src="./assets/word-quiz.js"></script>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -929,9 +931,10 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     <p>การเรียนรู้</p>
 <button type="button" id="rrNavVocabulary" data-page="vocabulary"><span class="rr-nav-label">คำศัพท์</span></button>
     <button type="button" id="sideReview">ทบทวน</button>
+    <button type="button" id="rrNavQuiz" data-page="wordquiz"><span class="rr-nav-label">ทายคำศัพท์</span></button>
 <button type="button" id="rrNavProgress" data-page="progress"><span class="rr-nav-label">พัฒนาการ</span></button>
     <p>เพิ่มเติม</p>
-    <button type="button" id="sideSettings">ตั้งค่าการอ่าน</button>
+    <button type="button" id="sideSettings">ตั้งค่า</button>
 
         <!-- Welcome guide: available to guests and signed-in learners -->
         <button id="openWelcomeGuideBtn" type="button" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition shadow-sm" title="ดูคำแนะนำการใช้งาน" aria-label="คู่มือ">
@@ -950,9 +953,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         <div class="rr-motion-visual" aria-hidden="true"></div>
         <div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>วันนี้อยากอ่านเรื่องอะไรดี?</p></div>
         <time id="rrClock" class="rr22-time tabular-nums"></time>
-        <button type="button" id="rrMotionControl" aria-label="ภาพเคลื่อนไหวตามการเลื่อน" aria-pressed="false" hidden>ภาพเคลื่อนไหว</button>
       </div>
     <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
+    <button id="rrWqHome" type="button" class="rr-action secondary rr-quiz-link">เล่นทายคำศัพท์ · 2 ตัวเลือก</button>
       
       <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted"><span class="rr-guest-only">บทอ่านทดลอง</span><span class="rr-private">อ่านต่อจากครั้งล่าสุด</span></div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend rr-private"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
     </div>
@@ -969,7 +972,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <button type="button" id="fRead" class="rr-action">ไปห้องอ่าน</button></div>
           <div class="f-log"><p>คำที่ลองแปลแล้ว</p><strong id="fCount"></strong><progress id="fTrial" max="3" value="0" aria-label="คำที่ลองแปลแล้ว"></progress>
           <button type="button" id="fLogLogin">เข้าสู่ระบบเพื่อบันทึกพัฒนาการ </button></div></div></div></div>
-    <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
+    <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" data-rr-delete="true" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
       <strong>อ่านฟรี</strong>
       <p class="mt-1 text-xs leading-relaxed">ลองแตะได้ 3 คำไม่ซ้ำกัน เข้าสู่ระบบฟรีเพื่ออ่านต่อและเก็บคำศัพท์</p>
@@ -977,6 +980,33 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
+    <section id="rrWordQuiz" data-rr-pages="wordquiz" aria-labelledby="rrWordQuizTitle">
+      <div class="rr-page-head"><h2 id="rrWordQuizTitle">ทายคำศัพท์</h2><p>เลือกคำแปลภาษาไทยที่ตรงที่สุด แล้วเรียนรู้ผ่านตัวอย่างจริง</p></div>
+      <div class="rr-wordquiz-layout">
+        <div class="rr-panel rr-wordquiz-setup">
+          <h3>เลือกรูปแบบการเล่น</h3>
+          <label for="rrWqLevel">ระดับภาษา (โดยประมาณ)</label><select id="rrWqLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+          <label for="rrWqTopic">หมวดคำศัพท์</label><select id="rrWqTopic"><option value="all">ทุกหมวด</option><option value="daily">ชีวิตประจำวัน</option><option value="work">การทำงานและการเรียน</option><option value="travel">การเดินทางและธรรมชาติ</option></select>
+          <p id="rrWqPool" class="rr-muted" aria-live="polite"></p>
+          <button id="rrWqStart" class="rr-action" type="button">เริ่มเล่น</button>
+          <p class="rr-muted">ฟรี · ไม่ต้องใช้ AI หรือ API Key · คะแนนเฉพาะรอบนี้</p>
+        </div>
+        <div class="rr-panel rr-wordquiz-play">
+          <div class="rr-wq-meta"><span id="rrWqCounter">พร้อมเริ่ม</span><span id="rrWqScore">คะแนน 0</span><span id="rrWqStreak">ตอบถูกติดกัน 0</span></div>
+          <progress id="rrWqProgress" value="0" max="1" aria-label="ความคืบหน้ารอบนี้"></progress>
+          <div id="rrWqIntro"><h3>สองตัวเลือก หนึ่งคำตอบ</h3><p>เลือกระดับและหมวดที่สนใจ แล้วกดเริ่มเล่นได้เลย</p></div>
+          <div id="rrWqQuestion" hidden>
+            <p class="rr-muted">คำนี้หมายถึงอะไรในประโยค?</p>
+            <h3 id="rrWqWord" lang="en" tabindex="-1"></h3>
+            <p id="rrWqContext" lang="en"></p>
+            <div id="rrWqOptions" role="group" aria-label="เลือกคำแปล"></div>
+            <div id="rrWqFeedback" role="status" aria-live="polite" hidden></div>
+            <button id="rrWqNext" class="rr-action" type="button" hidden>ข้อต่อไป</button><button id="rrWqQuit" type="button" class="rr-action secondary">จบรอบนี้และเลือกใหม่</button>
+          </div>
+          <div id="rrWqResult" hidden tabindex="-1"><h3>จบรอบแล้ว!</h3><p id="rrWqResultScore"></p><div id="rrWqMistakes"></div><button id="rrWqAgain" type="button" class="rr-action">เล่นอีกรอบ</button></div>
+        </div>
+      </div>
+    </section>
     <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>คลังบทอ่าน</h2><p>ค้นเรื่องที่ชอบ เลือกระดับที่ใช่ หรือกลับไปอ่านเรื่องที่คุณเขียน</p></div>
       <div class="rr-guest-only rr-panel"><span class="f-kicker">B1–B2　 /　 เรื่องทดลอง</span><h3 class="f-specimen" lang="en">The Vanishing of the Flannan Isles Lighthouse Keepers</h3><p>คนเฝ้าประภาคารสามคนหายไปจากเกาะกลางทะเล เกิดอะไรขึ้นในเดือนธันวาคม ปี 1900?</p><button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibraryGenre">แนวเรื่อง<select id="rrLibraryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label><label for="rrLibrarySource">แหล่งที่มา<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
       <!-- Article Cards -->
@@ -1146,9 +1176,9 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 
             <!-- Read Aloud Full Article & Delete Custom Article Button -->
             <div class="flex items-center gap-2">
-              <button id="deleteCustomArticleBtn" title="ลบบทความที่สร้างเองเรื่องนี้" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition" aria-label="ลบเรื่องนี้">
+              <button id="deleteCustomArticleBtn" data-rr-delete="true" title="ลบบทความที่สร้างเองเรื่องนี้" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition" aria-label="ลบเรื่องนี้">
                 
-                <span class="hidden sm:inline">ลบเรื่องนี้</span>
+                <span>ลบเรื่องนี้</span>
               </button>
               <button id="readFullArticleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
                 <span id="readFullIcon" aria-hidden="true" hidden></span>
@@ -1457,13 +1487,45 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     ข้อความแจ้งเตือน
   </div>
 
+  <dialog id="rrDeleteDialog" class="rr-ux-dialog" aria-labelledby="rrDeleteTitle" aria-describedby="rrDeleteMessage">
+    <div class="rr-dialog-head"><span class="rr-delete-emblem" aria-hidden="true"></span><h2 id="rrDeleteTitle">ยืนยันการลบ</h2></div>
+    <p id="rrDeleteMessage"></p>
+    <div class="rr-dialog-actions"><button id="rrDeleteCancel" type="button" autofocus>ยกเลิก</button><button id="rrDeleteConfirm" type="button" class="rr-danger">ยืนยันลบ</button></div>
+  </dialog>
+  <dialog id="rrSettingsDialog" class="rr-ux-dialog rr-settings-dialog" aria-labelledby="rrSettingsTitle">
+    <div class="rr-dialog-head"><h2 id="rrSettingsTitle">ตั้งค่า</h2><button type="button" id="rrSettingsClose">ปิด</button></div>
+    <p class="rr-muted">การตั้งค่าการอ่านและหน้าตาจดจำในเบราว์เซอร์นี้ ไม่เปลี่ยนข้อมูลบัญชี</p>
+    <section class="rr-setting-group"><h3>การแสดงผล</h3>
+      <label for="rrSettingsTheme">ธีมเว็บไซต์</label><button type="button" id="rrSettingsTheme" aria-pressed="false">ธีมสว่าง</button>
+      <label for="rrMotionControl">เอฟเฟกต์ตอบสนอง</label><button type="button" id="rrMotionControl" aria-pressed="false" disabled>เอฟเฟกต์ไม่พร้อม</button>
+      <p class="rr-muted">แสดงแมวและเอฟเฟกต์สั้น ๆ เมื่อบันทึกคำศัพท์สำเร็จ ไม่ทำให้ภาพพื้นหลังเคลื่อนเอง และเคารพค่าลดการเคลื่อนไหวของอุปกรณ์</p>
+    </section>
+    <section class="rr-setting-group"><h3>ห้องอ่าน</h3>
+      <label for="rrSettingsFont">แบบตัวอักษร</label><select id="rrSettingsFont"><option value="modern">Modern</option><option value="editorial">Book / Serif</option><option value="classic">Classic</option></select>
+      <label for="rrSettingsPaper">สีหน้ากระดาษ</label><select id="rrSettingsPaper"><option value="auto">ตามธีมระบบ</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select>
+      <label for="rrSettingsSize">ขนาดตัวอักษร <span id="rrSettingsSizeValue"></span></label><input type="range" id="rrSettingsSize" min="16" max="30" step="1">
+      <label for="rrSettingsLeading">ระยะห่างบรรทัด <span id="rrSettingsLeadingValue"></span></label><input type="range" id="rrSettingsLeading" min="1.4" max="2.2" step=".1">
+      <label for="rrSettingsSpeech">ความเร็วเสียงอ่าน</label><select id="rrSettingsSpeech"><option value="0.75">0.75×</option><option value="0.92">0.92×</option><option value="1">1×</option><option value="1.15">1.15×</option></select>
+      <button type="button" id="rrSettingsHighlight" aria-pressed="true">เน้นคำศัพท์: เปิด</button>
+      <button type="button" id="rrSettingsFocus">เปิดห้องอ่านแบบมีสมาธิ</button>
+      <button type="button" id="rrSettingsReset">คืนค่าการอ่านเริ่มต้น</button>
+    </section>
+    <section class="rr-setting-group"><h3>ความช่วยเหลือ</h3><button id="rrSettingsGuide" type="button">คู่มือการใช้งาน</button><p class="rr-muted">จัดการคลัง สำรองไฟล์ หรือแก้ไขข้อมูลส่วนตัวได้จากเมนูคำศัพท์และคลังเรื่อง</p></section>
+  </dialog>
   <!-- First-visit Welcome Guide -->
   <div id="welcomeGuideOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeGuideTitle">
     <div class="f-book">
       <div class="f-leaf">
         <button id="closeWelcomeGuideBtn" type="button" aria-label="ปิดคำแนะนำ">ปิด</button>
         <h2 id="welcomeGuideTitle">วิธีใช้งาน Read &amp; Reveal</h2>
-        <p>เลือกเรื่องภาษาอังกฤษที่อยากอ่าน เจอคำไหนไม่คุ้นก็แตะดูความหมายได้ตรงนั้นเลย</p>
+        <p>อ่านเรื่องที่ชอบ เรียนรู้คำใหม่ แล้วทบทวนจนจำได้</p>
+        <ol class="rr-guide-steps">
+          <li><strong>1. เลือกบทอ่าน</strong><p>เปิดคลังบทอ่าน เลือกระดับ A1–C2 และแนวที่สนใจ</p><button type="button" id="rrGuideLibrary">ไปคลังบทอ่าน</button></li>
+          <li><strong>2. แตะคำภาษาอังกฤษ</strong><p>ดูคำแปลตามบริบท คำอ่าน และฟังเสียงได้ในห้องอ่าน ลองตัวอย่างด้านล่าง</p></li>
+          <li><strong>3. เก็บและทบทวน</strong><p>เข้าสู่ระบบ Google กดเก็บเข้าคลังคำศัพท์ แล้วกลับมาทบทวนคำที่ถึงกำหนด</p></li>
+          <li><strong>4. เล่นทายคำศัพท์</strong><p>เลือกคำแปลจาก 2 ตัวเลือก พร้อมเฉลยทุกข้อ เล่นได้แม้ยังไม่เข้าสู่ระบบ</p><button type="button" id="rrGuideQuiz">ลองเล่น Quiz</button></li>
+          <li><strong>5. สร้างเรื่องของคุณ</strong><p>เข้าสู่ระบบ เลือกระดับ แนว และความยาว จากนั้นสร้างเรื่องด้วย AI (ขึ้นกับโควตาบริการ)</p></li>
+        </ol>
         <div class="f-sample">
           <div lang="en">There was a <button id="folioExample" aria-expanded="false" aria-controls="folioAnswer" type="button">subtle</button> change in her voice.</div>
           <p id="folioAnswer" aria-live="polite">ลองแตะคำที่ขีดเส้นใต้เพื่อดูคำแปล</p>
@@ -1787,8 +1849,56 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       });
     }
 
+    let rrDeleteResolve=null, rrVocabBusy=null, rrArticleBusy=null;
+    function rrDismissDelete(){
+      const dialog=document.getElementById('rrDeleteDialog');
+      if(rrDeleteResolve){ const resolve=rrDeleteResolve;rrDeleteResolve=null;resolve(false); }
+      if(dialog?.open)dialog.close?.();
+    }
+    function rrConfirmDelete(message){
+      const dialog=document.getElementById('rrDeleteDialog');
+      if(rrDeleteResolve)return Promise.resolve(false);
+      if(!dialog||typeof dialog.showModal!=='function')return Promise.resolve(window.confirm?.(message)===true);
+      document.getElementById('rrDeleteMessage').textContent=message;
+      return new Promise(resolve=>{
+        rrDeleteResolve=resolve;
+        const finish=answer=>{
+          if(rrDeleteResolve!==resolve)return;
+          const done=rrDeleteResolve;rrDeleteResolve=null;
+          if(dialog.open)dialog.close();
+          done(answer);
+        };
+        document.getElementById('rrDeleteConfirm').onclick=()=>finish(true);
+        document.getElementById('rrDeleteCancel').onclick=()=>finish(false);
+        dialog.oncancel=event=>{event.preventDefault();finish(false);};
+        dialog.onclose=()=>{if(!dialog.open)finish(false);};
+        try{dialog.showModal();document.getElementById('rrDeleteCancel').focus?.();}catch{finish(false);}
+      });
+    }
+    function rrWordKey(word){return String(word||'').toLowerCase();}
+    async function rrDeleteWords(words, message){
+      const session=captureSession();
+      if(!session.uid||!sessionIsCurrent(session)||rrVocabBusy||rrSavePending||!words.length)return;
+      const unique=[...new Map(words.map(word=>[rrWordKey(word),word])).values()];
+      if(!await rrConfirmDelete(message)||!sessionIsCurrent(session)||rrVocabBusy||rrSavePending)return;
+      const op={session};rrVocabBusy=op;
+      let success=0,failed=0;
+      try{
+        for(const word of unique){
+          if(!sessionIsCurrent(session))return;
+          if(!savedVocab.some(item=>rrWordKey(item.word)===rrWordKey(word)))continue;
+          const ok=await deleteVocabItemFromCloud(word);
+          if(!sessionIsCurrent(session))return;
+          if(ok){savedVocab=savedVocab.filter(item=>rrWordKey(item.word)!==rrWordKey(word));success++;}
+          else failed++;
+        }
+        syncVocabStorage();renderVocabDrawerContent();updateSaveButtonState();
+        showToast(failed?'ลบสำเร็จ '+success+' คำ · ลบไม่สำเร็จ '+failed+' คำ':success?'ลบคำศัพท์แล้ว '+success+' คำ':'ไม่พบคำที่จะลบ');
+      }finally{if(rrVocabBusy===op)rrVocabBusy=null;}
+    }
     function resetAccountState() {
       // Invalidate work before disposing subscriptions or clearing UI.
+      rrDismissDelete();rrVocabBusy=null;rrArticleBusy=null;window.rrEffects?.cancel?.();window.rrWordQuiz?.reset?.();
       rr41Disconnect();rr3Reset();rrResetPersonal();
       rrEl('rr5Alternative').hidden=true;
       accountEpoch += 1;
@@ -1808,6 +1918,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       articles = [...INITIAL_ARTICLES,...rr41PublicStories];
       currentArticleId = INITIAL_ARTICLES[0].id;
       savedVocab = [];
+      saveWordBtn.disabled=false;
       learningActivity = [];
       reviewQueue = [];
       reviewSessionTotal = reviewSessionDone = 0;
@@ -2097,23 +2208,27 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
 
     async function deleteCustomArticleFromCloud(articleId) {
-      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
+      const session=captureSession();
+      if (!db || !session.uid || !sessionIsCurrent(session)) return false;
       try {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customArticles', articleId);
+        const ref = doc(db, 'artifacts', appId, 'users', session.uid, 'customArticles', articleId);
         await deleteDoc(ref);
+        return true;
       } catch (e) {
-        showToast('ลบบทความจากคลาวด์ไม่สำเร็จ');
+        return false;
       }
     }
 
     async function deleteGeneratedStoryFromCloud(storyId) {
-      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
+      const session=captureSession();
+      if (!db || !session.uid || !sessionIsCurrent(session)) return false;
       try {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'generatedStories', storyId);
+        const ref = doc(db, 'artifacts', appId, 'users', session.uid, 'generatedStories', storyId);
         await deleteDoc(ref);
+        return true;
       } catch (e) {
-        console.error('Delete generated story error:', e);
-        showToast('ลบ Story จากคลาวด์ไม่สำเร็จ');
+        console.error('Delete generated story error:');
+        return false;
       }
     }
 
@@ -2146,13 +2261,16 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
 
     async function deleteVocabItemFromCloud(word) {
-      if (!db || !currentUser || !sessionIsCurrent(captureSession())) return;
+      const session=captureSession();
+      if (!db || !session.uid || !sessionIsCurrent(session)) return false;
       try {
         const safeId = word.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'savedVocab', safeId);
+        const ref = doc(db, 'artifacts', appId, 'users', session.uid, 'savedVocab', safeId);
         await deleteDoc(ref);
+        return true;
       } catch (e) {
-        console.error('Delete vocab error:', e);
+        console.error('Delete vocab error:');
+        return false;
       }
     }
 
@@ -2944,11 +3062,13 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       if (isSaved) {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
         saveWordIcon.dataset.state = "saved";
-        saveWordText.textContent = 'บันทึกแล้ว · กดเพื่อนำออก';
+        saveWordText.textContent = 'บันทึกแล้ว · นำออก';
+        saveWordBtn.dataset.rrDelete='true';
       } else {
         saveWordBtn.className = 'w-full py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition';
         saveWordIcon.dataset.state = "unsaved";
         saveWordText.textContent = 'เก็บเข้าคลังคำศัพท์';
+        saveWordBtn.dataset.rrDelete='false';
       }
     }
 
@@ -3687,15 +3807,11 @@ Return JSON with:
           const statusClass = status === 'due' || status === 'new' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : status === 'mastered' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300';
           const card = document.createElement('div');
           card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-start justify-between gap-3';
-          card.innerHTML = '<div class="min-w-0 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-sans font-bold text-base text-slate-900 dark:text-white">' + escapeHtml(item.word) + '</span><span class="text-[11px] font-sans text-slate-400">' + escapeHtml(item.phonetic || '') + '</span><button class="speak-saved-btn text-xs" title="ฟังเสียง">ฟังเสียง</button>' + (item.savedAt ? '<span class="text-[10px] text-slate-400">• ' + escapeHtml(item.savedAt) + '</span>' : '') + '</div><span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold ' + statusClass + '">' + getVocabStatusLabel(item) + '</span><div class="text-sm font-semibold text-amber-700 dark:text-amber-400">' + escapeHtml(item.meaning) + '</div><p class="text-xs text-slate-500 dark:text-slate-400">' + escapeHtml(item.explanation || '') + '</p></div><button class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1 shrink-0" title="ลบคำนี้">ลบ</button>';
+          card.innerHTML = '<div class="min-w-0 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-sans font-bold text-base text-slate-900 dark:text-white">' + escapeHtml(item.word) + '</span><span class="text-[11px] font-sans text-slate-400">' + escapeHtml(item.phonetic || '') + '</span><button class="speak-saved-btn text-xs" title="ฟังเสียง">ฟังเสียง</button>' + (item.savedAt ? '<span class="text-[10px] text-slate-400">• ' + escapeHtml(item.savedAt) + '</span>' : '') + '</div><span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold ' + statusClass + '">' + getVocabStatusLabel(item) + '</span><div class="text-sm font-semibold text-amber-700 dark:text-amber-400">' + escapeHtml(item.meaning) + '</div><p class="text-xs text-slate-500 dark:text-slate-400">' + escapeHtml(item.explanation || '') + '</p></div><button type="button" class="delete-saved-btn text-slate-400 hover:text-rose-500 text-xs p-1 shrink-0" data-rr-delete="true" title="ลบคำนี้">ลบ</button>';
           card.querySelector('.speak-saved-btn').onclick = () => speakEnglish(item.word);
-          card.querySelector('.delete-saved-btn').onclick = () => {
-            const index = savedVocab.findIndex(entry => String(entry.word).toLowerCase() === String(item.word).toLowerCase());
-            const removed = index >= 0 ? savedVocab.splice(index, 1)[0] : null;
-            if (removed) deleteVocabItemFromCloud(removed.word);
-            renderVocabDrawerContent();
-            updateSaveButtonState();
-          };
+          const trash=card.querySelector('.delete-saved-btn'), deleteSession=captureSession();
+          trash.setAttribute('aria-label','ลบคำว่า '+item.word);
+          trash.onclick=()=>{if(sessionIsCurrent(deleteSession))return rrDeleteWords([item.word],'ลบคำว่า “'+item.word+'” และประวัติการทบทวนออกจากคลังส่วนตัวหรือไม่?');};
           vocabListView.appendChild(card);
         });
       } else {
@@ -3939,34 +4055,21 @@ Return JSON with:
       });
     };
     document.getElementById('deleteCustomArticleBtn').onclick = async () => {
-      const session = captureSession();
-      if (!session.uid || !sessionIsCurrent(session)) return;
-      const idx = customArticles.findIndex(c => c.id === currentArticleId);
-      if (idx === -1) return;
-      stopFullReading();
-      const deletedArticle = customArticles[idx];
-      const deletedId = currentArticleId;
-      if (deletedArticle.storageType === 'generated') {
-        generatedStories = generatedStories.filter(story => story.id !== deletedId);
-        if (!deletedArticle.localOnly) await deleteGeneratedStoryFromCloud(deletedId);
-      } else {
-        userCustomArticles = userCustomArticles.filter(article => article.id !== deletedId);
-        await deleteCustomArticleFromCloud(deletedId);
-      }
-      if (!sessionIsCurrent(session)) return;
-      if (lastGeneratedStoryId === deletedId) {
-        lastGeneratedStoryId = null;
-        rrClearStreamPreview();
-        setAiGenerationState('idle', 'พร้อมสร้าง Story', 'Story นี้ไม่อยู่ในคลังแล้ว');
-      }
-      customArticles = [...generatedStories, ...userCustomArticles]
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      articles = rr3Library();
-      currentArticleId = articles[0].id;
-      resetInspector();
-      renderArticleTabs();
-      renderCurrentArticle();
-      showToast('ลบบทความที่สร้างเองเรียบร้อยแล้ว');
+      const session=captureSession(), deletedArticle=customArticles.find(c=>c.id===currentArticleId);
+      if(!session.uid||!sessionIsCurrent(session)||!deletedArticle||rrArticleBusy)return;
+      const deletedId=deletedArticle.id;
+      if(!await rrConfirmDelete('ลบเรื่อง “'+deletedArticle.title+'” ออกจากคลังส่วนตัวหรือไม่? การลบไม่สามารถย้อนกลับได้')||!sessionIsCurrent(session)||rrArticleBusy||!customArticles.some(c=>c.id===deletedId))return;
+      const op={session};rrArticleBusy=op;
+      try{
+        const ok=deletedArticle.storageType==='generated'?(deletedArticle.localOnly===true||await deleteGeneratedStoryFromCloud(deletedId)):await deleteCustomArticleFromCloud(deletedId);
+        if(!sessionIsCurrent(session))return;
+        if(!ok){showToast('ลบเรื่องไม่สำเร็จ กรุณาลองอีกครั้ง');return;}
+        generatedStories=generatedStories.filter(story=>story.id!==deletedId);
+        userCustomArticles=userCustomArticles.filter(article=>article.id!==deletedId);
+        if(lastGeneratedStoryId===deletedId){lastGeneratedStoryId=null;rrClearStreamPreview();setAiGenerationState('idle','พร้อมสร้าง Story','Story นี้ไม่อยู่ในคลังแล้ว');}
+        if(currentArticleId===deletedId)stopFullReading();
+        refreshPersonalArticles();showToast('ลบเรื่องแล้ว');
+      }finally{if(rrArticleBusy===op)rrArticleBusy=null;}
     };
 
     // Highlight toggle
@@ -4003,9 +4106,11 @@ Return JSON with:
     document.getElementById('pronounceSentenceBtn').onclick = () => {
       if (currentInspectedData) speakEnglish(currentInspectedData.sentence);
     };
-    saveWordBtn.onclick = () => {
-      if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession()) || !currentInspectedData) return;
-      const idx = savedVocab.findIndex(v => v.word.toLowerCase() === currentInspectedData.word.toLowerCase());
+    saveWordBtn.onclick = async () => {
+      const session=captureSession();
+      if (!isGoogleSignedIn() || !sessionIsCurrent(session) || !currentInspectedData || rrVocabBusy || rrSavePending) return;
+      const inspected=currentInspectedData;
+      const idx = savedVocab.findIndex(v => rrWordKey(v.word) === rrWordKey(inspected.word));
       if (idx === -1) {
         const newItem = {
           word: currentInspectedData.word,
@@ -4023,16 +4128,19 @@ Return JSON with:
           nextReviewAt: Date.now(),
           lastReviewedAt: null
         };
-        savedVocab.unshift(newItem);
-        saveVocabItemToCloud(newItem);
-        showToast(`บันทึกคำว่า "${currentInspectedData.word}" ลงคลาวด์แล้ว`);
+        const op={session};rrVocabBusy=op;saveWordBtn.disabled=true;
+        try{
+          const ok=await saveVocabItemToCloud(newItem);
+          if(!sessionIsCurrent(session))return;
+          if(!ok){showToast('บันทึกคำศัพท์ไม่สำเร็จ กรุณาลองอีกครั้ง');return;}
+          if(!savedVocab.some(item=>rrWordKey(item.word)===rrWordKey(newItem.word)))savedVocab.unshift(newItem);
+          syncVocabStorage();updateSaveButtonState();
+          showToast('เก็บคำว่า “'+newItem.word+'” เข้าคลังแล้ว');
+          if(currentInspectedData===inspected&&document.body.dataset.rrPage==='reader')window.rrEffects?.saved?.(saveWordBtn,document.getElementById('openVocabDrawerBtn'),newItem.word);
+        }finally{if(rrVocabBusy===op){rrVocabBusy=null;saveWordBtn.disabled=false;}}
       } else {
-        const removed = savedVocab.splice(idx, 1)[0];
-        if (removed) deleteVocabItemFromCloud(removed.word);
-        showToast(`ลบคำว่า "${currentInspectedData.word}" ออกจากคลังแล้ว`);
+        await rrDeleteWords([inspected.word],'ลบคำว่า “'+inspected.word+'” และประวัติการทบทวนออกจากคลังส่วนตัวหรือไม่?');
       }
-      syncVocabStorage();
-      updateSaveButtonState();
     };
 
     // Export / Import Backup Listeners
@@ -4081,42 +4189,12 @@ Return JSON with:
     };
 
     function renderClearButtonState() {
-      const wrapper = document.getElementById('clearVocabWrapper');
-      if (!confirmClearPending) {
-        wrapper.innerHTML = `
-          <button id="clearAllVocabBtn" class="text-xs font-semibold text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
-            ล้างคำศัพท์ทั้งหมด
-          </button>
-        `;
-        document.getElementById('clearAllVocabBtn').onclick = () => {
-          if (savedVocab.length === 0) return;
-          confirmClearPending = true;
-          renderClearButtonState();
-        };
-      } else {
-        wrapper.innerHTML = `
-          <span class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">ยืนยันลบ?</span>
-          <button id="confirmClearYesBtn" class="text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg transition">
-            ลบเลย
-          </button>
-          <button id="confirmClearNoBtn" class="text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg transition">
-            ยกเลิก
-          </button>
-        `;
-        document.getElementById('confirmClearYesBtn').onclick = () => {
-          savedVocab.forEach(item => deleteVocabItemFromCloud(item.word));
-          savedVocab = [];
-          confirmClearPending = false;
-          renderClearButtonState();
-          renderVocabDrawerContent();
-          updateSaveButtonState();
-          showToast('ล้างคำศัพท์ทั้งหมดเรียบร้อย');
-        };
-        document.getElementById('confirmClearNoBtn').onclick = () => {
-          confirmClearPending = false;
-          renderClearButtonState();
-        };
-      }
+      const wrapper=document.getElementById('clearVocabWrapper');
+      wrapper.innerHTML='<button id="clearAllVocabBtn" type="button" data-rr-delete="true" class="text-xs font-semibold text-rose-500">ล้างคำศัพท์ทั้งหมด</button>';
+      document.getElementById('clearAllVocabBtn').onclick=()=>{
+        const words=savedVocab.map(item=>item.word);
+        return rrDeleteWords(words,'ลบคำศัพท์ทั้งหมด '+words.length+' คำและประวัติการทบทวนจากคลังส่วนตัวหรือไม่? การลบไม่สามารถย้อนกลับได้');
+      };
     }
     renderClearButtonState();
 
@@ -4373,7 +4451,7 @@ Return JSON with:
       btn.textContent=exists?'อยู่ในคลังแล้ว':'เก็บเข้าคลัง';btn.disabled=exists||Boolean(rrSavePending);
     }
     async function rrSaveDaily() {
-      const session=captureSession();if(!session.uid||!sessionIsCurrent(session)||rrSavePending)return;
+      const session=captureSession();if(!session.uid||!sessionIsCurrent(session)||rrSavePending||rrVocabBusy)return;
       const [word,phonetic,pos,meaning,sentence]=rrToday();
       if(savedVocab.some(item=>String(item.word).toLowerCase()===word))return;
       const op={session};rrSavePending=op;rrRenderDailySave();
@@ -4406,7 +4484,7 @@ Return JSON with:
       const hour=now.getHours(),part=hour>=5&&hour<12?'morning':hour>=12&&hour<17?'afternoon':hour>=17&&hour<20?'evening':'night';
       rrEl('rrWorkspace').dataset.part=part;rrEl('rrGreeting').textContent={morning:'อรุณสวัสดิ์',afternoon:'สวัสดีตอนบ่าย',evening:'สวัสดีตอนเย็น',night:'สวัสดีตอนค่ำ'}[part];
       const session=captureSession(),rect=articleContentEl.getBoundingClientRect?.();
-      const blocked=['welcomeGuideOverlay','guestSignupOverlay','aiModalOverlay','learningProgressOverlay','smartReviewOverlay','vocabDrawerOverlay'].some(id=>{const node=rrEl(id);return node&&!node.classList.contains('hidden');});
+      const blocked=rrEl('rrSettingsDialog')?.open||rrEl('rrDeleteDialog')?.open||['welcomeGuideOverlay','guestSignupOverlay','aiModalOverlay','learningProgressOverlay','smartReviewOverlay','vocabDrawerOverlay'].some(id=>{const node=rrEl(id);return node&&!node.classList.contains('hidden');});
       const active=document.body.dataset.rrPage==='reader'&&rrEl('readerCard').dataset.rr3Mode!=='listen'&&rrUid&&session.uid===rrUid&&sessionIsCurrent(session)&&!document.hidden&&!blocked&&rect&&rect.bottom>0&&rect.top<window.innerHeight;
       if(active&&rrLastTick){
         const elapsed=stamp-rrLastTick;if(elapsed>0&&elapsed<=6000){
@@ -4422,9 +4500,10 @@ Return JSON with:
     for(const [id,key] of Object.entries({rrFont:'font',rrPaper:'paper',rrSize:'size',rrLeading:'leading',rrSpeech:'speech'}))rrEl(id).onchange=()=>{rrType[key]=['size','leading','speech'].includes(key)?Number(rrEl(id).value):rrEl(id).value;rrApplyType();if(key==='size'){fontScale=Math.round(rrType.size/19*100);rrEl('fontSizeLabel').textContent=fontScale+'%';}};
     rrEl('rrResetType').onclick=()=>{rrType={...rrDefaults};fontScale=100;rrEl('fontSizeLabel').textContent='100%';rrApplyType();};
     rrEl('rrGoalSelect').onchange=()=>{if(!rrUid||!sessionIsCurrent(captureSession()))return;rrPersonal.goal=rrValidPersonal({goal:Number(rrEl('rrGoalSelect').value)}).goal;rrPersist();rrRenderGoal();};
-    rrEl('rrClearLocal').onclick=()=>{
-      if(!rrUid||!sessionIsCurrent(captureSession()))return;
-      rrPersonal.days={};rrLastTick=0;const cleared=rrPersist();rrRenderGoal();rrRenderLearning();rrEl('rrClearStatus').textContent=cleared?'ล้างเวลาอ่านในเครื่องนี้แล้ว':'ล้างข้อมูลที่บันทึกไว้ไม่สำเร็จ โปรดลองอีกครั้ง';
+    rrEl('rrClearLocal').onclick=async()=>{
+      const session=captureSession();
+      if(!rrUid||!sessionIsCurrent(session)||!await rrConfirmDelete('ล้างประวัติเวลาอ่านในอุปกรณ์นี้หรือไม่? เป้าหมายการอ่านจะยังอยู่')||!sessionIsCurrent(session))return;
+      const oldDays=rrPersonal.days;rrPersonal.days={};rrLastTick=0;const cleared=rrPersist();if(!cleared)rrPersonal.days=oldDays;rrRenderGoal();rrRenderLearning();rrEl('rrClearStatus').textContent=cleared?'ล้างเวลาอ่านในเครื่องนี้แล้ว':'ล้างข้อมูลที่บันทึกไว้ไม่สำเร็จ โปรดลองอีกครั้ง';
     };
     rrEl('rrDailySpeak').onclick=()=>speakEnglish(rrToday()[0]);
     rrEl('rrDailySave').onclick=rrSaveDaily;
@@ -4452,8 +4531,8 @@ Return JSON with:
     }
     let rrTheme=null; try { rrTheme=localStorage.getItem("readReveal.theme.v1"); } catch {}
     rrApplyTheme(rrTheme==="dark" || (rrTheme!=="light" && typeof window.matchMedia==="function" && window.matchMedia("(prefers-color-scheme: dark)").matches));
-    const rrRoutes = ['home','reader','library','vocabulary','progress','studio'];
-    const rrNavIds = ['rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'];
+    const rrRoutes = ['home','reader','library','vocabulary','progress','studio','wordquiz'];
+    const rrNavIds = ['rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio','rrNavQuiz'];
     const narrowMenu=()=>window.innerWidth<=900;
     let folded=rrRead('rr7.navFolded',false)===true;
     function menuState(open=false){
@@ -4490,12 +4569,29 @@ Return JSON with:
         else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
       }
     });
-    rrEl('sideSettings').onclick=()=>{
-      rrNavigate('reader',false);
-      rr31Tool('settings');
-      rrEl('rrTypeSettings').scrollIntoView?.({block:'center'});
-      rrEl('rrFont').focus?.({preventScroll:true});
-    };
+    function rrSyncSettings(){
+      for(const [id,key] of Object.entries({rrSettingsFont:'font',rrSettingsPaper:'paper',rrSettingsSize:'size',rrSettingsLeading:'leading',rrSettingsSpeech:'speech'}))rrEl(id).value=String(rrType[key]);
+      rrEl('rrSettingsSizeValue').textContent=rrType.size+' px';rrEl('rrSettingsLeadingValue').textContent=String(rrType.leading);
+      const dark=document.documentElement.classList.contains('dark');rrEl('rrSettingsTheme').setAttribute('aria-pressed',String(dark));rrEl('rrSettingsTheme').textContent=dark?'ธีมมืด':'ธีมสว่าง';
+      rrEl('rrSettingsHighlight').setAttribute('aria-pressed',String(highlightMode));rrEl('rrSettingsHighlight').textContent='เน้นคำศัพท์: '+(highlightMode?'เปิด':'ปิด');
+    }
+    function rrCloseSettings(){const dialog=rrEl('rrSettingsDialog');if(dialog.open){if(dialog.close)dialog.close();else dialog.open=false;}}
+    function rrOpenSettings(){
+      if(narrowMenu()&&document.body.dataset.menu==='open')hideMenu();
+      rrSyncSettings();const dialog=rrEl('rrSettingsDialog');
+      if(!dialog.open){if(dialog.showModal)dialog.showModal();else dialog.open=true;}
+    }
+    rrEl('sideSettings').onclick=rrOpenSettings;
+    rrEl('rrSettingsClose').onclick=rrCloseSettings;
+    for(const [id,source] of Object.entries({rrSettingsFont:'rrFont',rrSettingsPaper:'rrPaper',rrSettingsSize:'rrSize',rrSettingsLeading:'rrLeading',rrSettingsSpeech:'rrSpeech'}))rrEl(id).onchange=()=>{rrEl(source).value=rrEl(id).value;rrEl(source).onchange();rrSyncSettings();};
+    rrEl('rrSettingsTheme').onclick=()=>{rrEl('themeToggleBtn').click();rrSyncSettings();};
+    rrEl('rrSettingsHighlight').onclick=()=>{rrEl('toggleHighlightBtn').click();rrSyncSettings();};
+    rrEl('rrSettingsReset').onclick=()=>{rrEl('rrResetType').click();rrSyncSettings();};
+    rrEl('rrSettingsFocus').onclick=()=>{rrCloseSettings();rrNavigate('reader');rrSetFocus(true);};
+    rrEl('rrSettingsGuide').onclick=()=>{rrCloseSettings();openWelcomeGuide();};
+    rrEl('rrWqHome').onclick=()=>rrNavigate('wordquiz');
+    rrEl('rrGuideQuiz').onclick=()=>{closeWelcomeGuide();rrNavigate('wordquiz');};
+    rrEl('rrGuideLibrary').onclick=()=>{closeWelcomeGuide();rrNavigate('library');};
     rrEl('sideReview').onclick=()=>{
       rrNavigate('vocabulary');
       if(isGoogleSignedIn())rrEl('rrOpenReview').click();
@@ -4510,13 +4606,14 @@ Return JSON with:
       if (!rrRoutes.includes(page)) return;
       if (document.body.dataset.rrPage===page && page==='reader') scroll=false;
       if (page !== 'reader') {
+        window.rrEffects?.cancel?.();
         if(document.fullscreenElement && document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
         rr3LeaveReader();resetInspector();rr31Tool('read');
         if(document.body.dataset.rrPage==='reader' && Number.isFinite(window.scrollY)) {rrResume={id:currentArticleId,y:Math.max(0,window.scrollY)};if(rrUid&&sessionIsCurrent(captureSession()))rrWrite('rr22.resume.'+rrUid,rrResume);}
         rrSetFocus(false); stopFullReading();
       }
       document.body.dataset.rrPage=page;
-      rrEl('activePage').textContent=['หน้าหลัก','ห้องอ่าน','คลังเรื่อง','คลังคำศัพท์','พัฒนาการ','สร้างเรื่อง'][rrRoutes.indexOf(page)];
+      rrEl('activePage').textContent=['หน้าหลัก','ห้องอ่าน','คลังเรื่อง','คลังคำศัพท์','พัฒนาการ','สร้างเรื่อง','ทายคำศัพท์'][rrRoutes.indexOf(page)];
       rrReaderChanged();
       rrNavIds.forEach((id,index)=>rrEl(id).setAttribute('aria-current',rrRoutes[index]===page?'page':'false'));
       if(page==='studio' && isGoogleSignedIn() && sessionIsCurrent(captureSession()))aiModalOverlay.classList.remove('hidden');
@@ -4989,9 +5086,11 @@ Return JSON with:
         else rrEl('rr3MistakeFeedback').textContent='ยังไม่ถูก ลองใหม่อีกครั้ง';
       })));
     }
-    function rr3SaveNote(){
+    async function rr3SaveNote(){
       if(!rr3Own()||!rr3View)return;
-      const id=rr3View.id,text=rrEl('rr3Note').value.trim().slice(0,2000);rr3State.notes=rr3State.notes.filter(x=>x.id!==id);
+      const session=captureSession(),id=rr3View.id,text=rrEl('rr3Note').value.trim().slice(0,2000);
+      if(!text&&rr3State.notes.some(x=>x.id===id)){if(!await rrConfirmDelete('ล้างบันทึกของเรื่องนี้หรือไม่?')||!rr3Own()||!sessionIsCurrent(session)||rr3View?.id!==id||rrEl('rr3Note').value.trim())return;}
+      rr3State.notes=rr3State.notes.filter(x=>x.id!==id);
       if(text)rr3State.notes.unshift({id,title:String(rr3View.title).slice(0,180),text});
       rr3State.notes=rr3State.notes.slice(0,50);rrEl('rr3NoteStatus').textContent=rr3Persist()?'บันทึกในอุปกรณ์นี้แล้ว':'ยังไม่ได้บันทึกถาวร';rr3RenderNotebook();
     }
@@ -5000,7 +5099,7 @@ Return JSON with:
       if(!notes.length){box.textContent='ยังไม่มีบันทึก';return;}const session=captureSession();
       for(const note of notes){const item=rr3Item(note.title,note.text);const target=articles.find(x=>x.id===note.id);
         if(target)item.appendChild(rr3Button('เปิดเพื่อแก้ไข',()=>{if(sessionIsCurrent(session)&&rr3Own())rr3Open(target.id);}));
-        item.appendChild(rr3Button('ลบบันทึก',()=>{if(!rr3Own()||!sessionIsCurrent(session))return;rr3State.notes=rr3State.notes.filter(x=>x!==note);rr3Persist();if(rr3View?.id===note.id)rrEl('rr3Note').value='';rr3RenderNotebook();}));box.appendChild(item);}
+        const trash=rr3Button('ลบบันทึก',async()=>{if(!rr3Own()||!sessionIsCurrent(session)||!await rrConfirmDelete('ลบบันทึกเรื่อง “'+note.title+'” ในอุปกรณ์นี้หรือไม่?')||!rr3Own()||!sessionIsCurrent(session)||!rr3State.notes.includes(note))return;const old=rr3State.notes;rr3State.notes=old.filter(x=>x!==note);if(!rr3Persist()){rr3State.notes=old;return;}if(rr3View?.id===note.id)rrEl('rr3Note').value='';rr3RenderNotebook();});trash.dataset.rrDelete='true';item.appendChild(trash);box.appendChild(item);}
     }
     function rr3RenderSpell(){
       const due=rr3Own()?getDueVocab():[],dueSet=new Set(due);const words=rr3Own()?[...due,...savedVocab.filter(x=>!dueSet.has(x))].filter(x=>rr3Word(x.word)&&rr3String(x.meaning,1000)):[];
@@ -5029,7 +5128,7 @@ Return JSON with:
       rrEl('rr3AdventureSummary').textContent='ค้นพบตอนจบ '+(rr3Own()?rr3State.endings.length:0)+' / 3';
       const list=rrEl('rr3ImportList');list.textContent='';if(!rr3Own())return;const session=captureSession();
       for(const row of rr3State.imports){const item=rr3Item(row.title,'ข้อความส่วนตัว · เก็บในอุปกรณ์นี้');item.appendChild(rr3Button('อ่าน',()=>{if(sessionIsCurrent(session))rr3Open(row.id);}));
-        item.appendChild(rr3Button('นำออกจากคลังเครื่องนี้',()=>{if(!rr3Own()||!sessionIsCurrent(session))return;rr3State.imports=rr3State.imports.filter(x=>x!==row);rr3Persist();articles=rr3Library();if(currentArticleId===row.id){currentArticleId=INITIAL_ARTICLES[0].id;rr3Variant=null;rrResume=null;resetInspector();renderCurrentArticle();}renderArticleTabs();rr3RenderLibrary();}));list.appendChild(item);}
+        const trash=rr3Button('นำออกจากคลังเครื่องนี้',async()=>{if(!rr3Own()||!sessionIsCurrent(session)||!await rrConfirmDelete('นำเรื่อง “'+row.title+'” ออกจากคลังในอุปกรณ์นี้หรือไม่?')||!rr3Own()||!sessionIsCurrent(session)||!rr3State.imports.includes(row))return;const old=rr3State.imports;rr3State.imports=old.filter(x=>x!==row);if(!rr3Persist()){rr3State.imports=old;return;}articles=rr3Library();if(currentArticleId===row.id){currentArticleId=INITIAL_ARTICLES[0].id;rr3Variant=null;rrResume=null;resetInspector();renderCurrentArticle();}renderArticleTabs();rr3RenderLibrary();});trash.dataset.rrDelete='true';item.appendChild(trash);list.appendChild(item);}
     }
     function rr3ImportText(){
       if(!rr3Own())return;const title=rrEl('rr3ImportTitle').value.trim(),body=rrEl('rr3ImportText').value.trim(),status=rrEl('rr3ImportStatus');

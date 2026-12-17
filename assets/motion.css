@@ -91,8 +91,7 @@ body #rrMain .rr-page-head h2{
 html body:not([data-rr-page=reader]) #rrMain #articleTabs button:hover{text-decoration:none;filter:none}
 body[data-rr-page=reader] #rrMain #readerCard[data-paper=auto]{background:transparent!important}
 #rrMain #readerCard #articleTitle{font-family:var(--rr4-ui)!important}
-/* Depth on the home hero only: one photo moves behind an independently static
-   scrim and text. Reuse the four existing optimized WebP illustrations. */
+/* Static hero photo with independently static scrim and text. */
 html body #rrMain #rrWorkspace .rr-motion-hero{
  position:relative;isolation:isolate;overflow:hidden;
  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-content:center;align-items:start;
@@ -105,7 +104,7 @@ html body #rrMain #rrWorkspace .rr-motion-hero{
 #rrMain #rrWorkspace .rr-motion-hero .rr-motion-visual{
  position:absolute;z-index:-2;inset:-16% -2%;pointer-events:none;
  background:#101f35 url("./home-afternoon.webp") center 48%/cover no-repeat!important;
- transform:translate3d(0,var(--rr-motion-y,0px),0);
+ transform:none;
 }
 #rrMain #rrWorkspace[data-part=morning] .rr-motion-hero .rr-motion-visual{background-image:url("./home-morning.webp")!important}
 #rrMain #rrWorkspace[data-part=evening] .rr-motion-hero .rr-motion-visual{background-image:url("./home-evening.webp")!important}
@@ -125,13 +124,6 @@ html body #rrMain #rrWorkspace .rr-motion-hero #rrDate{font-size:12px!important;
  position:absolute;top:22px;right:24px;z-index:1;
  color:white!important;font:600 21px/1.2 var(--rr4-ui);text-shadow:0 1px 5px #0009!important;
 }
-#rrMain #rrWorkspace #rrMotionControl{
- position:absolute;right:20px;bottom:20px;z-index:1;min-height:44px;padding:8px 12px;
- border:1px solid #ffffff75;border-radius:10px!important;background:#101d30d9!important;color:#fff!important;font-size:12px;
-}
-#rrMotionControl[hidden]{display:none!important}
-#rrWorkspace[data-motion=off] .rr-motion-visual{transform:none!important}
-#rrWorkspace[data-motion=on] .rr-motion-visual{will-change:transform}
 #rrMain #rrWorkspace .rr4-daily-header{margin-top:26px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  html body:not([data-rr-page=reader]) #rrMain :is(.rr-panel,.rr-tile){transition:box-shadow .2s ease,border-color .2s ease!important}
@@ -150,9 +142,8 @@ html body #rrMain #rrWorkspace .rr-motion-hero #rrDate{font-size:12px!important;
  #rrHeaderTop #rrHeaderControls #themeToggleBtn{font-size:0!important}
  #rrHeaderTop #rrHeaderControls #themeToggleBtn::before{width:18px;height:18px;flex-basis:18px}
  #rrHeaderTop #menuToggle{gap:4px}
- html body #rrMain #rrWorkspace .rr-motion-hero{min-height:258px!important;padding:24px 20px 60px!important;border-radius:16px!important;grid-template-columns:minmax(0,1fr)!important}
+ html body #rrMain #rrWorkspace .rr-motion-hero{min-height:258px!important;padding:24px 20px!important;border-radius:16px!important;grid-template-columns:minmax(0,1fr)!important}
  #rrMain #rrWorkspace .rr-motion-hero #rrClock{top:16px;right:16px;font-size:17px}
- #rrMain #rrWorkspace #rrMotionControl{right:12px;bottom:12px}
  #rrMain #rrWorkspace .rr-motion-hero .rr22-hero-copy{padding-top:22px}
  html body #rrMain :is(.rr-panel,.rr-tile){padding:18px!important}
 }
