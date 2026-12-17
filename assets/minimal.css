@@ -1,0 +1,197 @@
+/* Minimal Edition. Existing route and account guards own visibility. */
+html:root{
+ --rr4-paper:#ffffff;--rr4-white:#ffffff;--rr4-ink:#182230;--rr4-muted:#536174;--rr4-border:#dce1e8;
+ --rr4-green:#1558c9;--rr4-green-on:#ffffff;--rr4-gold:#1558c9;--rr4-focus:#1558c9;
+ --rr31-read:#104fb9;--rr31-read-bg:#eaf2ff;--rr31-word:#104fb9;--rr31-word-bg:#eaf2ff;
+ --rr31-listen:#104fb9;--rr31-listen-bg:#eaf2ff;--rr31-ai:#104fb9;--rr31-ai-bg:#eaf2ff;
+ --rr31-review:#104fb9;--rr31-review-bg:#eaf2ff;--rr31-neutral:#354356;--rr31-neutral-bg:#f6f8fa;
+ --rr4-radius:5px;--rr4-shadow:none;--rr4-head:var(--rr4-ui);--rr-font-ui:var(--rr4-ui);
+ --bar:62px;--side:220px;
+}
+html:root.dark{
+ --rr4-paper:#101419;--rr4-white:#171c24;--rr4-ink:#eef2f7;--rr4-muted:#b1bdce;--rr4-border:#363f4e;
+ --rr4-green:#92bdff;--rr4-green-on:#0a1b33;--rr4-gold:#92bdff;--rr4-focus:#92bdff;
+ --rr31-read:#a3c7ff;--rr31-read-bg:#1d3556;--rr31-word:#a3c7ff;--rr31-word-bg:#1d3556;
+ --rr31-listen:#a3c7ff;--rr31-listen-bg:#1d3556;--rr31-ai:#a3c7ff;--rr31-ai-bg:#1d3556;
+ --rr31-review:#a3c7ff;--rr31-review-bg:#1d3556;--rr31-neutral:#d2dbe9;--rr31-neutral-bg:#1c232e;
+}
+html:root,html:root.dark{
+ --rr4-panel:var(--rr4-white);--rr4-chrome:var(--rr4-white);--rr-glass-wash:none;
+ --ink:var(--rr4-ink);--muted:var(--rr4-muted);--line:var(--rr4-border);--blue:var(--rr4-green);
+ --soft:var(--rr31-neutral-bg);--selected:var(--rr31-read-bg);--surface:var(--rr4-white);
+}
+html body[data-rr-page]{margin:0;color:var(--ink)!important;background:var(--rr4-paper)!important;font:14px/1.6 var(--rr4-ui);min-height:100vh;display:flex;flex-direction:column}
+html body[data-rr-page] :is(header,nav,section,article,aside,footer,div,span,button,input,select,textarea,dialog,details,summary,h1,h2,h3,p){
+ box-shadow:none!important;backdrop-filter:none!important;text-shadow:none!important;background-image:none!important;animation:none!important;transition:none!important
+}
+html body[data-rr-page] :is(button,input,select,textarea,summary,.rr-panel,[class*=rounded]){border-radius:5px!important}
+body :is(button,select,input,textarea){font:inherit;accent-color:var(--blue)}
+body button:not(:disabled){cursor:pointer}
+body button:disabled{cursor:default}
+body :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+body :is(details,summary,button,input,textarea,select){scroll-margin-top:85px}
+body summary{list-style:none}
+body summary::-webkit-details-marker{display:none}
+body details:not([open])>summary{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+#rrMain :is(h2,h3,h4){letter-spacing:normal!important;text-wrap:balance}
+body #rrMain .rr-action,body #rrMain .rr-controls button,#rrMain .f-ideas button,.f-leaf button{font-weight:500;padding:8px 14px;min-height:40px;font-size:14px;line-height:1.45;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+body #rrMain .rr-action:not(.secondary),#rrMain #rrStudioShell #generateAiStoryBtn,#welcomeGuideOverlay #startUsingReadRevealBtn,body #guestSignupLoginBtn{background:var(--blue)!important;color:var(--rr4-green-on)!important;border-color:var(--blue)!important}
+html body[data-rr-page] button:not(:disabled):hover{filter:brightness(.96);text-decoration:underline;text-underline-offset:3px;transform:none!important}
+#rrMain :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){color:var(--ink)!important;background-color:var(--surface)!important;border:1px solid var(--line)!important;border-radius:5px!important}
+/* Separate navigation from sticky header so the drawer is viewport-relative. */
+html body[data-rr-page] header.sticky{position:sticky!important;top:0!important;z-index:30;background:var(--surface)!important;border:0!important;border-bottom:1px solid var(--line)!important}
+html body header.sticky #rrHeaderTop{height:var(--bar);min-height:0!important;max-width:none!important;display:flex;align-items:center;flex-flow:row nowrap;justify-content:start;gap:18px!important;padding:0 24px!important}
+#rrHeaderTop #rrHeaderBrand h1{font:650 19px/1.2 var(--rr4-ui)!important;letter-spacing:-.04em;color:var(--ink)!important;white-space:nowrap}
+#rrHeaderTop #rrHeaderControls{width:auto;max-width:none;flex-flow:row nowrap!important;align-items:center;gap:10px!important;margin-left:auto;overflow:visible;padding:0}
+#rrHeaderTop #rrHeaderControls>button,#rrHeaderTop #menuToggle{display:inline-flex;align-items:center;justify-content:center;font:500 13px var(--rr4-ui);min-height:36px;padding:7px 12px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important}
+#rrHeaderTop #rrHeaderControls>.hidden{display:none!important}
+#rrHeaderTop #rrHeaderControls #themeToggleBtn{order:-1;width:auto!important;min-width:0;border:0!important;white-space:nowrap}
+#rrHeaderTop #rrHeaderControls #googleLoginBtn{background:var(--blue)!important;border-color:var(--blue)!important;color:var(--rr4-green-on)!important}
+#rrHeaderControls #accountStatus{background:transparent!important;color:var(--ink)!important;border:0!important}
+#accountStatus>div>div:first-child,#googleLoginSpinner,#aiProgressIcon,#aiProgressSpinner,.rr31-tool-icon,#inspectorEmptyState>div{display:none!important}
+#rrHeaderControls #accountUserName{color:var(--ink)!important;max-width:18ch}
+body #rrNavigation{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;position:fixed!important;inset:var(--bar) auto 0 0!important;z-index:29;overflow:auto!important;width:var(--side)!important;height:auto;max-width:none!important;margin:0!important;padding:16px 12px!important;gap:2px!important;border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;background:var(--soft)!important}
+body #rrNavigation p{margin:20px 12px 6px;font-size:12px;font-weight:500;color:var(--muted)}
+body #rrNavigation p:first-of-type{margin-top:6px}
+html body #rrNavigation button{flex:none;display:flex;justify-content:flex-start;align-items:center;text-align:left;gap:8px;min-height:41px!important;width:100%;padding:9px 12px!important;background:transparent!important;color:var(--ink)!important;font:500 14px/1.5 var(--rr4-ui)!important;letter-spacing:0;border:0!important;border-radius:5px!important}
+html body #rrNavigation button:hover{background:var(--surface)!important;text-decoration:none}
+html body #rrNavigation button[data-page][aria-current=page]{color:var(--rr31-read)!important;background:var(--selected)!important;box-shadow:none!important;font-weight:650!important}
+#rrNavigation #rrNavAiState:not(:empty){position:static!important;color:var(--blue);font-size:11px}
+#rrNavigation #rrGuideLabel{display:inline}
+html body #rrNavigation #sideCollapse{margin-top:auto;color:var(--muted)!important}
+html body #rrNavigation #menuClose,body[data-menu=closed] #rrNavigation,body.rr-focus #rrNavigation{display:none!important}
+body #menuShade[hidden]{display:none!important}
+#rrMain .breadcrumb{font-size:13px;color:var(--muted);margin-bottom:22px}
+#activePage{color:var(--ink)}
+body #rrMain,body #rrFooter{max-width:1150px!important;width:100%;margin:0 auto!important;padding:28px clamp(22px,4vw,58px) 52px!important;min-width:0}
+body #rrFooter{background:transparent!important;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:left;padding-block:18px!important}
+@media(min-width:901px){
+ body[data-menu=open]:not(.rr-focus){padding-left:var(--side)}
+ body[data-menu=open]:not(.rr-focus) header.sticky{margin-left:calc(-1 * var(--side));width:calc(100% + var(--side))}
+ body[data-menu=open]:not(.rr-focus) #menuToggle{display:none!important}
+}
+@media(max-width:900px){
+ body #rrNavigation{inset:0 auto 0 0!important;z-index:80;width:min(285px,85vw)!important;background:var(--surface)!important}
+ body[data-menu=open]{overflow:hidden}
+ body #menuShade{position:fixed;inset:0;background:#10182863;z-index:79}
+ html body #rrNavigation #menuClose{display:flex!important;justify-content:flex-end;color:var(--blue)!important}
+ html body #rrNavigation #sideCollapse{display:none!important}
+ html body #rrNavigation button{min-height:46px!important}
+}
+/* Reading and trial */
+body[data-rr-page=reader] #rrMain{max-width:968px!important}
+#rrMain #guestAccessNotice{padding:12px 16px!important;background:var(--selected)!important;border:0!important;border-radius:5px!important;margin-bottom:20px;color:var(--rr31-read)!important}
+body.guest-mode:is([data-rr-page=reader],[data-rr-page=home]) #rrMain #guestAccessNotice{display:flex!important;align-items:center;gap:3px 14px;flex-wrap:wrap}
+#rrMain #guestAccessNotice p{margin:0;flex:1 1 295px;color:inherit!important;line-height:1.65}
+#rrMain #guestAccessNotice>div{gap:8px;margin:0}
+#rrMain #guestAccessNotice strong{font-size:14px!important;color:inherit!important}
+html body[data-rr-page=reader] #rrMain #rrReaderWorkspace{grid-template-columns:minmax(0,1fr)!important}
+html body #rrMain #readerCard{padding:6px 0 20px!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html body #rrMain #readerCard[data-paper=auto]{background:transparent!important;color:var(--ink)!important}
+html body #rrMain #readerCard:not([data-paper=auto]){padding:22px!important;border-radius:5px!important}
+#rrMain #readerCard>div:first-child{border:0!important;margin-bottom:10px!important;padding:0!important}
+#rrMain #readerCard :is(#articleCategoryBadge,#articleLevelBadge){padding:4px 9px;font-size:12px;border:0!important}
+#rrMain #readerCard #articleTitle{text-align:left;font:650 clamp(26px,3vw,37px)/1.24 var(--rr4-ui)!important;letter-spacing:-.032em!important;margin:12px 0!important}
+#rrMain #readerCard #articleThaiSubtitle{font-size:15px!important;line-height:1.6;text-align:left;margin:0 0 6px!important}
+#rrMain #rrReaderMeta{margin:0;padding:0 0 12px;color:inherit;opacity:.8;font-size:13px;border:0}
+#rrMain #readerCard .rr5-bar{margin:0;justify-content:flex-start;border:0;gap:6px;padding:8px 0}
+#rrMain #readerCard .rr5-bar :is(button,select){min-height:38px;font:500 13px var(--rr4-ui);background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#rrMain #readerCard .rr5-bar select{flex:1 1 190px}
+#rrMain #readerCard .rr5-bar option{background:var(--surface);color:var(--ink)}
+#rrMain #readerCard .rr5-bar button[aria-pressed=true]{background:var(--selected);color:var(--rr31-read)}
+#rrMain #readerCard #rr5Footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+#rrMain #readerCard #rr4ReaderHint{padding:0!important;border:0!important;background:none!important;margin:0!important}
+#rr4ReaderHint>span{display:none}
+#rrMain #readerCard #rr31Toolbar{display:flex;flex-wrap:wrap;gap:6px!important;padding:0!important;border:0;border-bottom:1px solid var(--line);border-radius:0!important;background:none!important;margin:0 0 14px}
+#rrMain #readerCard #rr31Toolbar button{font-size:14px!important;min-height:42px!important;background:none!important;color:inherit!important;border:0!important;border-radius:0!important;padding:8px 12px!important;box-shadow:none!important;font-weight:500!important}
+#rrMain #readerCard #rr31Toolbar button:is([aria-pressed=true],[aria-expanded=true]){border-bottom:2px solid currentColor!important;font-weight:650!important}
+#rrMain #readerCard[data-paper=auto] #rr31Toolbar button:is([aria-pressed=true],[aria-expanded=true]){color:var(--blue)!important}
+#rrMain .reading-options{display:flex;gap:10px;flex-wrap:wrap}
+#rrMain #articleContent{max-width:70ch;margin:24px auto 0!important}
+#rrMain #readerCard #articleContent p{text-indent:0;text-align:start!important;line-height:var(--rr-reader-leading,1.9)}
+#rrMain #readerCard #articleContent .word-token{text-indent:0;padding-inline:0;border:0!important}
+#rrMain #readerCard:not([data-rr3-highlight=on]) #articleContent .word-token[data-rr3-current=true]:not(.active-word):not(:hover){background-color:transparent}
+#rrMain #readerCard[data-paper=auto].highlight-mode #articleContent .key-vocab:not(.active-word){color:var(--blue)!important;text-decoration:underline;text-underline-offset:4px}
+#rrMain #readerCard #articleContent .word-token.active-word{background:var(--blue)!important;color:var(--rr4-green-on)!important}
+#rrMain #readerCard #articleContent .rr5-pin{font:400 12px var(--rr4-ui);vertical-align:baseline;margin-left:10px;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+#rrMain #articleContent p.rr5-bookmark{border-inline-start:2px solid var(--blue)}
+#rrMain #rr31InspectorAside #wordInspectorCard{padding:18px!important;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+#rrMain #rr31InspectorAside #wordInspectorCard>div:first-child>span{color:var(--muted)!important}
+@media(min-width:1024px){
+ body #rrMain #rr31InspectorAside{display:none!important}
+ body #rrMain #rr31InspectorAside[data-open=true]{display:block!important;position:fixed!important;width:362px;z-index:35;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);background:var(--surface);border-radius:6px}
+}
+@media(max-width:1023px){
+ #rrMain #rr31InspectorAside[data-open=true]{inset:auto 0 0!important;max-height:62dvh!important;overflow:auto!important;background:var(--surface)!important;padding:0!important;z-index:36!important}
+}
+/* Daily learning, tables and studio */
+body #rrMain .rr-page-head,#rrMain #rrWorkspace .rr22-hero{margin:0 0 22px!important;padding:0 0 18px!important;min-height:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;color:var(--ink)!important}
+#rrMain #rrWorkspace .rr22-hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#rrMain #rrWorkspace #rrClock{font:550 clamp(24px,3vw,34px) var(--rr4-ui);background:none;border:0;color:var(--muted)!important;padding:0}
+#rrMain #rrWorkspace #rrGreeting,body #rrMain .rr-page-head h2{font:650 clamp(24px,3vw,32px)/1.4 var(--rr4-ui)!important;color:var(--ink)!important;letter-spacing:-.02em!important;margin:4px 0!important}
+#rrMain .rr-page-head p,#rrMain #rrWorkspace .rr22-hero-copy p{font-size:14px!important;color:var(--muted)!important}
+#rrMain #rrHome .rr-panel{grid-template-columns:1fr!important;align-items:start}
+body.guest-mode #rrMain #rrHome.rr31-home-path{grid-template-columns:1fr!important}
+body.guest-mode #rrMain #rrHome .rr31-recommend{display:none!important}
+#rrMain #rrWorkspace :is(#rrContinueTitle,#rr22Recommend,#rrDailyWord,#rrDailyQuote,#rr4DailyHeading),#rrMain .f-specimen,#rrMain .f-preview h3{font:600 clamp(18px,2vw,23px)/1.45 var(--rr4-ui)!important;margin:10px 0}
+#rrMain #rrWorkspace #rrDailyQuote{font-weight:400!important}
+html body #rrMain :is(.rr-panel,.rr-tile,#rrGoal,#learningDashboard,#rrCalendarPanel,#quizSection,#rrLibraryTools,#rr32History,.rr32-history-row){border:1px solid var(--line)!important;border-radius:5px!important;background:var(--surface)!important;color:var(--ink)!important;padding:20px!important}
+#rrMain #articleTabs button{padding:16px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:var(--surface)!important}
+#rrMain #articleTabs button:hover,#rrMain #articleTabs button[aria-current=true]{background:var(--selected)!important;outline-offset:-2px!important}
+#rrMain #articleTabs .rr-library-title{font:600 17px/1.5 var(--rr4-ui)!important;margin:0!important;color:var(--ink)!important}
+#rrMain #articleTabs .rr-library-meta{font-size:13px!important;margin:0!important}
+#rrMain #rr32History .rr32-history-row{grid-template-columns:minmax(0,1fr) auto!important;margin-bottom:0;border-width:0 0 1px!important}
+#rrMain #rr32History .rr32-history-row .rr-action{grid-column:2!important}
+#rrMain #rrStudioShell #aiModalOverlay>div{background:var(--surface)!important;border:1px solid var(--line)!important}
+#rrMain #rrStudioShell #aiGenerationProgress{border:1px solid var(--line)!important;background:var(--soft)!important}
+#rrMain #rrStudioShell .rr5-option{display:flex;align-items:center;gap:9px;color:var(--muted)}
+#rrMain .f-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px}
+#rrMain .f-preview p{font-size:14px;color:var(--muted)}
+#rrMain .f-kicker{font-size:13px;color:var(--muted)}
+#rrMain .rr-guest-only .rr-action{margin-top:18px}
+#rrMain :is(#fFlash,.f-log){display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;border-radius:5px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:176px;text-align:center}
+#rrMain #fFace,#rrMain #fCount{font:600 29px/1.35 var(--rr4-ui)}
+#rrMain #fTrial{max-width:100%}
+#rrMain #fLogLogin,#rrMain #fTurn{min-height:38px;color:var(--blue)}
+#rrMain .f-ideas{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#rrMain .f-ideas button[aria-pressed=true],#rrMain #fFlash[aria-pressed=true]{background:var(--selected);color:var(--rr31-read);border-color:var(--blue)}
+#rrMain #fPitch{font-size:18px!important}
+body #welcomeGuideOverlay{position:fixed;inset:0;z-index:100;align-items:safe center;justify-content:center;padding:16px;overflow:auto}
+html body :is(#guestSignupOverlay,#welcomeGuideOverlay,#learningProgressOverlay,#smartReviewOverlay,#vocabDrawerOverlay){background:#11182766!important}
+html body[data-rr-page] :is(#guestSignupOverlay,#welcomeGuideOverlay,#learningProgressOverlay,#smartReviewOverlay)>div,html body[data-rr-page] #vocabDrawer{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+html body #welcomeGuideOverlay .f-book{margin:auto;width:min(100%,510px);padding:24px!important}
+html body #welcomeGuideOverlay .f-book .f-leaf{background:transparent!important;color:var(--ink)!important}
+.f-leaf h2{font-size:21px;font-weight:600;padding-right:60px;margin-bottom:16px}
+.f-leaf p{color:var(--muted);line-height:1.75}
+#closeWelcomeGuideBtn{float:right}
+.f-sample{padding:18px;background:var(--soft);margin:20px 0;font-size:17px}
+#folioExample{color:var(--blue);padding:0;border:none;text-decoration:underline;background:none}
+.f-sample p,.f-small{font-size:13px;margin-top:10px}
+#rrMain #rr3NotebookList{border:0}
+#rrMain #rr3Practice :is(.rr31-practice-mistake,.rr31-practice-spell){background:var(--soft)!important;border-radius:5px!important}
+@media(max-width:700px){
+ html:root{--bar:56px}
+ html body header.sticky #rrHeaderTop{padding:0 10px!important;gap:8px!important}
+ #rrHeaderTop #rrHeaderControls{gap:3px!important}
+ #rrHeaderTop #rrHeaderControls>button,#rrHeaderTop #menuToggle{padding:6px 8px!important;min-height:40px;font-size:12px!important}
+ #rrHeaderTop #rrHeaderBrand h1{font-size:15px!important}
+ #rrHeaderControls #googleLoginCompactLabel{display:inline!important}
+ #rrHeaderControls #googleLoginText{display:none!important}
+ #rrHeaderControls #accountStatus{max-width:70px;padding:0!important}
+ body #rrMain,body #rrFooter{padding:16px 16px 30px!important}
+ #rrMain .breadcrumb{margin-bottom:14px}
+ #rrMain #guestAccessNotice{padding:10px 12px!important}
+ #rrMain #guestAccessNotice p{order:3;flex-basis:100%;font-size:12px!important}
+ #rrMain #guestAccessNotice>div{margin-left:auto}
+ #rrMain #readerCard .rr5-bar select{flex-basis:100%;width:100%}
+ #rrMain #readerCard .rr5-bar button{min-height:42px}
+ #rrMain #readerCard #rr31Toolbar button{padding:6px!important;font-size:13px!important}
+ #rrMain .f-preview{grid-template-columns:minmax(0,1fr)}
+ #rrMain #rr32History .rr32-history-row{grid-template-columns:minmax(0,1fr)!important}
+ #rrMain #rr32History .rr32-history-row .rr-action{grid-column:1!important}
+ #rrMain #rrWorkspace .rr22-hero-copy{max-width:100%}
+ #rrMain :is(input,select,textarea){font-size:16px!important}
+}
+@media(max-width:480px){body:not(.guest-mode) #rrHeaderBrand{display:none}}
+@media(max-width:365px){#rrHeaderBrand{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

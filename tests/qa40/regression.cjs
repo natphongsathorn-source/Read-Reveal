@@ -38,7 +38,7 @@ const signed=async()=>{const f=await make();await f.q.linkGoogleAccount();await 
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
 const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').length;
 (async()=>{
- await test('R01 welcome first/dismiss/revisit logic',async()=>{const f=await make();assert(!f.E('welcomeGuideOverlay').classList.contains('hidden'));f.q.closeWelcomeGuide();assert(f.E('welcomeGuideOverlay').classList.contains('hidden'));assert.equal(f.q.shouldShowWelcomeGuide(),false)});
+ await test('R01 direct reading, guide on demand and dismissal',async()=>{const f=await make();assert(f.E('welcomeGuideOverlay').classList.contains('hidden'));f.E('openWelcomeGuideBtn').click();assert(!f.E('welcomeGuideOverlay').classList.contains('hidden'));f.q.closeWelcomeGuide();assert(f.E('welcomeGuideOverlay').classList.contains('hidden'));assert.equal(f.q.shouldShowWelcomeGuide(),false)});
  await test('R01 storage unavailable remains usable',async()=>{const f=await make();f.blockStorage(true);f.q.closeWelcomeGuide();assert.equal(f.q.shouldShowWelcomeGuide(),true);assert(f.E('articleContent').children.length>0)});
  await test('Folio sample and flashcard do not consume guest words or AI quota',async()=>{
    const f=await make();
@@ -52,6 +52,17 @@ const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').leng
    f.E('fIdea2').click();await f.E('fStudioLogin').click();await pause();
    assert.match(f.E('aiCustomPrompt').value,/last train/);assert.equal(f.requests.length,0);
    f.switchAuth('B');await pause();assert.equal(f.E('aiCustomPrompt').value,'');
+ });
+ await test('Sidebar remembers collapse and preserves the six routes',async()=>{
+  const f=await make();
+  f.E('sideCollapse').click();assert.equal(f.document.body.dataset.menu,'closed');
+  assert.equal(f.storage.get('rr7.navFolded'),'true');
+  f.E('menuToggle').click();assert.equal(f.document.body.dataset.menu,'open');
+  for(const name of ['Home','Library','Studio','Vocabulary','Progress','Reader']){
+    f.E('rrNav'+name).click();assert.equal(f.document.body.dataset.rrPage,name.toLowerCase());
+  }
+  f.E('sideSettings').click();assert(f.E('rrTypeSettings').open);
+  f.E('sideReview').click();assert.equal(f.document.body.dataset.rrPage,'vocabulary');
  });
  await test('R02 three unique + repeat + blocked fourth',async()=>{const f=await make();let w=['remote','eerily','deserted','steep'];for(let word of [w[0],w[0],w[1],w[2]])assert(f.q.canGuestInspectWord(word));assert.equal(f.q.readGuestWordTrialWords().length,3);assert.equal(f.q.canGuestInspectWord(w[3]),false);assert(!f.E('guestSignupOverlay').classList.contains('hidden'))});
  await test('R03 mock login/signout account state',async()=>{const f=await signed();assert.equal(f.q.state.currentUser.uid,'A');assert.equal(f.E('accountUserName').textContent,'Fixture A');await f.q.logoutGoogleAccount();assert.equal(f.q.state.currentUser,null);assert(f.document.body.classList.contains('guest-mode'))});

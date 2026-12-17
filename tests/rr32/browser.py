@@ -28,21 +28,25 @@ with sync_playwright() as p:
    return r.abort()
   page.route('**/*',route)
   page.goto(url);page.wait_for_function("document.querySelector('#articleTitle').textContent.trim().length>0")
-  page.locator('#startUsingReadRevealBtn').evaluate('(e)=>e.click()')
+  assert not page.locator('#welcomeGuideOverlay').is_visible()
+  def navigate(name):
+   if width<=900: page.locator('#menuToggle').click()
+   page.locator('#rrNav'+name).click()
+   if width<=900: assert not page.locator('#rrNavigation').is_visible()
   # Editorial route and layout smoke, using local CSS and a stubbed external CDN.
   assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/editorial.css'))")
-  assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f3eee5'
-  page.locator('#rrNavHome').click()
+  assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#ffffff'
+  navigate('Home')
   assert page.locator('#rr4DailyHeading').is_visible()
   assert page.locator('#rr22Recommend').is_visible()
   page.screenshot(path=f'/tmp/rr4-home-{width}.png')
-  page.locator('#rrNavStudio').click()
+  navigate('Studio')
   assert not page.locator('#rr32History').is_visible()
   page.locator('#googleLoginBtn').evaluate('(e)=>e.click()')
   page.wait_for_function("document.querySelectorAll('#rr32HistoryList article').length===3")
   assert page.locator('#rr32History .rr32-history-name').all_text_contents()==['New Robot City','Old Library','Unknown Fiction']
   for nav in ('Home','Reader','Library','Vocabulary','Progress','Studio'):
-   page.locator('#rrNav'+nav).click()
+   navigate(nav)
    assert page.locator('#rrNav'+nav).get_attribute('aria-current')=='page'
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),nav
    page.screenshot(path=f'/tmp/rr4-{nav.lower()}-{width}.png')
@@ -70,7 +74,7 @@ with sync_playwright() as p:
   page.locator('#rr5Mode').click()
   assert page.locator('#articleContent p:visible').count()==page.locator('#rr5Contents option').count()
   page.screenshot(path=f'/tmp/rr5-reader-{width}.png')
-  page.locator('#rrNavLibrary').click()
+  navigate('Library')
   page.locator('#rrLibrarySource').select_option('personal');page.locator('#rrLibraryGenre').select_option('Mystery')
   assert page.locator('#articleTabs button').count()==1
   assert 'Old Library' in page.locator('#articleTabs').inner_text()
@@ -80,7 +84,7 @@ with sync_playwright() as p:
   assert page.locator('#rrLibraryGenre').input_value()=='all'
   page.locator('#rrLibrarySearch').fill('Unknown Fiction')
   assert page.locator('#articleTabs .rr-library-title').inner_text()=='Unknown Fiction'
-  page.locator('#rrNavStudio').click()
+  navigate('Studio')
   # Account switch must wipe all records of A, including history search and genre selections.
   page.locator('#rr32HistorySearch').fill('New')
   page.evaluate("window.__rr32Switch('fixture-B')")
