@@ -28,7 +28,7 @@ function fixture(initialUid=null){
  sandbox.window=sandbox;
  const ctx=vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
  vm.runInContext(source+'\n globalThis.qa={shouldShowWelcomeGuide,closeWelcomeGuide,openWelcomeGuide,canGuestInspectWord,handleWordClick,linkGoogleAccount,logoutGoogleAccount,generateCustomAiArticle,renderCurrentArticle,renderQuiz,readGuestWordTrialWords,get state(){return {currentUser,authStateReady,articles,generatedStories,savedVocab,currentArticleId,learningActivity,reviewQueue,activeGeneration,accountEpoch}},get first(){return INITIAL_ARTICLES[0]}};',ctx,{filename:'index.inline.mjs'});
- return {q:ctx.qa,E,storage,writes,subs,requests,errors,document,setReply:r=>{reply=r},setUid:u=>{loginUid=u},blockStorage:v=>{storageBlocked=v},switchAuth,signals,authObservers,gateToken:p=>{tokenGate=p},gateFetch:p=>{fetchGate=p},gateWrite:p=>{writeGate=p},fireTimeout:()=>{for(const callback of timers.values())callback()},failToken:v=>{failToken=v},failWrite:v=>{failWrite=v},failLogout:v=>{failSignout=v},disableSpeech:()=>{delete sandbox.speechSynthesis}};
+ return {viewport:w=>{sandbox.innerWidth=w},q:ctx.qa,E,storage,writes,subs,requests,errors,document,setReply:r=>{reply=r},setUid:u=>{loginUid=u},blockStorage:v=>{storageBlocked=v},switchAuth,signals,authObservers,gateToken:p=>{tokenGate=p},gateFetch:p=>{fetchGate=p},gateWrite:p=>{writeGate=p},fireTimeout:()=>{for(const callback of timers.values())callback()},failToken:v=>{failToken=v},failWrite:v=>{failWrite=v},failLogout:v=>{failSignout=v},disableSpeech:()=>{delete sandbox.speechSynthesis}};
 }
 let results=[];
 async function test(name,fn){if(process.env.QA40_TARGETED==='1' && name.startsWith('R02 storage blocked'))return;try{const detail=await fn();results.push({name,result:'PASS',detail:detail||''});}catch(e){results.push({name,result:'FAIL',detail:e.message});}}
@@ -62,7 +62,28 @@ const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').leng
     f.E('rrNav'+name).click();assert.equal(f.document.body.dataset.rrPage,name.toLowerCase());
   }
   f.E('sideSettings').click();assert(f.E('rrTypeSettings').open);
+  f.E('rrFocus').click();assert.equal(f.E('menuToggle').getAttribute('aria-expanded'),'false');
+  f.E('menuToggle').click();assert(!f.document.body.classList.contains('rr-focus'));
+  assert.equal(f.E('menuToggle').getAttribute('aria-expanded'),'true');
   f.E('sideReview').click();assert.equal(f.document.body.dataset.rrPage,'vocabulary');
+ });
+ await test('Mobile drawer closes on route selection and releases inert content',async()=>{
+   const f=await make();f.viewport(390);f.E('menuClose').click();
+   f.E('menuToggle').click();assert.equal(f.E('rrMain').inert,true);
+   assert.equal(f.E('menuShade').hidden,false);f.E('rrNavLibrary').click();
+   assert.equal(f.E('rrMain').inert,false);assert.equal(f.E('menuShade').hidden,true);
+   assert.equal(f.document.body.dataset.rrPage,'library');assert.equal(f.E('menuToggle').getAttribute('aria-expanded'),'false');
+ });
+ await test('Trial keeps third translation and repeated words readable until a new fourth word',async()=>{
+   const f=await make(),tokens=f.E('articleContent').children.flatMap(p=>p.children);
+   for(const word of ['remote','eerily','deserted','remote']){
+     const token=tokens.find(t=>t.dataset.word?.toLowerCase()===word);
+     await token.click();await pause();
+     assert.equal(f.E('inspectedMeaning').textContent,f.q.first.vocab[word].meaning);
+     assert(f.E('guestSignupOverlay').classList.contains('hidden'));
+   }
+   await tokens.find(t=>t.dataset.word?.toLowerCase()==='steep').click();
+   assert(!f.E('guestSignupOverlay').classList.contains('hidden'));
  });
  await test('R02 three unique + repeat + blocked fourth',async()=>{const f=await make();let w=['remote','eerily','deserted','steep'];for(let word of [w[0],w[0],w[1],w[2]])assert(f.q.canGuestInspectWord(word));assert.equal(f.q.readGuestWordTrialWords().length,3);assert.equal(f.q.canGuestInspectWord(w[3]),false);assert(!f.E('guestSignupOverlay').classList.contains('hidden'))});
  await test('R03 mock login/signout account state',async()=>{const f=await signed();assert.equal(f.q.state.currentUser.uid,'A');assert.equal(f.E('accountUserName').textContent,'Fixture A');await f.q.logoutGoogleAccount();assert.equal(f.q.state.currentUser,null);assert(f.document.body.classList.contains('guest-mode'))});
