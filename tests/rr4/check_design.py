@@ -36,7 +36,7 @@ for theme,block in re.findall(r'(:root|html\.dark)\s*\{([^{}]+)\}',css)[:2]:
 print('PASS: stylesheet link, route and hook uniqueness, library order, motion and transparency support, 22 design-token contrasts')
 
 folio=(root/'assets/minimal.css').read_text()
-assert parser.styles[-2:]==['./assets/minimal.css','./assets/motion.css']
+assert parser.styles[-3:]==['./assets/minimal.css','./assets/motion.css','./assets/story-stream.css']
 assert folio.count('{')==folio.count('}')
 assert 'url(' not in folio
 assert not re.search(r'<(?:svg|img|canvas)\b|data:image|[\U0001F300-\U0001FAFF]',html)
@@ -72,3 +72,11 @@ for block in re.findall(r'html:root(?:\.dark)?\s*\{([^{}]+)\}',motion)[:2]:
     for a,b in [('rr4-ink','rr4-paper'),('rr4-muted','rr4-paper'),('rr4-ink','rr4-white'),('rr4-muted','rr4-white'),('rr4-green','rr4-green-on'),('rr31-read','rr31-read-bg')]:
         assert ratio(colors[a],colors[b])>=4.5,(a,b)
 print('PASS: Motion layer, local art, 12 contrasts, reduced motion/transparency and isolated script')
+
+stream=(root/'assets/story-stream.css').read_text()
+assert stream.count('{')==stream.count('}')
+for key in ('rrStreamPreview','rrStreamTitle','rrStreamText','rrStreamNote','rrStreamCancel'):
+    assert parser.ids.count(key)==1,key
+assert 'rrStreamPreview[hidden]' in stream and 'rrStreamCancel[hidden]' in stream
+assert 'prefers-reduced-motion' not in stream or 'animation' not in stream
+print('PASS: streaming preview and cancellation controls')

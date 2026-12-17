@@ -121,6 +121,83 @@ async function attemptProvider(item, env, input, signal, fetcher) {
   return { text: validated(text, normalized), model: item.model, finishReason };
 }
 
+// Consume the provider SSE incrementally. Only candidate text (never thought parts,
+// error bodies or keys) crosses the authenticated gateway. The final object is still
+// validated against the same schema as the ordinary JSON route.
+async function attemptGeminiStream(item, env, input, signal, fetcher, emit, touch) {
+  const generationConfig = { temperature: 0.8, topP: 0.9, maxOutputTokens: input.maxOutputTokens, responseMimeType: "application/json" };
+  if (input.schema) {
+    const order = Object.keys(input.schema.properties || {});
+    generationConfig.responseSchema = { ...input.schema, ...(order.length ? { propertyOrdering: order } : {}) };
+  }
+  const response = await fetcher("https://generativelanguage.googleapis.com/v1beta/models/" + item.model + ":streamGenerateContent?alt=sse", {
+    method: "POST", redirect:"error", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+    body: JSON.stringify({ contents: [{ parts: [{ text: input.prompt }] }], generationConfig }), signal
+  });
+  touch();
+  if (!response.ok) { await response.body?.cancel().catch(()=>{}); throw statusError(response.status); }
+  if (!response.body || !/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get("content-type") || "")) {
+    await response.body?.cancel().catch(()=>{}); throw invalid();
+  }
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let pending = "", dataLines = [], dataSize = 0, text = "", finishReason = null, received = 0;
+  const cancel = () => { void reader.cancel().catch(()=>{}); };
+  signal.addEventListener("abort", cancel, {once:true});
+  function dispatch() {
+    if (!dataLines.length) return;
+    const payload = dataLines.join("\n"); dataLines = []; dataSize = 0;
+    if (payload === "[DONE]") return;
+    let event;
+    try { event = JSON.parse(payload); } catch { throw invalid(); }
+    if (!isObject(event) || event.error) throw invalid();
+    const candidate = event.candidates?.[0], reason = candidate?.finishReason;
+    if (event.promptFeedback?.blockReason || ["SAFETY","PROHIBITED_CONTENT","RECITATION","BLOCKLIST","SPII","IMAGE_SAFETY"].includes(reason)) throw blocked();
+    if (reason && reason !== "STOP") throw invalid();
+    if (reason) finishReason = reason;
+    for (const part of candidate?.content?.parts || []) {
+      if (part?.thought || typeof part?.text !== "string" || !part.text) continue;
+      if (signal.aborted) throw failure(504,"AI_WORKER_TIMEOUT",false);
+      if (text.length + part.text.length > MAX_OUTPUT) throw invalid();
+      text += part.text;
+      emit(part.text);
+    }
+  }
+  function line(value) {
+    if (value.endsWith("\r")) value = value.slice(0,-1);
+    if (!value) return dispatch();
+    if (value.startsWith("data:")) {
+      const chunk = value.slice(5).replace(/^ /,"");
+      dataSize += chunk.length;
+      if (dataSize > 350000) throw invalid();
+      dataLines.push(chunk);
+    }
+  }
+  try {
+    if (signal.aborted) throw failure(504,"AI_WORKER_TIMEOUT",false);
+    for (;;) {
+      const {value,done} = await reader.read();
+      if (signal.aborted) throw failure(504,"AI_WORKER_TIMEOUT",false);
+      if (done) break;
+      received += value.byteLength;
+      if (received > 2_000_000) throw invalid();
+      touch();
+      pending += decoder.decode(value,{stream:true});
+      let i;
+      while ((i=pending.indexOf("\n")) >= 0) { line(pending.slice(0,i)); pending=pending.slice(i+1); }
+      if (pending.length > 350000) throw invalid();
+    }
+    pending += decoder.decode();
+    if (pending) line(pending);
+    dispatch();
+    if (finishReason !== "STOP") throw invalid();
+    return {text:validated(text,input.normalized),model:item.model,finishReason};
+  } finally {
+    signal.removeEventListener("abort",cancel);
+    await reader.cancel().catch(()=>{});
+    reader.releaseLock();
+  }
+}
+
 export function createRouter({ fetcher = (...args) => fetch(...args), pause = sleep,
   budget = 135000, perAttempt = 35000, now = Date.now, random = Math.random,
   log = event => console.info("AI route", event) } = {}) {
@@ -197,5 +274,63 @@ export function createRouter({ fetcher = (...args) => fetch(...args), pause = sl
     try { return await promise; }
     finally { jobs.delete(key); if (!jobs.size) inflight.delete(uid); active--; }
   }
-  return { generate };
+  // Streaming shares the same verified-UID and per-isolate admission limits.
+  // Unlike buffered requests, live streams are not joined/replayed between clients.
+  async function stream(env, uid, input, emit, signal) {
+    const normalized = input.schema === null ? null : normalizeSchema(input.schema);
+    if (normalized && normalized.type !== "object") throw failure(400,"INVALID_SCHEMA",false);
+    const jobs = inflight.get(uid) ?? new Map();
+    if (jobs.size >= 2 || active >= 16) throw failure(429,"AI_QUOTA",false);
+    const job = Symbol("stream");
+    active++; jobs.set(job,true); inflight.set(uid,jobs);
+    try {
+      const candidates = providers(env,false);
+      if (!candidates.length) throw failure(500,"AI_CONFIGURATION",false);
+      const end = now()+budget, failures = [];
+      let emitted = false, attempts = 0;
+      for (const item of candidates) {
+        if (signal?.aborted) throw failure(504,"AI_WORKER_TIMEOUT",false);
+        if (end-now()<500) break;
+        const key = item.provider+":"+item.model, circuit = circuits.get(key);
+        if (circuit && circuit.until>now()) { failures.push(circuit.error); continue; }
+        const controller = new AbortController();
+        let timer, rejectDeadline;
+        const deadline = new Promise((_,reject)=>{rejectDeadline=reject;});
+        const abort = () => { controller.abort(); rejectDeadline(failure(504,"AI_WORKER_TIMEOUT",false)); };
+        signal?.addEventListener("abort",abort,{once:true});
+        const touch = () => {
+          clearTimeout(timer);
+          if (controller.signal.aborted) return;
+          if(end<=now()){controller.abort();rejectDeadline(failure(504,"AI_WORKER_TIMEOUT"));return;}
+          timer=setTimeout(()=>{controller.abort();rejectDeadline(failure(504,"AI_WORKER_TIMEOUT"));},Math.max(1,Math.min(perAttempt,end-now())));
+        };
+        attempts++; touch();
+        try {
+          if(signal?.aborted) abort();
+          const result=await Promise.race([attemptGeminiStream(item,env,{...input,normalized},controller.signal,fetcher,delta=>{
+            if(controller.signal.aborted||signal?.aborted)throw failure(504,"AI_WORKER_TIMEOUT",false);
+            emitted=true; emit(delta);
+          },touch),deadline]);
+          circuits.delete(key);
+          log({provider:item.provider,model:item.model,outcome:"stream_success",attempt:attempts});
+          return result;
+        } catch(raw) {
+          const err = raw?.code && Number.isInteger(raw.status) && ["AI_QUOTA","AI_WORKER_TIMEOUT","AI_BUSY","AI_CONFIGURATION","AI_PROVIDER","AI_RESPONSE_INVALID"].includes(raw.code) ? raw : failure(503,"AI_BUSY");
+          if(signal?.aborted)throw failure(504,"AI_WORKER_TIMEOUT",false);
+          log({provider:item.provider,model:item.model,outcome:err.code,attempt:attempts});
+          // Never splice a different model's continuation into a preview already sent.
+          if(emitted||err.terminal||!err.retry)throw err;
+          failures.push(err);
+          const count=(circuit?.count??0)+1;
+          circuits.set(key,{count,until:now()+(err.status===429?60000:err.status===400?120000:count>=2?30000:0),error:err});
+        } finally {
+          clearTimeout(timer);controller.abort();signal?.removeEventListener("abort",abort);
+        }
+      }
+      throw failures.find(e=>e.status===429)||failures.find(e=>e.status===503)||failures.at(-1)||failure(504,"AI_WORKER_TIMEOUT");
+    } finally {
+      jobs.delete(job); if(!jobs.size)inflight.delete(uid);active--;
+    }
+  }
+  return { generate, stream };
 }

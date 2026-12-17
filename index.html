@@ -873,6 +873,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   </style>
   <link rel="stylesheet" href="./assets/minimal.css">
   <link rel="stylesheet" href="./assets/motion.css">
+  <link rel="stylesheet" href="./assets/story-stream.css">
   <script defer src="./assets/motion.js"></script>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
@@ -1095,9 +1096,16 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
             <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
             <div class="mt-auto pt-6">
+              <button id="rrStreamCancel" class="rr-action secondary" type="button" hidden>หยุดสร้างเรื่อง</button>
               <button id="aiOpenGeneratedStoryBtn" type="button" class="hidden w-full px-4 py-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">เปิด เรื่องที่สร้าง</button>
             </div>
           </div>
+          <section id="rrStreamPreview" class="rr-stream-preview" hidden aria-labelledby="rrStreamTitle">
+            <p id="rrStreamNote" class="rr-muted">ร่างเรื่อง · อ่านได้ระหว่างสร้าง</p>
+            <h4 id="rrStreamTitle" lang="en">Story preview</h4>
+            <div id="rrStreamText" lang="en" tabindex="0" role="region" aria-label="เนื้อเรื่องที่กำลังสร้าง"></div>
+            <p class="rr-muted">เครื่องมือคำศัพท์และ Quiz พร้อมเมื่อสร้างและตรวจสอบเรื่องเสร็จ</p>
+          </section>
           <div id="aiGenerationError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-3 text-xs text-rose-800 dark:text-rose-200 whitespace-pre-wrap" role="alert" aria-live="assertive"></div>
           <div id="rr5Alternative" hidden><button class="rr-action secondary" type="button" id="rr5Library">เลือกเรื่องที่มีอยู่ในคลัง</button></div>
         </aside>
@@ -1788,6 +1796,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       lastGeneratedStoryId = null;
       pendingAiControllers.forEach(controller => controller.abort());
       pendingAiControllers.clear();
+      rrClearStreamPreview();
       disposeCloudSubscriptions();
       userCustomArticles = [];
       generatedStories = [];
@@ -2242,6 +2251,8 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         icon.classList.toggle('text-amber-600', state === 'unsynced');
       }
       if (openStoryButton) openStoryButton.classList.toggle('hidden', !['success', 'unsynced'].includes(state));
+      const cancel = document.getElementById('rrStreamCancel');
+      if (cancel) cancel.hidden = state !== 'working';
       const launcher = document.getElementById('aiLauncherText');
       if (launcher) launcher.textContent = isBusy ? 'กำลังสร้าง Story… ดูสถานะ'
         : state === 'success' ? 'Story พร้อมอ่าน · ดูสถานะ'
@@ -2490,26 +2501,151 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         AI_PROVIDER: 'ระบบ AI ตอบกลับผิดพลาด กรุณาลองใหม่ภายหลัง',
         AI_NETWORK: 'เชื่อมต่อระบบสร้าง Story ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
         AI_RESPONSE_INVALID: 'AI ส่งข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง ระบบยังไม่บันทึก Story กรุณาลองใหม่',
-        AI_INPUT_INVALID: 'ตัวเลือกการสร้าง Story ไม่ถูกต้อง กรุณาเลือกใหม่'
+        AI_INPUT_INVALID: 'ตัวเลือกการสร้าง Story ไม่ถูกต้อง กรุณาเลือกใหม่',
+        AI_CANCELLED: 'หยุดสร้างเรื่องแล้ว ยังไม่ได้บันทึกร่างนี้'
       };
       const code = Object.hasOwn(messages, error?.code) ? error.code : 'AI_PROVIDER';
       return { code, message: messages[code] };
     }
 
-    async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200, session = captureSession(), credential = null) {
+    // Parse only complete top-level title/paragraph strings from a JSON prefix.
+    // Never execute model text, guess missing quotes, or store a partial response.
+    function rrStreamStoryPreview(raw) {
+      let i=0, title='', paragraphs=[], complete=false;
+      const ws=()=>{while(i<raw.length&&/\s/.test(raw[i]))i++;};
+      const string=()=>{
+        if(raw[i]!=='"')return null;
+        const start=i++;
+        while(i<raw.length){
+          const c=raw[i++];
+          if(c==='\\'){if(i>=raw.length)return null;i++;continue;}
+          if(c==='"'){try{return JSON.parse(raw.slice(start,i));}catch{return null;}}
+        }
+        return null;
+      };
+      const skip=()=>{
+        ws();
+        if(raw[i]==='"')return string()!==null;
+        if(raw[i]==='{'||raw[i]==='['){
+          const stack=[];
+          while(i<raw.length){
+            if(raw[i]==='"'){if(string()===null)return false;continue;}
+            const c=raw[i++];
+            if(c==='{'||c==='[')stack.push(c);
+            else if(c==='}'||c===']'){
+              if(stack.pop()!==(c==='}'?'{':'['))return false;
+              if(!stack.length)return true;
+            }
+          }
+          return false;
+        }
+        const start=i;
+        while(i<raw.length&&!/[,}\]\s]/.test(raw[i]))i++;
+        if(i===raw.length||i===start)return false;
+        try{JSON.parse(raw.slice(start,i));return true;}catch{return false;}
+      };
+      const result=()=>({title,paragraphs,complete});
+      ws();if(raw[i++]!=='{')return result();
+      const seen=new Set();
+      while(i<raw.length){
+        ws();if(raw[i]==='}')break;
+        const key=string();if(key===null||seen.has(key))break;seen.add(key);
+        ws();if(raw[i++]!==':')break;ws();
+        if(key==='title'){
+          const v=string();if(v===null)break;
+          if(v.trim()&&v.length<=180)title=v.trim();
+        }else if(key==='paragraphs'){
+          if(raw[i++]!=='[')break;ws();let count=0,size=0;
+          if(raw[i]===']'){i++;complete=true;}
+          else
+          while(i<raw.length&&count<12){
+            ws();const v=string();if(v===null||!v.trim()||v.length>5000||size+v.length>32000)return result();
+            ws();if(raw[i]!==','&&raw[i]!==']')return result();
+            paragraphs.push(v.trim());count++;size+=v.length;
+            if(raw[i++]===']'){complete=true;break;}
+          }
+          if(!complete)break;
+        }else if(!skip())break;
+        ws();if(raw[i]===','){i++;continue;}break;
+      }
+      return result();
+    }
+
+    async function rrReadStoryStream(response,onDelta,checkActive,signal) {
+      if(!response.body?.getReader)throw aiFailure('AI_RESPONSE_INVALID');
+      const reader=response.body.getReader(),decoder=new TextDecoder();
+      const cancel=()=>{void reader.cancel().catch(()=>{});};
+      signal?.addEventListener('abort',cancel,{once:true});
+      let pending='',raw='',final=null,bytes=0,events=0;
+      const consume=line=>{
+        if(!line.trim())return;
+        checkActive();
+        if(++events>12000||final!==null)throw aiFailure('AI_RESPONSE_INVALID');
+        let event;try{event=JSON.parse(line);}catch{throw aiFailure('AI_RESPONSE_INVALID');}
+        if(!event||typeof event!=='object'||Array.isArray(event))throw aiFailure('AI_RESPONSE_INVALID');
+        if(event.type==='delta'){
+          if(typeof event.text!=='string'||!event.text||raw.length+event.text.length>150000)throw aiFailure('AI_RESPONSE_INVALID');
+          raw+=event.text;onDelta(raw);
+        }else if(event.type==='error'){
+          throw aiFailure(classifyAiFailure(event.status,event.error));
+        }else if(event.type==='final'&&event.success===true&&typeof event.text==='string'){
+          const object=extractJsonObject(event.text);
+          if(!raw||JSON.stringify(extractJsonObject(raw))!==JSON.stringify(object))throw aiFailure('AI_RESPONSE_INVALID');
+          final=object;
+        }else throw aiFailure('AI_RESPONSE_INVALID');
+      };
+      try{
+        checkActive();
+        for(;;){
+          const {value,done}=await reader.read();checkActive();
+          if(done)break;
+          bytes+=value.byteLength;if(bytes>2_000_000)throw aiFailure('AI_RESPONSE_INVALID');
+          pending+=decoder.decode(value,{stream:true});let k;
+          while((k=pending.indexOf('\n'))>=0){consume(pending.slice(0,k));pending=pending.slice(k+1);}
+          if(pending.length>350000)throw aiFailure('AI_RESPONSE_INVALID');
+        }
+        pending+=decoder.decode();if(pending.trim())consume(pending);
+        if(!final)throw aiFailure('AI_RESPONSE_INVALID');
+        return final;
+      }finally{signal?.removeEventListener('abort',cancel);await reader.cancel().catch(()=>{});reader.releaseLock();}
+    }
+
+    function rrClearStreamPreview(){
+      const box=document.getElementById('rrStreamPreview');
+      if(!box)return;
+      box.hidden=true;
+      document.getElementById('rrStreamTitle').textContent='Story preview';
+      document.getElementById('rrStreamText').textContent='';
+      document.getElementById('rrStreamNote').textContent='ร่างเรื่อง · อ่านได้ระหว่างสร้าง';
+    }
+
+    function rrShowStreamPreview(title,paragraphs,verified=false){
+      if(!paragraphs.length)return;
+      const box=document.getElementById('rrStreamPreview'),text=document.getElementById('rrStreamText');
+      const content=paragraphs.join('\n\n');
+      if(text.textContent!==content)text.textContent=content;
+      const heading=document.getElementById('rrStreamTitle');
+      if(heading.textContent!==(title||'Story preview'))heading.textContent=title||'Story preview';
+      if(verified)document.getElementById('rrStreamNote').textContent='ตรวจสอบเนื้อเรื่องแล้ว';
+      box.hidden=false;
+    }
+
+    async function callGeminiJSON(prompt, schema = null, maxOutputTokens = 1200, session = captureSession(), credential = null, options = {}) {
       if (!session.uid) throw aiFailure('AI_AUTH');
       assertSession(session);
-      const controller = new AbortController();
+      const controller = options.controller || new AbortController();
+      const streaming = !credential && typeof options.onDelta === 'function';
+      const abortCode = () => options.wasCancelled?.() ? 'AI_CANCELLED' : 'AI_WORKER_TIMEOUT';
       pendingAiControllers.add(controller);
       let onAbort;
       const aborted = new Promise((_, reject) => {
-        onAbort = () => reject(aiFailure('AI_WORKER_TIMEOUT'));
+        onAbort = () => reject(aiFailure(abortCode()));
         controller.signal.addEventListener('abort', onAbort, { once: true });
       });
       const timeoutId = setTimeout(() => controller.abort(), 180000);
       const checkActive = () => {
         assertSession(session);
-        if (controller.signal.aborted) throw aiFailure('AI_WORKER_TIMEOUT');
+        if (controller.signal.aborted) throw aiFailure(abortCode());
       };
       try {
         const request = async () => {
@@ -2522,15 +2658,19 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           try {
             response = await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev'+(credential?'/byok':'/generate'), {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
-              body: JSON.stringify({ prompt, schema, maxOutputTokens, ...(credential?{credential}:{}) }),
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken, ...(streaming?{Accept:'application/x-ndjson'}:{}) },
+              body: JSON.stringify({ prompt, schema, maxOutputTokens, ...(credential?{credential}:{}), ...(streaming?{stream:true}:{}) }),
               signal: controller.signal
             });
           } catch (error) {
-            if (error?.name === 'AbortError') throw aiFailure('AI_WORKER_TIMEOUT');
+            if (error?.name === 'AbortError') throw aiFailure(abortCode());
             throw aiFailure('AI_NETWORK');
           }
           checkActive();
+          // Older Workers ignore the opt-in and return the original JSON envelope.
+          if (streaming && response.ok && /^application\/x-ndjson(?:\s*;|$)/i.test(response.headers?.get?.('content-type')||'')){
+            return await rrReadStoryStream(response,options.onDelta,checkActive,controller.signal);
+          }
           let result;
           try { result = await response.json(); } catch {
             throw aiFailure(response.ok ? 'AI_RESPONSE_INVALID' : classifyAiFailure(response.status));
@@ -3594,10 +3734,11 @@ Return JSON with:
       const session = captureSession();
       if (!sessionIsCurrent(session)) return;
       let credential;try{credential=rrEl('rr5Personal').checked ? rr41Credential() : null;}catch(e){const msg=aiErrorMessage(e);rrEl('rr41ConnectionStatus').textContent=msg.message;showToast(msg.message);return;}
-      const job = { session };
+      const job = { session, controller:new AbortController(), cancelled:false, phase:"working", previewComplete:false };
       activeGeneration = job;
       const jobIsCurrent = () => activeGeneration === job && sessionIsCurrent(session);
       lastGeneratedStoryId = null;
+      rrClearStreamPreview();
       const genre = aiGenreSelect.value;
       const level = aiLevelSelect.value;
       const length = aiLengthSelect.value;
@@ -3638,17 +3779,17 @@ Return JSON with:
             : personalizeStory ? "The learner's saved vocabulary bank is empty. Keep the vocabulary progression suitable for the selected CEFR level." : "Do not use any personal vocabulary profile; follow only the selected story settings.",
           "A1: very common words, present simple, short sentences. A2: everyday vocabulary and basic connectors. B1: clear intermediate vocabulary. B2: wider vocabulary and natural dialogue. C1: nuanced vocabulary. C2: precise idiomatic literary language.",
           "Write a complete story with a coherent plot and satisfying ending.",
-          "Return one JSON object with keys: tabLabel, category, title, thaiSubtitle, paragraphs (array of strings), vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
+          "Return one JSON object in this order: title, paragraphs (array of strings), tabLabel, category, thaiSubtitle, vocabList (8-10 objects with word, phonetic, pos, meaning, explanation), quiz (3 objects with question, options of exactly 3 strings, answerIndex 0-2, explanationThai).",
           "Vocabulary must appear in the story and match CEFR " + level + "."
         ].join("\n");
         const storySchema = {
           type: "OBJECT",
           properties: {
+            title: { type: "STRING" },
+            paragraphs: { type: "ARRAY", items: { type: "STRING" } },
             tabLabel: { type: "STRING" },
             category: { type: "STRING" },
-            title: { type: "STRING" },
             thaiSubtitle: { type: "STRING" },
-            paragraphs: { type: "ARRAY", items: { type: "STRING" } },
             vocabList: {
               type: "ARRAY",
               items: {
@@ -3679,10 +3820,24 @@ Return JSON with:
           },
           required: ["tabLabel", "category", "title", "thaiSubtitle", "paragraphs", "vocabList", "quiz"]
         };
-        const rawGenerated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800, session, credential);
+        const rawGenerated = await callGeminiJSON(prompt, storySchema, length === "Long" ? 3500 : length === "Medium" ? 3000 : 1800, session, credential,{
+          controller:job.controller,wasCancelled:()=>job.cancelled,
+          onDelta:raw=>{
+            if(!jobIsCurrent()||job.cancelled||job.previewComplete)return;
+            const preview=rrStreamStoryPreview(raw);
+            if(preview.paragraphs.length){
+              if(rrEl('rrStreamPreview').hidden)setAiGenerationState('working','เริ่มอ่านได้แล้ว','AI กำลังเขียนต่อ และจะเตรียมคำศัพท์กับ Quiz ให้เมื่อเรื่องเสร็จ');
+              rrShowStreamPreview(preview.title,preview.paragraphs);
+            }
+            job.previewComplete=preview.complete&&Boolean(preview.title);
+          }
+        });
         if (!jobIsCurrent()) return;
+        if(job.cancelled)throw aiFailure('AI_CANCELLED');
+        job.phase='checking';
         setAiGenerationState('checking', 'กำลังตรวจสอบเนื้อหา', 'ได้รับร่าง Story แล้ว ระบบกำลังตรวจสอบย่อหน้า คำศัพท์ และแบบทดสอบก่อนบันทึก');
         const generated = validateGeneratedStory(rawGenerated);
+        rrShowStreamPreview(generated.title,generated.paragraphs,true);
         const vocabDict = Object.fromEntries(generated.vocabList.map(({word, ...entry}) => [word, entry]));
         const generatedWordSet = new Set((generated.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []));
         const usedProfileWords = profileVocab
@@ -3710,6 +3865,7 @@ Return JSON with:
           createdAt: Date.now()
         };
 
+        job.phase='saving';
         setAiGenerationState('saving', 'กำลังบันทึก Story', 'เนื้อหาผ่านการตรวจสอบแล้ว กำลังบันทึกลงคลังส่วนตัวของคุณ');
         const saved = await saveGeneratedStoryToCloud(story, session);
         if (!jobIsCurrent()) return;
@@ -3729,6 +3885,11 @@ Return JSON with:
         showToast(saved ? 'สร้าง Story เสร็จแล้วและบันทึกในคลังส่วนตัว' : 'Story พร้อมอ่าน แต่ยังไม่ซิงก์ Firebase');
       } catch (error) {
         if (!jobIsCurrent()) return;
+        rrClearStreamPreview();
+        if(job.cancelled){
+          setAiGenerationState('idle','หยุดสร้างเรื่องแล้ว','ร่างนี้ยังไม่ได้บันทึก คุณเริ่มสร้างเรื่องใหม่ได้');
+          return;
+        }
         const { code, message } = aiErrorMessage(error);
         console.warn('Story generation:', code);
         aiGenerationError.textContent = message + '\nรหัสข้อผิดพลาด: ' + code;
@@ -3788,6 +3949,7 @@ Return JSON with:
       if (!sessionIsCurrent(session)) return;
       if (lastGeneratedStoryId === deletedId) {
         lastGeneratedStoryId = null;
+        rrClearStreamPreview();
         setAiGenerationState('idle', 'พร้อมสร้าง Story', 'Story นี้ไม่อยู่ในคลังแล้ว');
       }
       customArticles = [...generatedStories, ...userCustomArticles]
@@ -4019,6 +4181,13 @@ Return JSON with:
       };
     });
     generateAiStoryBtn.onclick = generateCustomAiArticle;
+    document.getElementById('rrStreamCancel').onclick = () => {
+      const job=activeGeneration;
+      if(!job||job.phase!=='working'||!sessionIsCurrent(job.session)||job.cancelled)return;
+      job.cancelled=true;job.controller.abort();
+      rrClearStreamPreview();
+      document.getElementById('rrStreamCancel').hidden=true;
+    };
     document.getElementById('aiOpenGeneratedStoryBtn').onclick = () => {
       if (!isGoogleSignedIn() || !sessionIsCurrent(captureSession()) || activeGeneration) return;
       const story = generatedStories.find(item => item.id === lastGeneratedStoryId);

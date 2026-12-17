@@ -24,10 +24,10 @@ function fixture(initialUid=null){
  const auth={get currentUser(){return authUser}};
  const fakeStorage={getItem:k=>{if(storageBlocked)throw Error('storage blocked');return storage.get(k)||null},setItem:(k,v)=>{if(storageBlocked)throw Error('storage blocked');storage.set(k,String(v))}};
  const seed={A:{generatedStories:[{id:'fixture-A',title:'Fixture A story',tabLabel:'Fixture A',category:'Test',level:'B1',thaiSubtitle:'ทดสอบ',paragraphs:['A quiet library.','Another sentence.'],vocab:{},quiz:[],createdAt:1}],savedVocab:[{id:'fixture-word',word:'archive',meaning:'ทดสอบ',createdAt:1}]}};
- const sandbox={document,localStorage:fakeStorage,console:{log(){},warn(){},error(...args){errors.push(String(args[0]))}},setTimeout:(fn,ms)=>{if(ms===180000){timers.set(++timerId,fn);return timerId;}return setTimeout(fn,Math.min(ms,5))},clearTimeout:id=>timers.delete(id),AbortController,window:null,innerWidth:1280,speechSynthesis:{cancel(){},speak(){}},firebaseConfig:{},appCheckSiteKey:'',initializeApp:()=>({}),initializeAppCheck(){},ReCaptchaEnterpriseProvider:class{},getAuth:()=>auth,getFirestore:()=>({}),setPersistence:async()=>{},browserLocalPersistence:{},onAuthStateChanged:(a,cb)=>{authObservers.add(cb);queueMicrotask(()=>cb(authUser));return ()=>authObservers.delete(cb)},GoogleAuthProvider:class{setCustomParameters(){}},signInWithPopup:async()=>{switchAuth(loginUid);return {user:authUser}},signOut:async()=>{if(failSignout)throw Error('fixture sign-out failed');switchAuth(null)},doc:(...p)=>p.slice(1),collection:(...p)=>p.slice(1),onSnapshot:(path,cb)=>{subs.push({path,cb,active:true});queueMicrotask(()=>{let rows=seed[path[3]]?.[path[4]]||[];cb({forEach:f=>rows.forEach(row=>f({id:row.id,data:()=>row}))})});return ()=>{subs.find(s=>s.cb===cb).active=false}},setDoc:async(path,data)=>{if(failWrite&&path[4]==='generatedStories')throw Error('mock write failed');writes.push({path,data});if(writeGate&&path[4]==='generatedStories')await writeGate},deleteDoc:async()=>{},increment:n=>n,fetch:async(url,opts)=>{const response=reply;requests.push({url,hasCredential:Boolean(JSON.parse(opts?.body||'{}').credential),method:opts?.method||'GET'});signals.push(opts?.signal);const gate=fetchGate;if(gate)await gate;if(response.abort){const e=Error('synthetic abort');e.name='AbortError';throw e}if(response.reject)throw Error(response.reject);return {status:response.status,ok:response.status>=200&&response.status<300,json:async()=>{if(response.bodyGate)await response.bodyGate;if(response.jsonReject)throw Error("synthetic-secret-body-error");return response.body}}}};
+ const sandbox={document,localStorage:fakeStorage,console:{log(){},warn(){},error(...args){errors.push(String(args[0]))}},setTimeout:(fn,ms)=>{if(ms===180000){timers.set(++timerId,fn);return timerId;}return setTimeout(fn,Math.min(ms,5))},clearTimeout:id=>timers.delete(id),AbortController,TextDecoder,window:null,innerWidth:1280,speechSynthesis:{cancel(){},speak(){}},firebaseConfig:{},appCheckSiteKey:'',initializeApp:()=>({}),initializeAppCheck(){},ReCaptchaEnterpriseProvider:class{},getAuth:()=>auth,getFirestore:()=>({}),setPersistence:async()=>{},browserLocalPersistence:{},onAuthStateChanged:(a,cb)=>{authObservers.add(cb);queueMicrotask(()=>cb(authUser));return ()=>authObservers.delete(cb)},GoogleAuthProvider:class{setCustomParameters(){}},signInWithPopup:async()=>{switchAuth(loginUid);return {user:authUser}},signOut:async()=>{if(failSignout)throw Error('fixture sign-out failed');switchAuth(null)},doc:(...p)=>p.slice(1),collection:(...p)=>p.slice(1),onSnapshot:(path,cb)=>{subs.push({path,cb,active:true});queueMicrotask(()=>{let rows=seed[path[3]]?.[path[4]]||[];cb({forEach:f=>rows.forEach(row=>f({id:row.id,data:()=>row}))})});return ()=>{subs.find(s=>s.cb===cb).active=false}},setDoc:async(path,data)=>{if(failWrite&&path[4]==='generatedStories')throw Error('mock write failed');writes.push({path,data});if(writeGate&&path[4]==='generatedStories')await writeGate},deleteDoc:async()=>{},increment:n=>n,fetch:async(url,opts)=>{const response=reply;requests.push({url,hasCredential:Boolean(JSON.parse(opts?.body||'{}').credential),stream:Boolean(JSON.parse(opts?.body||'{}').stream),method:opts?.method||'GET'});signals.push(opts?.signal);const gate=fetchGate;if(gate)await gate;if(response.abort){const e=Error('synthetic abort');e.name='AbortError';throw e}if(response.reject)throw Error(response.reject);return {status:response.status,ok:response.status>=200&&response.status<300,headers:{get:()=>response.stream?'application/x-ndjson; charset=utf-8':'application/json'},body:response.stream,json:async()=>{if(response.bodyGate)await response.bodyGate;if(response.jsonReject)throw Error("synthetic-secret-body-error");return response.body}}}};
  sandbox.window=sandbox;
  const ctx=vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
- vm.runInContext(source+'\n globalThis.qa={shouldShowWelcomeGuide,closeWelcomeGuide,openWelcomeGuide,canGuestInspectWord,handleWordClick,linkGoogleAccount,logoutGoogleAccount,generateCustomAiArticle,renderCurrentArticle,renderQuiz,readGuestWordTrialWords,get state(){return {currentUser,authStateReady,articles,generatedStories,savedVocab,currentArticleId,learningActivity,reviewQueue,activeGeneration,accountEpoch}},get first(){return INITIAL_ARTICLES[0]}};',ctx,{filename:'index.inline.mjs'});
+ vm.runInContext(source+'\n globalThis.qa={shouldShowWelcomeGuide,closeWelcomeGuide,openWelcomeGuide,canGuestInspectWord,handleWordClick,linkGoogleAccount,logoutGoogleAccount,generateCustomAiArticle,rrStreamStoryPreview,renderCurrentArticle,renderQuiz,readGuestWordTrialWords,get state(){return {currentUser,authStateReady,articles,generatedStories,savedVocab,currentArticleId,learningActivity,reviewQueue,activeGeneration,accountEpoch}},get first(){return INITIAL_ARTICLES[0]}};',ctx,{filename:'index.inline.mjs'});
  return {q:ctx.qa,E,storage,writes,subs,requests,errors,document,setReply:r=>{reply=r},setUid:u=>{loginUid=u},blockStorage:v=>{storageBlocked=v},switchAuth,signals,authObservers,gateToken:p=>{tokenGate=p},gateFetch:p=>{fetchGate=p},gateWrite:p=>{writeGate=p},fireTimeout:()=>{for(const callback of timers.values())callback()},failToken:v=>{failToken=v},failWrite:v=>{failWrite=v},failLogout:v=>{failSignout=v},disableSpeech:()=>{delete sandbox.speechSynthesis}};
 }
 let results=[];
@@ -127,6 +127,60 @@ const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').leng
    assert.equal(f.E('rr41Key').value,'');assert.equal(f.E('rr41Consent').checked,false);
  });
  await test('RR41 credentials cleared on account transition',async()=>{const f=await signed();f.switchAuth('B');await pause();assert.equal(f.E('rr41Key').value,'');assert.equal(f.E('rr41Consent').checked,false);});
+
+ const streamFixture=()=>{let controller,cancelled=false;const encoder=new TextEncoder();
+  const stream=new ReadableStream({start(c){controller=c},cancel(){cancelled=true}});
+  return {stream,send(event){controller.enqueue(encoder.encode(JSON.stringify(event)+'\n'))},bytes(bytes){controller.enqueue(bytes)},end(){controller.close()},get cancelled(){return cancelled}};
+ };
+ const ordered={title:story.title,paragraphs:story.paragraphs,...story};
+ const raw=JSON.stringify(ordered),splitAt=raw.indexOf('A friend'),prefix=raw.slice(0,splitAt);
+ await test('Streaming: completed first paragraph visible before final, no premature save',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const pending=f.q.generateCustomAiArticle();await pause();
+  assert.equal(f.requests[0].stream,true);
+  const event=Buffer.from(JSON.stringify({type:'delta',text:prefix})+'\n');wire.bytes(event.subarray(0,19));wire.bytes(event.subarray(19));await pause();
+  assert.equal(f.E('rrStreamPreview').hidden,false);assert.match(f.E('rrStreamText').textContent,/A quiet library/);assert(!f.E('rrStreamText').textContent.includes('A friend'));
+  assert.equal(generatedWrites(f),0);assert.equal(f.E('rrStreamCancel').hidden,false);
+  const second=Buffer.from(JSON.stringify({type:'delta',text:raw.slice(splitAt)})+'\n');
+  const thai=second.findIndex(b=>b>=128);wire.bytes(second.subarray(0,thai+1));wire.bytes(second.subarray(thai+1));
+  wire.send({type:'final',success:true,text:raw});wire.end();await pending;
+  assert.equal(generatedWrites(f),1);assert.equal(f.E('aiGenerationProgress').dataset.state,'success');assert.match(f.E('rrStreamText').textContent,/A friend/);assert.equal(f.E('rrStreamCancel').hidden,true);
+ });
+ await test('Streaming: cancel stops preview, clears body, never saves partial',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const p=f.q.generateCustomAiArticle();await pause();wire.send({type:'delta',text:prefix});await pause();
+  f.E('rrStreamCancel').click();await p;await pause();
+  assert(f.signals[0].aborted);assert(wire.cancelled);assert.equal(f.E('rrStreamPreview').hidden,true);assert.equal(f.E('rrStreamText').textContent,'');assert.equal(generatedWrites(f),0);
+  f.setReply(validReply);await f.q.generateCustomAiArticle();assert.equal(generatedWrites(f),1);
+ });
+ await test('Streaming: account switch erases partial and aborts stream before any write',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const p=f.q.generateCustomAiArticle();await pause();wire.send({type:'delta',text:prefix});await pause();
+  f.switchAuth('B');await pause();await p;
+  assert.equal(f.q.state.currentUser.uid,'B');assert(f.signals[0].aborted);assert(wire.cancelled);assert.equal(f.E('rrStreamPreview').hidden,true);assert.equal(f.E('rrStreamText').textContent,'');assert.equal(generatedWrites(f),0);
+ });
+ for(const name of ['truncated','error','mismatch','invalid-semantic'])await test('Streaming: '+name+' clears draft and prevents save',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const p=f.q.generateCustomAiArticle();await pause();
+  if(name==='invalid-semantic'){
+   const bad=JSON.stringify({...ordered,quiz:[]});
+   wire.send({type:'delta',text:bad});wire.send({type:'final',success:true,text:bad});
+  }else{
+   wire.send({type:'delta',text:prefix});
+   if(name==='error')wire.send({type:'error',status:429,error:'AI_QUOTA'});
+   if(name==='mismatch')wire.send({type:'final',success:true,text:raw});
+  }
+  wire.end();await p;
+  assert.equal(generatedWrites(f),0);assert.equal(f.E('rrStreamPreview').hidden,true);assert.equal(f.E('aiGenerationProgress').dataset.state,'error');
+ });
+ await test('Streaming: preview parser handles quoted text, order, nested impostor and markup literally',async()=>{
+  const f=await signed(),parse=f.q.rrStreamStoryPreview;
+  const tricky={nested:{paragraphs:['impostor']},title:'Quoted "name"',paragraphs:['<img src=x onerror=alert(1)>','Second "line".'],quiz:[]};
+  const json=JSON.stringify(tricky);const prefix=json.slice(0,json.indexOf('Second'));
+  assert.deepEqual(Array.from(parse(prefix).paragraphs),[tricky.paragraphs[0]]);
+  assert.deepEqual(Array.from(parse(json).paragraphs),tricky.paragraphs);
+  assert.equal(parse(json).title,tricky.title);assert.equal(parse(json).complete,true);
+ });
  console.log(JSON.stringify(results,null,2));
  console.log('SUMMARY',results.filter(r=>r.result==='PASS').length,'PASS',results.filter(r=>r.result==='FAIL').length,'FAIL');
  if(results.some(r=>r.result==='FAIL'))process.exitCode=1;

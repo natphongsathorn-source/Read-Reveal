@@ -1,0 +1,33 @@
+# Read & Reveal Streaming Edition (issue #85)
+Base main: 3c83119371ab8aeedf9eed320effb6fa6e7700df.
+
+## What changed
+The current Story Studio buffers a single JSON response containing the entire story, contextual vocabulary and quiz. The candidate now asks for title and paragraphs first and negotiates streaming over the **same authenticated /generate endpoint**. One Gemini request supplies all three components; this avoids additional generation requests just to enrich a story. Existing click-to-translate remains on demand. Quiz and vocabulary tools unlock only after final semantic validation. The draft is plain reading text, not yet an interactive saved story; the user can leave the Studio and reopen it or explicitly cancel before the saving state. The final result is still saved through the existing UID-scoped Firebase flow. No data migrations, new providers, model IDs, billing, secrets or third-party dependencies.
+
+The Worker only chooses streaming when ENABLE_STORY_STREAM is exactly true, stream:true, the Accept header requests application/x-ndjson, and no external fallback is requested. Otherwise it returns legacy JSON in a single request; prior Worker versions and older clients remain compatible. BYOK, word/phrase translation, rewrite, daily and existing /generate consumers remain buffered. Protocol:
+- {"type":"delta","text":"partial JSON"} — text from the chosen Gemini response, excluding thought parts. The browser extracts only completed title/paragraph strings into a marked draft via textContent, not HTML.
+- {"type":"final","success":true,"text":"complete JSON","model":"...","finishReason":"STOP"} — structurally checked server side; browser checks concatenated delta equality and runs existing stronger story/vocabulary/quiz validation before save.
+- {"type":"error","status":429,"error":"AI_QUOTA"} — fixed error categories only. No final event means no write.
+
+Model fallback is bounded to the existing Gemini allowlist and permitted only before any text delta is sent; no mixing/restarting a visible partial. Both buffered and streaming routes share existing per-UID (2) and per-isolate (16) soft concurrency limits and model cooldowns; this is not a distributed quota/rate limiter. No additional external providers or BYOK streaming. 35s idle per attempt and 135s total router budget, caps on response/event sizes and 180s browser deadline. Client cancellation aborts the new stream and upstream fetch when supported; with legacy JSON or BYOK, cancellation still discards the client result but upstream work/charges or quota use may continue. Client abort, account changes, truncated data, malformed final data and semantic validation failures cannot save a partial; cancellation isn't available once the existing Firestore write starts. The stored story schema is unchanged.
+
+Refs: Google GenerateContent streaming REST reference (https://ai.google.dev/api/generate-content), structured output (https://ai.google.dev/gemini-api/docs/structured-output), Cloudflare streaming (https://developers.cloudflare.com/workers/runtime-apis/streams/). Actual model availability, latency, safety filtering timing, quota and billing configuration are not established by docs or mocks.
+
+## Verification (synthetic, no live user or provider quota)
+- python tests/qa40/run.py: 82 passed including 8 streaming-specific integration fixtures (real Web Streams in the mocked browser VM, incremental paragraphs, UTF-8 chunk split, cancel, user A to B, truncation/error/mismatch/invalid story, literal rendering). 
+- python tests/qa41/run.py: 20 passed.
+- python tests/rr20/run.py: 48 passed.
+- node --test worker/*.test.mjs tests/motion/*.test.cjs: 50 passed (8 new streaming backend cases).
+- python tests/rr4/check_design.py: passed static IDs and CSS checks.
+- node worker/build.mjs > /tmp/rr-stream-worker.mjs ; node --check /tmp/rr-stream-worker.mjs ; dynamic import verified fetch + scheduled export.
+- Real browser screenshots/layout, remote Cloudflare execution, actual Google identity, current free model support, first paragraph latency, CEFR/Thai quality and production Firebase security rules NOT VERIFIED. Local Chromium executable was unavailable in the previous run. QA and security pass by the same implementer, not independent approval.
+
+Security review: Existing Firebase RS256 signature/provider checks and CORS execute before stream admission; preserve fixed provider destinations, keys in backend, no provider bodies or learner text in logs. Explicit redirect error for streaming; bounded UTF-8/event parser and controlled status codes. No cross-user stream join or cached prompt/results. Remaining known risks: per-isolate limits are not durable/global, late provider safety rejection can remove already displayed marked draft, free quota may be exhausted, and legacy client cancellation does not guarantee upstream cancellation. No new secrets or payment configuration. No change to Firestore rules. Verify staging with synthetic Google identity and provider quota authorization before approval.
+
+## Stage/release without changing billing
+1. Reconcile pending PR #82 shared index.html before release; review exact PR and smoke plan. Frontend is backwards compatible even if the Worker remains old.
+2. Build dashboard module locally: node worker/build.mjs > read-reveal-stream-worker.mjs. Syntax-check it using node --check read-reveal-stream-worker.mjs. Do not include credentials.
+3. With owner approval, use an isolated Cloudflare Worker staging/preview revision; paste the module, preserve current secret GEMINI_API_KEY and other bindings/settings. Add plain text variable ENABLE_STORY_STREAM=true only in staging. Do not enable any paid provider, change quota or billing. Confirm free-tier settings and test with an isolated Google identity and synthetic stories.
+4. Verify allowed origin, auth rejection, legacy JSON, stream content-type and early paragraph arrival, final save, cancel before saving, model quota and error handling. Record measured TTF paragraph and complete duration; do not promise a speed before evidence. Do not use real learner prompts/records.
+5. Only with approved exact revision, merge the GitHub PR, then separately deploy the reviewed Worker module to existing Worker and set ENABLE_STORY_STREAM=true. A GitHub Pages merge does not deploy Cloudflare. Keep same URL and Firebase project, no account migration. If Worker is not yet updated, frontend falls back automatically to the original JSON behavior.
+6. Rollback streaming by disabling ENABLE_STORY_STREAM (owner-approved production change) or reverting the approved Worker release. Frontend accepts legacy JSON. GitHub revert only if needed; data intact.
