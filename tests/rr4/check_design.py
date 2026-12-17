@@ -14,10 +14,10 @@ class Markup(HTMLParser):
         if tag=='link' and a.get('rel')=='stylesheet': self.styles.append(a.get('href'))
 parser=Markup();parser.feed(html)
 assert parser.styles.count('./assets/editorial.css')==1
-for key in ('rr4RecommendArt','rr4DailyHeading','rr4ReaderHint','rrHomeMotion','rr32History','rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'):
+for key in ('rr5Mode','rr4DailyHeading','rr4ReaderHint','rr5Mark','rr32History','rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'):
     assert parser.ids.count(key)==1,key
 assert html.index('id="articleTabs"')<html.index('id="rr3LibraryExtra"')
-assert "rr32SetCover(rrEl('rr4RecommendArt'),rrRecommendation,true)" in html
+assert not {'rr4RecommendArt','rrHomeMotion','rrScene','rr31ResumeArt'}.intersection(parser.ids)
 assert 'url(' not in css, 'no added external resources'
 assert css.count('{')==css.count('}')
 assert 'prefers-reduced-motion:reduce' in css and 'prefers-reduced-transparency:reduce' in css

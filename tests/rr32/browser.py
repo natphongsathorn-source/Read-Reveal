@@ -34,7 +34,7 @@ with sync_playwright() as p:
   assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f5f2e9'
   page.locator('#rrNavHome').click()
   assert page.locator('#rr4DailyHeading').is_visible()
-  assert page.locator('#rr4RecommendArt canvas').is_visible()
+  assert page.locator('#rr22Recommend').is_visible()
   page.screenshot(path=f'/tmp/rr4-home-{width}.png')
   page.locator('#rrNavStudio').click()
   assert not page.locator('#rr32History').is_visible()
@@ -56,29 +56,20 @@ with sync_playwright() as p:
   page.locator('#rr32HistorySearch').fill('')
   page.locator('#rr32HistoryGenre').select_option('all')
   page.locator('#rr32History').scroll_into_view_if_needed()
-  assert page.locator('#rr32HistoryList canvas').count()==3
+  assert page.locator('#rr32HistoryList canvas,#rr32HistoryList img').count()==0
   assert not page.locator('#rr32History').evaluate('(e)=>e.scrollWidth>e.clientWidth+3')
   page.locator('#rr32History').screenshot(path=f'/tmp/rr32-history-{width}.png')
-  # Real illustrated movement: a canvas frame changes while running, pauses on request.
+  # Open text-only story and exercise journal settings.
   page.get_by_role('button',name='เปิดอ่าน New Robot City').click()
   assert page.locator('#articleTitle').inner_text()=='New Robot City'
-  canvas=page.locator('#rr32SceneArt canvas')
-  assert canvas.is_visible()
-  before=canvas.evaluate("(e)=>e.toDataURL()")
-  page.wait_for_function("(v)=>document.querySelector('#rr32SceneArt canvas').toDataURL()!==v",arg=before)
-  assert page.locator('#rrScene .rr32-scene-effects').count()==0
-  page.locator('#rrMotionToggle').click()
-  paused=canvas.evaluate("(e)=>e.toDataURL()")
-  page.wait_for_timeout(300)
-  assert canvas.evaluate("(e)=>e.toDataURL()")==paused
-  page.locator('#rrMotionToggle').click()
-  page.emulate_media(reduced_motion='reduce')
-  page.wait_for_timeout(100)
-  paused=canvas.evaluate("(e)=>e.toDataURL()")
-  page.wait_for_timeout(300)
-  assert canvas.evaluate("(e)=>e.toDataURL()")==paused
-  page.emulate_media(reduced_motion='no-preference')
-  # Combined filters plus all card covers load and generic cover uses a local fallback.
+  assert page.locator('#readerCard canvas,#readerCard img').count()==0
+  page.locator('#rr5Mode').click()
+  assert page.locator('#articleContent p:visible').count()==1
+  page.locator('#rr5Mark').click()
+  assert page.locator('#rr5Return').is_visible()
+  page.locator('#rr5Mode').click()
+  assert page.locator('#articleContent p:visible').count()==page.locator('#rr5Contents option').count()
+  page.screenshot(path=f'/tmp/rr5-reader-{width}.png')
   page.locator('#rrNavLibrary').click()
   page.locator('#rrLibrarySource').select_option('personal');page.locator('#rrLibraryGenre').select_option('Mystery')
   assert page.locator('#articleTabs button').count()==1
@@ -88,7 +79,7 @@ with sync_playwright() as p:
   page.locator('#rrLibraryClear').click()
   assert page.locator('#rrLibraryGenre').input_value()=='all'
   page.locator('#rrLibrarySearch').fill('Unknown Fiction')
-  assert page.locator('#articleTabs canvas').is_visible()
+  assert page.locator('#articleTabs .rr-library-title').inner_text()=='Unknown Fiction'
   page.locator('#rrNavStudio').click()
   # Account switch must wipe all records of A, including history search and genre selections.
   page.locator('#rr32HistorySearch').fill('New')
@@ -100,7 +91,7 @@ with sync_playwright() as p:
   assert not page.locator('#rr32History').is_visible()
   assert page.locator('#rr32HistoryList article').count()==0
   assert not errors,errors
-  print('PASS Chromium',width,'history/order/open/search/genre, visible animation frames/pause/reduced motion, combined library filters, decoded covers, account isolation')
+  print('PASS Chromium',width,'journal, history, filters and account isolation')
   page.close()
  b.close()
 S.shutdown()
