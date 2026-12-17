@@ -131,7 +131,7 @@ async function attemptGeminiStream(item, env, input, signal, fetcher, emit, touc
     generationConfig.responseSchema = { ...input.schema, ...(order.length ? { propertyOrdering: order } : {}) };
   }
   const response = await fetcher("https://generativelanguage.googleapis.com/v1beta/models/" + item.model + ":streamGenerateContent?alt=sse", {
-    method: "POST", redirect:"error", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+    method: "POST", redirect:"manual", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
     body: JSON.stringify({ contents: [{ parts: [{ text: input.prompt }] }], generationConfig }), signal
   });
   touch();

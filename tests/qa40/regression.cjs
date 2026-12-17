@@ -146,6 +146,24 @@ const generatedWrites=f=>f.writes.filter(w=>w.path[4]==='generatedStories').leng
   wire.send({type:'final',success:true,text:raw});wire.end();await pending;
   assert.equal(generatedWrites(f),1);assert.equal(f.E('aiGenerationProgress').dataset.state,'success');assert.match(f.E('rrStreamText').textContent,/A friend/);assert.equal(f.E('rrStreamCancel').hidden,true);
  });
+ await test('Streaming: keep at least five verified words and omit unmatched vocab, no extra request',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const candidate=structuredClone(ordered);
+  for(const word of ['absent','another','missing'])candidate.vocabList.push({...candidate.vocabList[0],word});
+  const finalText=JSON.stringify(candidate),p=f.q.generateCustomAiArticle();await pause();
+  wire.send({type:'delta',text:finalText});wire.send({type:'final',success:true,text:finalText});wire.end();await p;
+  assert.equal(f.requests.length,1);assert.equal(generatedWrites(f),1);
+  const saved=f.writes.find(w=>w.path[4]==='generatedStories').data;
+  assert.equal(Object.keys(saved.vocab).length,5);assert(!Object.hasOwn(saved.vocab,'absent'));
+  assert.equal(f.E('aiGenerationProgress').dataset.state,'success');
+ });
+ await test('Streaming: malformed vocabulary is not silently accepted even if five valid remain',async()=>{
+  const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
+  const candidate=structuredClone(ordered);candidate.vocabList.push({...candidate.vocabList[0],word:'two words'});
+  const finalText=JSON.stringify(candidate),p=f.q.generateCustomAiArticle();await pause();
+  wire.send({type:'delta',text:finalText});wire.send({type:'final',success:true,text:finalText});wire.end();await p;
+  assert.equal(generatedWrites(f),0);assert.equal(f.E('aiGenerationProgress').dataset.state,'error');
+ });
  await test('Streaming: cancel stops preview, clears body, never saves partial',async()=>{
   const f=await signed(),wire=streamFixture();f.setReply({status:200,stream:wire.stream});
   const p=f.q.generateCustomAiArticle();await pause();wire.send({type:'delta',text:prefix});await pause();
