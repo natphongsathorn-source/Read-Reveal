@@ -872,6 +872,8 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     #readerCard .rr5-bar button[aria-pressed=true]{background:#894127;color:white}
   </style>
   <link rel="stylesheet" href="./assets/minimal.css">
+  <link rel="stylesheet" href="./assets/motion.css">
+  <script defer src="./assets/motion.js"></script>
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -943,7 +945,12 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <div class="breadcrumb">Read &amp; Reveal / <span id="activePage"></span></div>
     <section id="rrWorkspace" data-rr-pages="home" aria-label="บทเรียนประจำวัน" data-part="afternoon" data-motion="on">
-      <div class="rr22-hero"><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>วันนี้อยากอ่านเรื่องอะไรดี?</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
+      <div class="rr22-hero rr-motion-hero">
+        <div class="rr-motion-visual" aria-hidden="true"></div>
+        <div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>วันนี้อยากอ่านเรื่องอะไรดี?</p></div>
+        <time id="rrClock" class="rr22-time tabular-nums"></time>
+        <button type="button" id="rrMotionControl" aria-label="ภาพเคลื่อนไหวตามการเลื่อน" aria-pressed="false" hidden>ภาพเคลื่อนไหว</button>
+      </div>
     <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
       
       <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted"><span class="rr-guest-only">บทอ่านทดลอง</span><span class="rr-private">อ่านต่อจากครั้งล่าสุด</span></div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend rr-private"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>

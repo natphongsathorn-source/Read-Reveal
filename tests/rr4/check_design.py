@@ -36,7 +36,7 @@ for theme,block in re.findall(r'(:root|html\.dark)\s*\{([^{}]+)\}',css)[:2]:
 print('PASS: stylesheet link, route and hook uniqueness, library order, motion and transparency support, 22 design-token contrasts')
 
 folio=(root/'assets/minimal.css').read_text()
-assert parser.styles[-1]=='./assets/minimal.css'
+assert parser.styles[-2:]==['./assets/minimal.css','./assets/motion.css']
 assert folio.count('{')==folio.count('}')
 assert 'url(' not in folio
 assert not re.search(r'<(?:svg|img|canvas)\b|data:image|[\U0001F300-\U0001FAFF]',html)
@@ -53,3 +53,22 @@ for theme,block in themes:
     for a,b in pairs+[('rr4-gold','rr4-white'),('rr4-green','rr4-white')]:
         assert ratio(colors[a],colors[b])>=4.5,(theme,a,b)
 print('PASS: Minimal hooks, motion preference and 26 design-token contrasts')
+
+motion=(root/'assets/motion.css').read_text()
+script=(root/'assets/motion.js').read_text()
+assert parser.ids.count('rrMotionControl')==1
+assert motion.count('{')==motion.count('}')
+for part in ('morning','afternoon','evening','night'):
+    assert (root/f'assets/home-{part}.webp').is_file()
+    assert f'home-{part}.webp' in motion
+assert 'prefers-reduced-motion:reduce' in motion
+assert 'prefers-reduced-transparency:reduce' in motion
+assert 'document.body.dataset.rrPage' in script
+assert 'requestAnimationFrame' in script and 'localStorage' in script
+assert 'fetch(' not in script and 'innerHTML' not in script
+assert 'http://' not in motion and 'https://' not in motion
+for block in re.findall(r'html:root(?:\.dark)?\s*\{([^{}]+)\}',motion)[:2]:
+    colors=dict(re.findall(r'--([\w-]+):#([0-9a-fA-F]{6})\b',block))
+    for a,b in [('rr4-ink','rr4-paper'),('rr4-muted','rr4-paper'),('rr4-ink','rr4-white'),('rr4-muted','rr4-white'),('rr4-green','rr4-green-on'),('rr31-read','rr31-read-bg')]:
+        assert ratio(colors[a],colors[b])>=4.5,(a,b)
+print('PASS: Motion layer, local art, 12 contrasts, reduced motion/transparency and isolated script')
