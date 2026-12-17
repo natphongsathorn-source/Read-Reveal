@@ -30,7 +30,7 @@ with sync_playwright() as p:
    return r.abort()
   page.route('**/*',route)
   page.goto(url);page.wait_for_function("document.querySelector('#articleTitle').textContent.trim().length>0")
-  page.wait_for_function("document.querySelector('#rrMotionControl').hidden === false")
+  page.wait_for_function("document.body.dataset.rrEffects === 'on'")
   if page.locator('#welcomeGuideOverlay').is_visible():page.locator('#closeWelcomeGuideBtn').click()
   def navigate(name):
    if width<=900: page.locator('#menuToggle').click()
@@ -46,29 +46,50 @@ with sync_playwright() as p:
   hero=page.locator('.rr-motion-hero')
   art=page.locator('.rr-motion-visual')
   button=page.locator('#rrMotionControl')
-  assert hero.is_visible() and button.is_visible()
-  assert hero.evaluate("(e)=>getComputedStyle(e).borderRadius") in ['20px','16px']
+  assert hero.is_visible() and not button.is_visible()
+  assert float(hero.evaluate("(e)=>parseFloat(getComputedStyle(e).borderRadius)"))>0
   part=page.locator('#rrWorkspace').get_attribute('data-part')
   assert f'home-{part}.webp' in art.evaluate("(e)=>getComputedStyle(e).backgroundImage"),part
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3")
   page.screenshot(path=f'/tmp/rr-motion-home-{width}.png')
-  # Actual scroll should alter only the decorative layer.
+  # Background always remains static on scroll.
   before=art.evaluate("(e)=>getComputedStyle(e).transform")
   page.evaluate("window.scrollTo(0,160)")
   page.wait_for_timeout(450)
   after=art.evaluate("(e)=>getComputedStyle(e).transform")
-  assert before!=after,(width,before,after,page.evaluate('window.scrollY'))
+  assert before==after=='none',(width,before,after)
   assert hero.evaluate("(e)=>getComputedStyle(e.querySelector('.rr22-hero-copy')).transform")=='none'
-  button.evaluate('(e)=>e.click()')
+  def open_settings():
+   if width<=900: page.locator('#menuToggle').click()
+   page.locator('#sideSettings').click()
+   assert page.locator('#rrSettingsDialog').is_visible()
+  open_settings()
+  button.click()
   assert button.get_attribute('aria-pressed')=='false'
-  assert art.evaluate("(e)=>getComputedStyle(e).transform")=='none'
+  page.locator('#rrSettingsSize').fill('24')
+  assert page.locator('#rrSettingsSizeValue').inner_text()=='24 px'
+  page.locator('#rrSettingsClose').click()
   page.reload();page.wait_for_function("document.querySelector('#articleTitle').textContent.trim().length>0")
-  navigate('Home');assert button.get_attribute('aria-pressed')=='false'
+  navigate('Home');open_settings();assert button.get_attribute('aria-pressed')=='false'
   button.click();assert button.get_attribute('aria-pressed')=='true'
-  page.emulate_media(reduced_motion='reduce');page.wait_for_timeout(100)
+  page.emulate_media(reduced_motion='reduce')
   assert button.is_disabled() and button.get_attribute('aria-pressed')=='false'
   assert art.evaluate("(e)=>getComputedStyle(e).transform")=='none'
-  page.emulate_media(reduced_motion='no-preference');page.wait_for_timeout(100)
+  page.emulate_media(reduced_motion='no-preference')
+  page.locator('#rrSettingsClose').click()
+  navigate('Quiz')
+  page.locator('#rrWqLevel').select_option('C2')
+  page.locator('#rrWqTopic').select_option('daily')
+  page.locator('#rrWqStart').click()
+  assert page.locator('#rrWqOptions button').count()==2
+  page.screenshot(path=f'/tmp/rr-quiz-{width}.png')
+  for i in range(5):
+   page.locator('#rrWqOptions button').first.click()
+   assert page.locator('#rrWqFeedback').is_visible()
+   assert page.locator('#rrWqOptions button:disabled').count()==2
+   page.locator('#rrWqNext').click()
+  assert page.locator('#rrWqResult').is_visible()
+  navigate('Home')
   page.locator('#themeToggleBtn').click()
   assert page.locator('html').evaluate("(e)=>e.classList.contains('dark')")
   page.evaluate("window.scrollTo(0,0)");page.wait_for_timeout(300)
@@ -80,10 +101,22 @@ with sync_playwright() as p:
   # Sign in only to the local fixture and check all route layouts.
   page.locator('#googleLoginBtn').evaluate('(e)=>e.click()')
   page.wait_for_function("!document.body.classList.contains('guest-mode')")
-  for nav in ('Home','Reader','Library','Vocabulary','Progress','Studio'):
+  navigate('Reader')
+  page.locator('.word-token[data-word="remote"]').first.click()
+  page.locator('#saveWordBtn').click()
+  page.wait_for_function("document.querySelector('#saveWordText').textContent.includes('บันทึกแล้ว')")
+  assert page.locator('.rr-cat-flight').count()==1
+  page.locator('#saveWordBtn').click()
+  assert page.locator('#rrDeleteDialog').is_visible()
+  page.locator('#rrDeleteCancel').click()
+  assert 'บันทึกแล้ว' in page.locator('#saveWordText').inner_text()
+  page.locator('#saveWordBtn').click()
+  page.locator('#rrDeleteConfirm').click()
+  assert 'เก็บเข้าคลัง' in page.locator('#saveWordText').inner_text()
+  for nav in ('Home','Reader','Library','Vocabulary','Progress','Studio','Quiz'):
    navigate(nav)
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,nav)
   assert not errors,errors
   page.close()
-  print(f'PASS {width}px: guest navigation, local-art hero, scroll transform, persisted motion toggle, OS reduction, dark theme, reader and signed-in fixture routes')
+  print(f'PASS {width}px: guest navigation, local-art hero, static background, settings and OS reduction, dark theme, quiz, confirmed deletion, cat and signed-in fixture routes')
  b.close()

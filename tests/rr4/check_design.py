@@ -36,7 +36,7 @@ for theme,block in re.findall(r'(:root|html\.dark)\s*\{([^{}]+)\}',css)[:2]:
 print('PASS: stylesheet link, route and hook uniqueness, library order, motion and transparency support, 22 design-token contrasts')
 
 folio=(root/'assets/minimal.css').read_text()
-assert parser.styles[-3:]==['./assets/minimal.css','./assets/motion.css','./assets/story-stream.css']
+assert parser.styles[-4:]==['./assets/minimal.css','./assets/motion.css','./assets/story-stream.css','./assets/learning-ux.css']
 assert folio.count('{')==folio.count('}')
 assert 'url(' not in folio
 assert not re.search(r'<(?:svg|img|canvas)\b|data:image|[\U0001F300-\U0001FAFF]',html)
@@ -64,7 +64,7 @@ for part in ('morning','afternoon','evening','night'):
 assert 'prefers-reduced-motion:reduce' in motion
 assert 'prefers-reduced-transparency:reduce' in motion
 assert 'document.body.dataset.rrPage' in script
-assert 'requestAnimationFrame' in script and 'localStorage' in script
+assert 'sprite.animate' in script and 'localStorage' in script
 assert 'fetch(' not in script and 'innerHTML' not in script
 assert 'http://' not in motion and 'https://' not in motion
 for block in re.findall(r'html:root(?:\.dark)?\s*\{([^{}]+)\}',motion)[:2]:
@@ -80,3 +80,10 @@ for key in ('rrStreamPreview','rrStreamTitle','rrStreamText','rrStreamNote','rrS
 assert 'rrStreamPreview[hidden]' in stream and 'rrStreamCancel[hidden]' in stream
 assert 'prefers-reduced-motion' not in stream or 'animation' not in stream
 print('PASS: streaming preview and cancellation controls')
+
+ux=(root/'assets/learning-ux.css').read_text()
+assert ux.count('{')==ux.count('}')
+for key in ('rrDeleteDialog','rrSettingsDialog','rrWordQuiz','rrNavQuiz','rrWqOptions','rrWqFeedback'):
+    assert parser.ids.count(key)==1,key
+assert 'prefers-reduced-motion:reduce' in ux and 'transform:none!important' in ux
+print('PASS: learning UX hooks, static hero and reduced-motion effects')
