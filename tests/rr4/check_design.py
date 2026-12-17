@@ -34,3 +34,18 @@ for theme,block in re.findall(r'(:root|html\.dark)\s*\{([^{}]+)\}',css)[:2]:
         r=ratio(colors[a],colors[b]);assert r>=4.5,(theme,a,b,r)
         print(theme,a,b,f'{r:.2f}:1')
 print('PASS: stylesheet link, route and hook uniqueness, library order, motion and transparency support, 22 design-token contrasts')
+
+folio=(root/'assets/folio.css').read_text()
+assert parser.styles[-1]=='./assets/folio.css'
+assert folio.count('{')==folio.count('}')
+assert 'url(' not in folio
+assert 'prefers-reduced-motion:reduce' in folio
+for key in ('folioExample','folioAnswer','welcomeGuideTitle','startUsingReadRevealBtn'):
+    assert parser.ids.count(key)==1,key
+themes=re.findall(r'(html:root(?:\.dark)?)\s*\{([^{}]+)\}',folio)
+assert len(themes)==2
+for theme,block in themes:
+    colors=dict(re.findall(r'--([\w-]+):#([0-9a-fA-F]{6})\b',block))
+    for a,b in pairs+[('rr4-gold','rr4-white'),('rr4-green','rr4-white')]:
+        assert ratio(colors[a],colors[b])>=4.5,(theme,a,b)
+print('PASS: Folio hooks, motion preference and 26 design-token contrasts')

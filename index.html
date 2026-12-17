@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Read &amp; Reveal — อ่าน ค้นพบ จดจำ</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <meta name="theme-color" content="#244b46">
+  <meta name="theme-color" content="#651c30">
   <script>
     (() => {
       let theme;
@@ -935,6 +935,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     #readerCard .rr5-bar button:disabled{opacity:.45}
     #readerCard .rr5-bar button[aria-pressed=true]{background:#894127;color:white}
   </style>
+  <link rel="stylesheet" href="./assets/folio.css">
 </head>
 <body data-rr-page="reader" class="bg-cream-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -945,8 +946,8 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       <div id="rrHeaderBrand" class="flex items-center gap-2.5 shrink-0">
         <img src="./favicon.svg" alt="" aria-hidden="true" width="40" height="40">
         <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read & Reveal</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">ฝึกอ่านภาษาอังกฤษ · แตะคำเพื่อดูความหมาย</p>
+          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Read <i>&amp;</i> Reveal</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">THE READING JOURNAL</p>
         </div>
       </div>
 
@@ -1011,7 +1012,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       </div>
     </div>
     <nav id="rrNavigation" aria-label="เมนูหลัก" class="rr-nav">
-  <button type="button" id="rrNavHome" data-page="home"><span class="rr-nav-label">หน้าหลัก</span></button><button type="button" id="rrNavReader" data-page="reader" aria-current="page"><span class="rr-nav-label">อ่าน</span></button><button type="button" id="rrNavLibrary" data-page="library"><span class="rr-nav-label">คลังเรื่อง</span></button><button type="button" id="rrNavVocabulary" data-page="vocabulary"><span class="rr-nav-label">คำศัพท์</span></button><button type="button" id="rrNavProgress" data-page="progress"><span class="rr-nav-label">พัฒนาการ</span></button><button type="button" id="rrNavStudio" data-page="studio"><span class="rr-nav-label">สร้างเรื่อง</span> <span id="rrNavAiState" aria-live="polite"></span></button>
+  <button type="button" id="rrNavHome" data-page="home"><span class="rr-nav-label">หน้าหลัก</span></button><button type="button" id="rrNavReader" data-page="reader" aria-current="page"><span class="rr-nav-label">ห้องอ่าน</span></button><button type="button" id="rrNavLibrary" data-page="library"><span class="rr-nav-label">คลังเรื่อง</span></button><button type="button" id="rrNavVocabulary" data-page="vocabulary"><span class="rr-nav-label">คำศัพท์</span></button><button type="button" id="rrNavProgress" data-page="progress"><span class="rr-nav-label">พัฒนาการ</span></button><button type="button" id="rrNavStudio" data-page="studio"><span class="rr-nav-label">สร้างเรื่อง</span> <span id="rrNavAiState" aria-live="polite"></span></button>
 </nav>
   </header>
 
@@ -1019,10 +1020,10 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <a id="rrSkipContent" href="#rrMain">ข้ามไปยังเนื้อหา</a>
   <main id="rrMain" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <section id="rrWorkspace" data-rr-pages="home" aria-label="บทเรียนประจำวัน" data-part="afternoon" data-motion="on">
-      <div class="rr22-hero"><div class="rr22-hero-copy"><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>เรียนรู้สิ่งใหม่ทีละนิดในทุกวัน</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
+      <div class="rr22-hero"><div class="rr22-hero-copy"><span class="f-kicker" lang="en">The Daily Edition</span><p class="rr-muted" id="rrDate"></p><h2 id="rrGreeting">ยินดีต้อนรับ</h2><p>วันนี้อยากอ่านเรื่องอะไรดี?</p></div><time id="rrClock" class="rr22-time tabular-nums"></time></div>
     <div id="rrHome" data-rr-pages="home" class="rr31-home-path">
       
-      <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted">อ่านต่อจากครั้งล่าสุด</div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
+      <div class="rr-panel rr31-resume"><div class="rr31-resume-copy"><div class="rr-muted"><span class="rr-guest-only">บทอ่านทดลอง</span><span class="rr-private">อ่านต่อจากครั้งล่าสุด</span></div><h3 id="rrContinueTitle"></h3><button type="button" class="rr-action" id="rrContinue">อ่านต่อ</button> <button type="button" class="rr-action secondary" id="rrBrowseStories">เลือกเรื่อง</button></div></div><div class="rr-panel rr31-recommend rr-private"><div class="rr4-recommend-copy"><p class="rr-muted">แนะนำสำหรับคุณ</p><h3 id="rr22Recommend"></h3><p id="rr22RecommendWhy" class="rr-muted"></p><button id="rr22OpenRecommend" type="button" class="rr-action">เปิดบทอ่านที่แนะนำ</button></div></div>
     </div>
       <section id="rr41DailyPanel" class="rr-panel" hidden aria-labelledby="rr41DailyTitle"><h3 id="rr41DailyTitle">เรื่องใหม่ประจำวัน</h3><p id="rr41DailyStatus" class="rr-muted" role="status">กำลังตรวจสอบเรื่องใหม่…</p><div id="rr41DailyList"></div></section>
       <div class="rr4-daily-header"><h3 id="rr4DailyHeading">บทเรียนวันนี้</h3><div class="rr-controls mb-3"><label class="rr22-label" for="rrDailyLevel">ระดับบทเรียน <select id="rrDailyLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div></div>
@@ -1031,17 +1032,22 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       <div class="rr-tiles mt-4"><div class="rr-tile rr31-task"><h3 class="font-semibold">ภารกิจวันนี้</h3><p id="rr22Streak" class="rr-muted"></p><div id="rr22Week" class="rr22-week" aria-label="กิจกรรม 7 วันล่าสุด"></div><div id="rr22Tasks" class="rr22-list"></div><p id="rr22GuestHint" class="rr-muted">เข้าสู่ระบบเพื่อบันทึกภารกิจและสถิติการเรียน</p><div class="rr-controls mt-3"><button id="rr22Start" type="button" class="rr-action">เริ่มบทเรียน</button><button id="rr22Review" class="rr-private" type="button">ทบทวนคำศัพท์</button></div></div>
       <div class="rr-tile rr22-challenge rr31-challenge"><h3 class="font-semibold">คำถามวันนี้</h3><p id="rr22Question"></p><div id="rr22Options"></div><p id="rr22Feedback" role="status" class="rr-muted"></p></div></div>
     </section>
-    <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><h2>พัฒนาการของฉัน</h2><p>ติดตามความก้าวหน้าจากกิจกรรมจริงของคุณ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบเพื่อเริ่มบันทึกความก้าวหน้า</div></div>
+    <div id="rrProgressHeader" data-rr-pages="progress"><div class="rr-page-head"><span class="f-kicker" lang="en">V　 /　 Reading Log</span><span class="f-roman" aria-hidden="true">V</span><h2>พัฒนาการของฉัน</h2><p>ย้อนดูวันที่ได้อ่าน คำที่ทบทวน และผลแบบทดสอบ</p></div><div class="rr-guest-only rr-panel"><div class="f-preview">
+          <div><span class="f-kicker">การทดลองอ่านบนเครื่องนี้</span><h3>เริ่มจากสามคำแรก</h3>
+          <p>แตะคำในบทอ่านเพื่อเรียนรู้ความหมาย คำเดิมแตะซ้ำได้โดยไม่เสียสิทธิ์</p>
+          <button type="button" id="fRead" class="rr-action">ไปห้องอ่าน</button></div>
+          <div class="f-log"><p>คำที่ลองแปลแล้ว</p><strong id="fCount"></strong><progress id="fTrial" max="3" value="0" aria-label="คำที่ลองแปลแล้ว"></progress>
+          <button type="button" id="fLogLogin">เข้าสู่ระบบเพื่อบันทึกพัฒนาการ →</button></div></div></div></div>
     <section id="rrGoal" data-rr-pages="home progress" class="rr-private"><div class="rr-controls"><h2 class="font-semibold">เป้าหมายการอ่านวันนี้</h2><label for="rrGoalSelect" class="rr-muted">นาที / วัน</label><select id="rrGoalSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><p id="rrGoalText" class="mt-2" aria-live="polite">0 / 10 นาที</p><progress id="rrGoalBar" max="10" value="0" aria-label="ความคืบหน้าการอ่านวันนี้"></progress><p class="rr-muted">นับเวลาเมื่อบทอ่านอยู่ในหน้าจอและแท็บเปิดอยู่ · ข้อมูลเฉพาะอุปกรณ์นี้ (เก็บล่าสุดไม่เกิน 90 วันที่มีกิจกรรม)</p><div class="rr-controls mt-2"><button id="rrClearLocal" type="button">ล้างเวลาอ่านในอุปกรณ์นี้</button><span id="rrClearStatus" class="rr-muted" role="status"></span></div></section>
     <div id="guestAccessNotice" data-rr-pages="home reader" class="mb-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-sm text-indigo-900 dark:text-indigo-200">
-      <strong>เริ่มอ่านและทดลองได้ฟรี</strong>
-      <p class="mt-1 text-xs leading-relaxed">อ่านเรื่องทดลองและเรื่องใหม่ประจำวัน พร้อมทดลองแตะคำศัพท์ต่างกันได้ฟรี 3 คำแรก เพื่อดูคำแปลและความหมายตามบริบท เมื่อพร้อมใช้งานเต็มระบบ เข้าสู่ระบบด้วย Google ได้ฟรี ไม่มีค่าสมัคร</p>
-      <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span>สิทธิ์ทดลองแตะคำศัพท์</span><strong id="guestWordTrialCount" class="tabular-nums">0 / 3 คำ</strong></div>
+      <strong>อ่านฟรี</strong>
+      <p class="mt-1 text-xs leading-relaxed">ลองแตะได้ 3 คำไม่ซ้ำกัน เข้าสู่ระบบฟรีเพื่ออ่านต่อและเก็บคำศัพท์</p>
+      <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span>ใช้แล้ว</span><strong id="guestWordTrialCount" class="tabular-nums">0 / 3 คำ</strong></div>
     </div>
     
     <!-- Article Selector & AI Story Generator Bar -->
-    <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><h2>คลังบทอ่าน</h2><p>เลือกบทอ่านจากเรื่องที่มีอยู่และเรื่องที่คุณสร้างเอง</p></div>
-      <div class="rr-guest-only rr-panel">ทดลองอ่านเรื่องแรกได้ฟรี <button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibraryGenre">แนวเรื่อง<select id="rrLibraryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label><label for="rrLibrarySource">แหล่งที่มา<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
+    <section id="rrStorySelector" data-rr-pages="library" class="mb-6"><div class="rr-page-head"><span class="f-kicker" lang="en">III　 /　 The Library</span><span class="f-roman" aria-hidden="true">III</span><h2>คลังบทอ่าน</h2><p>ค้นเรื่องที่ชอบ เลือกระดับที่ใช่ หรือกลับไปอ่านเรื่องที่คุณเขียน</p></div>
+      <div class="rr-guest-only rr-panel"><span class="f-kicker">B1–B2　 /　 เรื่องทดลอง</span><h3 class="f-specimen" lang="en">The Vanishing of the Flannan Isles Lighthouse Keepers</h3><p>คนเฝ้าประภาคารสามคนหายไปจากเกาะกลางทะเล เกิดอะไรขึ้นในเดือนธันวาคม ปี 1900?</p><button type="button" id="rrGuestRead" class="rr-action">เริ่มอ่าน</button><p class="rr-muted mt-3">เข้าสู่ระบบ Google เพื่อเปิดคลังเรื่องทั้งหมด</p></div><div id="rrLibraryTools" class="rr-private"><label for="rrLibrarySearch">ค้นหาเรื่อง<input type="search" id="rrLibrarySearch" placeholder="ชื่อเรื่อง หมวดหมู่ ระดับ"></label><label for="rrLibraryLevel">ระดับภาษา<select id="rrLibraryLevel"><option value="all">ทุกระดับ</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label for="rrLibraryGenre">แนวเรื่อง<select id="rrLibraryGenre"><option value="all">ทุกแนวเรื่อง</option><option value="Mystery">ลึกลับ</option><option value="Horror">สยองขวัญ</option><option value="Science Fiction">ไซไฟ</option><option value="Historical Fiction">ประวัติศาสตร์</option><option value="Psychological Thriller">จิตวิทยาระทึกขวัญ</option><option value="Adventure">ผจญภัย</option><option value="Fantasy">แฟนตาซี</option><option value="Slice of Life">ชีวิตประจำวัน</option><option value="Romance">โรแมนติก</option><option value="Comedy">ตลก</option><option value="Science">วิทยาศาสตร์และธรรมชาติ</option><option value="Other">อื่น ๆ / ยังไม่ระบุ</option></select></label><label for="rrLibrarySource">แหล่งที่มา<select id="rrLibrarySource"><option value="all">ทั้งหมด</option><option value="builtin">เรื่องในระบบ</option><option value="personal">เรื่องของฉัน</option></select></label><button id="rrLibraryClear" type="button" class="rr-action secondary">ล้างตัวกรอง</button></div><p id="rrLibraryCount" class="rr-private rr-muted" aria-live="polite"></p><p id="rrLibraryEmpty" class="rr-private rr-muted mt-3" hidden>ไม่พบเรื่องที่ตรงกับการค้นหา</p>
       <!-- Article Cards -->
       <div id="articleTabs" class="flex gap-2.5 overflow-x-auto pb-2">
         <!-- Populated dynamically -->
@@ -1071,13 +1077,23 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       <h3 class="font-semibold mt-4">กิจกรรมรายวัน</h3><div id="rrTimeline" class="rr-muted mt-2"></div>
     </details>
 
-    <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><h2>คลังคำศัพท์</h2><p>ทบทวนคำที่บันทึกด้วย Flashcards และ Smart Review</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้างคลังคำศัพท์ส่วนตัว</div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
+    <section id="rrVocabularyPage" data-rr-pages="vocabulary"><div class="rr-page-head"><span class="f-kicker" lang="en">IV　 /　 Wordbook</span><span class="f-roman" aria-hidden="true">IV</span><h2>คลังคำศัพท์</h2><p>เปิดดูคำที่เคยเก็บไว้ แล้วทบทวนด้วยบัตรคำ</p></div><div class="rr-guest-only rr-panel"><div class="f-preview">
+          <div><span class="f-kicker">บัตรคำตัวอย่าง</span><h3>จำคำนี้ได้ไหม?</h3><p>พลิกบัตรเพื่อดูคำแปล เมื่อเข้าสู่ระบบแล้ว คุณจะเก็บคำจากเรื่องที่อ่านมาทบทวนได้</p>
+          <button type="button" id="fWordsLogin" class="rr-action">เข้าสู่ระบบด้วย Google</button></div>
+          <button type="button" id="fFlash" aria-pressed="false"><strong id="fFace" lang="en">lighthouse</strong><span id="fTurn">พลิกดูคำแปล ↻</span></button>
+        </div></div><div class="rr-card-grid rr-private"><div class="rr-panel"><p class="rr-muted">คำศัพท์ที่บันทึก</p><h3 id="rrVocabPageCount" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenBank" type="button" class="rr-action">เปิดคลังคำศัพท์</button></div><div class="rr-panel"><p class="rr-muted">คำที่ถึงเวลาทบทวน</p><h3 id="rrVocabPageDue" class="text-3xl font-bold mb-4">0</h3><button id="rrOpenReview" type="button" class="rr-action">เริ่ม Smart Review</button></div></div></section>
 <section class="rr-panel rr-private" data-rr-pages="vocabulary" id="rr3Practice">
  <div class="rr3-library-grid"><div class="rr31-practice-mistake"><h3>ทบทวนข้อผิดพลาด</h3><p id="rr3MistakeCount" class="rr-muted"></p><div id="rr3MistakeCard"></div><p role="status" id="rr3MistakeFeedback" class="rr3-feedback"></p><div class="rr3-controls"><button id="rr3MistakeNext" type="button">ข้อถัดไป</button></div></div>
  <div class="rr31-practice-spell"><details class="rr31-notes"><summary>สมุดบันทึกของฉัน</summary><p class="rr-muted">บันทึกจากบทอ่าน · เฉพาะบัญชีและอุปกรณ์นี้</p><div id="rr3NotebookList"></div></details><h3 class="mt-4">ฝึกสะกดคำจากคลังศัพท์</h3><p id="rr3SpellClue" class="rr-muted"></p><p id="rr3SpellContext" lang="en" class="rr3-feedback"></p><label for="rr3SpellInput">พิมพ์คำภาษาอังกฤษ</label><input id="rr3SpellInput" type="text" autocomplete="off"><div class="rr3-controls"><button id="rr3SpellCheck" type="button">ตรวจคำตอบ</button><button id="rr3SpellNext" type="button">คำถัดไป</button><button id="rr3SpellAudio" type="button">ฟังคำใบ้</button><button id="rr3SpellReveal" type="button">เฉลย</button></div><p id="rr3SpellStatus" role="status" class="rr3-feedback"></p></div></div>
 </section>
 
-    <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><h2>สร้างบทอ่านด้วย AI</h2><p>สร้างบทอ่านด้วย AI ในระดับและแนวที่คุณเลือก พร้อมคำศัพท์และแบบทดสอบ</p></div><div class="rr-guest-only rr-panel">เข้าสู่ระบบ Google เพื่อสร้าง Story ส่วนตัว</div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
+    <section id="rrStudioShell" data-rr-pages="studio"><div class="rr-page-head"><span class="f-kicker" lang="en">VI　 /　 Story Studio</span><span class="f-roman" aria-hidden="true">VI</span><h2>เขียนเรื่องของคุณ</h2><p>เลือกแนวเรื่องกับระดับภาษา แล้วให้ AI เขียนบทอ่านพร้อมคำศัพท์และคำถามท้ายเรื่อง</p></div><div class="rr-guest-only rr-panel"><div class="f-preview"><div><span class="f-kicker">ลองเลือกพล็อต</span><h3>เริ่มเรื่องจากอะไรดี?</h3>
+          <div class="f-ideas"><button type="button" id="fIdea0" aria-pressed="true">ร้านกาแฟ</button>
+          <button type="button" id="fIdea1" aria-pressed="false">จดหมายลับ</button>
+          <button type="button" id="fIdea2" aria-pressed="false">รถไฟข้ามเวลา</button></div>
+          <p>เมื่อเข้าสู่ระบบ ไอเดียที่เลือกจะอยู่ในช่องเขียนเรื่อง คุณแก้ไขได้ก่อนกดสร้าง</p>
+          <button type="button" id="fStudioLogin" class="rr-action">เข้าสู่ระบบด้วย Google</button></div>
+          <div class="f-log"><span class="f-kicker">ตัวอย่างไอเดีย</span><p class="f-specimen" id="fPitch" lang="en" aria-live="polite"></p></div></div></div><div class="rr-private mb-4">        <button id="openAiModalBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 transition">
           
           <span id="aiLauncherText" aria-live="polite">สร้างบทอ่านใหม่</span>
         </button></div><div class="rr-private">  <!-- One-click AI Story Generator -->
@@ -1203,6 +1219,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             </div>
           </div>
 
+          <div class="f-rule" aria-hidden="true">✦</div>
           <!-- Title & Subtitle -->
           <h2 id="articleTitle" class="font-sans text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug mb-2">
             <!-- Title -->
@@ -1211,6 +1228,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <!-- Thai Subtitle -->
           </p>
 
+          <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
           <nav class="rr5-bar" aria-label="เครื่องมือหนังสือ">
             <select id="rr5Contents" aria-label="สารบัญ"></select>
             <button type="button" id="rr5Full" hidden>เต็มจอ</button>
@@ -1218,7 +1236,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <button type="button" id="rr5Mark"></button>
             <button type="button" id="rr5Return" hidden>ไปที่คั่น</button>
           </nav>
-          <div id="rrReaderMeta" aria-label="ข้อมูลเวลาอ่าน"><span id="rrReadingEstimate"></span></div>
+          
           <!-- Helper Tip Banner -->
           <div id="rr4ReaderHint" class="mb-6 px-4 py-2.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
             <span><strong>แตะคำศัพท์</strong> เพื่อดูความหมายตามบริบท <span class="rr-guest-only">(ทดลองฟรี 3 คำ)</span></span>
@@ -1299,7 +1317,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         <div id="wordInspectorCard" class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-amber-200/80 dark:border-slate-800 transition-all">
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-              <span>🔍 คำแปลตามบริบท</span>
+              <span>คำแปลตามบริบท</span>
             </span>
             <button type="button" id="rr31CloseInspector" aria-label="ปิดคำแปล">ปิด ×</button>
           </div>
@@ -1307,11 +1325,11 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <!-- Empty State before clicking any word -->
           <div id="inspectorEmptyState" class="py-10 text-center space-y-3">
             <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 dark:bg-slate-800 flex items-center justify-center text-2xl">
-              👆
+              Aa
             </div>
-            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">ยังไม่ได้เลือกคำศัพท์</p>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">อยากรู้ความหมายคำไหน?</p>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
-              แตะคำศัพท์ในเรื่องเพื่อดูความหมายตามบริบท
+              แตะคำในเรื่อง แล้วดูคำแปลและฟังเสียงอ่านตรงนี้
             </p>
           </div>
 
@@ -1380,7 +1398,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     </div>
   </main>
 
-  <footer id="rrFooter">Read &amp; Reveal 5.0 · Reading Journal · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
+  <footer id="rrFooter">Read &amp; Reveal 6.0 · Folio · © 2026 Natphongsathorn · Read &amp; Reveal Development Studio</footer>
 
   <!-- Guest word preview limit and free Google sign-in prompt -->
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
@@ -1487,79 +1505,43 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   </div>
 
   <!-- First-visit Welcome Guide -->
-  <div id="welcomeGuideOverlay" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[90] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="welcomeGuideTitle">
-    <div class="w-full max-w-3xl my-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-      <div class="relative p-6 sm:p-8 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 text-white overflow-hidden">
-        <div class="absolute -right-10 -top-16 w-56 h-56 rounded-full border border-white/10"></div>
-        <div class="absolute -right-2 -top-8 w-40 h-40 rounded-full border border-white/10"></div>
-        <div class="relative flex items-start justify-between gap-4">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-[0.16em] uppercase">A BETTER WAY TO READ</div>
-            <h2 id="welcomeGuideTitle" class="mt-4 text-2xl sm:text-3xl font-bold leading-tight">อ่านภาษาอังกฤษให้เข้าใจ<br class="hidden sm:block"/> แล้วจดจำได้จริง</h2>
-            <p class="mt-3 max-w-xl text-sm text-indigo-100 leading-relaxed">Read & Reveal คือพื้นที่ฝึกอ่านภาษาอังกฤษแบบ Interactive ที่เปลี่ยนทุกบทอ่านให้เป็นโอกาสเรียนรู้คำศัพท์ ฝึกความเข้าใจ และติดตามพัฒนาการของตัวเอง</p>
-          </div>
-          <button id="closeWelcomeGuideBtn" type="button" class="shrink-0 p-2 rounded-xl text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="ปิดคำแนะนำ"></button>
-        </div>
-        <div class="relative mt-6 flex flex-wrap gap-2 text-[10px] font-semibold text-indigo-100">
-          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">READ · อ่าน</span>
-          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">REVEAL · ค้นพบ</span>
-          <span class="rounded-full bg-white/10 border border-white/10 px-3 py-1.5">REMEMBER · จดจำ</span>
+  <div id="welcomeGuideOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeGuideTitle">
+    <div class="f-book">
+      <div class="f-cover" aria-hidden="true" lang="en">
+        <div class="f-gild">
+          <small>THE READING JOURNAL</small>
+          <svg class="f-orbit" viewBox="0 0 300 148" fill="none" stroke="currentColor" stroke-width=".8">
+            <defs>
+              <path id="folioStar" d="M0 -8 Q1 -1 6 0 Q1 1 0 8 Q-1 1 -6 0 Q-1 -1 0 -8Z" fill="currentColor"/>
+              <g id="folioRay"><path d="M150 43V12M145 43L143 24M155 43L157 24"/><circle cx="150" cy="8" r="1"/></g>
+            </defs>
+            <path d="M13 130H287M29 136H271M43 130A107 107 0 0 1 257 130M51 130A99 99 0 0 1 249 130"/>
+            <g transform="translate(0 10)">
+              <path d="M99 120A51 51 0 0 1 201 120M93 120A57 57 0 0 1 207 120"/>
+              <g id="folioHalf"><use href="#folioRay" transform="rotate(12 150 120)"/><use href="#folioRay" transform="rotate(24 150 120)"/><use href="#folioRay" transform="rotate(36 150 120)"/><use href="#folioRay" transform="rotate(48 150 120)"/><use href="#folioRay" transform="rotate(60 150 120)"/><use href="#folioRay" transform="rotate(72 150 120)"/><use href="#folioRay" transform="rotate(84 150 120)"/></g>
+              <use href="#folioRay"/><use href="#folioHalf" transform="translate(300 0) scale(-1 1)"/>
+              <path d="M150 101Q132 89 116 94V113Q132 108 150 120Q168 108 184 113V94Q168 89 150 101V120M120 90Q134 87 150 97Q166 87 180 90"/>
+            </g>
+            <use href="#folioStar" x="150" y="91"/><use href="#folioStar" x="57" y="49"/><use href="#folioStar" x="243" y="49"/>
+            <use href="#folioStar" x="25" y="103"/><use href="#folioStar" x="275" y="103"/>
+          </svg>
+          <div class="f-title">Read <em>&amp;</em><br>Reveal</div>
+          <div class="f-flourish">—　✧　—</div>
+          <small>ENGLISH　 ·　 THAI</small>
         </div>
       </div>
-
-      <div class="p-5 sm:p-7 space-y-6 max-h-[62vh] overflow-y-auto">
-        <section>
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">ใน Read & Reveal ทำอะไรได้บ้าง?</h3>
-            <span class="text-[10px] text-slate-400">YOUR LEARNING TOOLKIT</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="flex gap-3 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 flex items-center justify-center text-lg">📖</div>
-              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Interactive Reading</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">แตะคำภาษาอังกฤษในบทอ่านเพื่อดูคำแปล คำอ่าน และความหมายตามบริบท พร้อมฟังเสียงออกเสียง</p></div>
-            </div>
-            <div class="flex gap-3 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center text-lg">🔖</div>
-              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Personal Vocabulary Bank</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">บันทึกคำศัพท์ที่สนใจ ค้นหาภายหลัง และรวบรวมเป็นคลังคำศัพท์ส่วนตัวที่ซิงก์กับบัญชี Google</p></div>
-            </div>
-            <div class="flex gap-3 p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900/40">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center text-lg">🧠</div>
-              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Smart Review</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทบทวนคำศัพท์ตามรอบเวลา เลือกระดับความยากง่าย เพื่อช่วยให้กลับมาจำคำที่เคยเรียนได้</p></div>
-            </div>
-            <div class="flex gap-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center text-lg">📈</div>
-              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Quiz & Learning Progress</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดสอบความเข้าใจหลังอ่าน ดูความแม่นยำ จำนวนกิจกรรม และความต่อเนื่องในการฝึก</p></div>
-            </div>
-            <div class="sm:col-span-2 flex gap-3 p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center text-lg">✨</div>
-              <div><h4 class="text-xs font-bold text-slate-900 dark:text-white">Personalized AI Story Lab</h4><p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">สร้างเรื่องสั้นตามแนวที่ชอบ ตั้งแต่ระดับ A1–C2 เลือกความยาว ใส่ไอเดียเอง และให้ระบบนำคำศัพท์จากคลังส่วนตัวกลับมาใช้ในเรื่องใหม่ได้</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">เริ่มต้นใช้งานใน 3 ขั้นตอน</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">1</span><div><p class="text-xs font-semibold">เลือกเรื่องที่สนใจ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">เริ่มจากบทอ่านที่มีให้ หรือสร้าง Story ใหม่</p></div></div>
-            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">2</span><div><p class="text-xs font-semibold">แตะคำเพื่อค้นพบ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">อ่านความหมาย ฟังเสียง และบันทึกคำศัพท์ที่อยากจำ</p></div></div>
-            <div class="flex sm:flex-col gap-2 sm:gap-1"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">3</span><div><p class="text-xs font-semibold">ทบทวนและดูพัฒนาการ</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">กลับมาทบทวนคำศัพท์ แล้วติดตามการฝึกของตัวเอง</p></div></div>
-          </div>
-        </section>
-
-        <section class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4">
-          <h3 class="text-xs font-bold text-slate-900 dark:text-white">บัญชีและข้อมูลส่วนตัว</h3>
-          <p class="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">ทดลองอ่านเรื่องแรกได้โดยยังไม่เข้าสู่ระบบ หากต้องการใช้คลังคำศัพท์ บันทึก Story สร้างเรื่องด้วย AI ทำแบบทดสอบ และติดตามพัฒนาการ ให้เข้าสู่ระบบด้วย Google ข้อมูลที่บันทึกจะอยู่ในพื้นที่ส่วนตัวของบัญชีนั้น</p>
-        </section>
-      </div>
-
-      <div class="p-5 sm:px-7 sm:pb-7 pt-0 border-t border-slate-100 dark:border-slate-800">
-        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 pt-4">
-          <p class="text-[10px] text-slate-400 leading-relaxed">คู่มือนี้เปิดดูได้ทุกเมื่อจากปุ่ม “คู่มือ” บนแถบด้านบน</p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button id="welcomeGuideLoginBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">เข้าสู่ระบบ Google</button>
-            <button id="startUsingReadRevealBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">เริ่มใช้งาน <span aria-hidden="true">→</span></button>
-          </div>
+      <div class="f-leaf">
+        <button id="closeWelcomeGuideBtn" type="button" aria-label="ปิดคำแนะนำ"></button>
+        <div class="f-kicker" lang="en">Read &amp; Reveal　 /　 01</div>
+        <h2 id="welcomeGuideTitle">อ่านให้เพลิน<br>รู้คำใหม่ไปด้วย</h2>
+        <p>เลือกเรื่องภาษาอังกฤษที่อยากอ่าน เจอคำไหนไม่คุ้นก็แตะดูความหมายได้ตรงนั้นเลย</p>
+        <div class="f-sample">
+          <div lang="en">There was a <button id="folioExample" aria-expanded="false" aria-controls="folioAnswer" type="button">subtle</button> change in her voice.</div>
+          <p id="folioAnswer" aria-live="polite">ลองแตะคำที่ขีดเส้นใต้เพื่อดูคำแปล</p>
         </div>
+        <button id="startUsingReadRevealBtn" type="button">เริ่มอ่าน <span aria-hidden="true">⟶</span></button>
+        <button id="welcomeGuideLoginBtn" type="button">เข้าสู่ระบบด้วย Google</button>
+        <p class="f-small">ลองแปลได้ฟรี 3 คำ · เข้าสู่ระบบเพื่อเก็บคำศัพท์ ทบทวน และสร้างเรื่องของคุณ</p>
       </div>
     </div>
   </div>
@@ -2943,6 +2925,8 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       const counter = document.getElementById('guestWordTrialCount');
       if (!counter) return;
       const count = Math.min(readGuestWordTrialWords().length, GUEST_WORD_TRIAL_LIMIT);
+      document.getElementById('fCount').textContent=count+' / '+GUEST_WORD_TRIAL_LIMIT;
+      document.getElementById('fTrial').value=count;
       counter.textContent = `${count} / ${GUEST_WORD_TRIAL_LIMIT} คำ`;
     }
 
@@ -3287,11 +3271,22 @@ Return JSON with:
 
     const WELCOME_GUIDE_SEEN_KEY = 'readReveal.welcomeGuideSeen.v2';
 
+    const folioExample=document.getElementById('folioExample');
+    const folioAnswer=document.getElementById('folioAnswer');
+    function revealExample(open){
+      folioExample.setAttribute('aria-expanded',String(open));
+      folioAnswer.textContent=open?'subtle  /ˈsʌtəl/  ·  เล็กน้อยจนแทบสังเกตไม่เห็น':'ลองแตะคำที่ขีดเส้นใต้เพื่อดูคำแปล';
+    }
+    folioExample.onclick=()=>revealExample(folioExample.getAttribute('aria-expanded')!=='true');
+    let folioReturnFocus;
     function openWelcomeGuide() {
+      folioReturnFocus=document.activeElement;
+      revealExample(false);
       const overlay = document.getElementById('welcomeGuideOverlay');
       if (!overlay) return;
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
+      overlay.scrollTop=0;
       document.body.classList.add('overflow-hidden');
       document.getElementById('startUsingReadRevealBtn')?.focus();
     }
@@ -3302,6 +3297,8 @@ Return JSON with:
       overlay.classList.add('hidden');
       overlay.classList.remove('flex');
       document.body.classList.remove('overflow-hidden');
+      if(folioReturnFocus && folioReturnFocus!==document.body)folioReturnFocus.focus?.({preventScroll:true});
+      else document.getElementById('rrMain')?.focus?.({preventScroll:true});
       try {
         localStorage.setItem(WELCOME_GUIDE_SEEN_KEY, '1');
       } catch (error) {
@@ -4032,6 +4029,13 @@ Return JSON with:
     }
     renderClearButtonState();
 
+    document.getElementById('welcomeGuideOverlay').addEventListener('keydown',event=>{
+      if(event.key!=='Tab')return;
+      const first=document.getElementById('closeWelcomeGuideBtn');
+      const last=document.getElementById('welcomeGuideLoginBtn');
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    });
     document.getElementById('openWelcomeGuideBtn').addEventListener('click', openWelcomeGuide);
     document.getElementById('guestInspectorLoginBtn').addEventListener('click', linkGoogleAccount);
     document.getElementById('guestSignupLoginBtn').addEventListener('click', () => {
@@ -4507,6 +4511,34 @@ Return JSON with:
       rrEl('readerCard').dataset.rr31Tool=mode;rr3Highlight();
     }
     for(const [id,mode] of [['rr31Read','read'],['rr31Listen','listen'],['rr31Translate','translate'],['rr31Notes','notes'],['rr31Settings','settings']])rrEl(id).onclick=()=>rr31Tool(mode);
+    // Demonstrations use fixed examples and never call the dictionary or generator.
+    rrEl('fFlash').onclick=()=>{
+      const back=rrEl('fFlash').getAttribute('aria-pressed')!=='true';
+      rrEl('fFlash').setAttribute('aria-pressed',String(back));
+      rrEl('fFace').lang=back?'th':'en';
+      rrEl('fFace').textContent=back?'ประภาคาร':'lighthouse';
+      rrEl('fTurn').textContent=back?'กลับไปดูคำศัพท์ ↻':'พลิกดูคำแปล ↻';
+    };
+    rrEl('fRead').onclick=()=>rrNavigate('reader');
+    rrEl('fLogLogin').onclick=rrEl('fWordsLogin').onclick=linkGoogleAccount;
+    const folioIdeas=[
+      'Every morning, a black cat brings a different key to a tiny coffee shop.',
+      'A letter arrives at an empty library. It is addressed to the next person who opens a book.',
+      'The last train home leaves at midnight and arrives yesterday.'
+    ];
+    function folioChoose(i){
+      rrEl('fPitch').textContent=folioIdeas[i];
+      folioIdeas.forEach((_,n)=>rrEl('fIdea'+n).setAttribute('aria-pressed',String(i===n)));
+    }
+    folioIdeas.forEach((_,i)=>rrEl('fIdea'+i).onclick=()=>folioChoose(i));
+    folioChoose(0);
+    rrEl('fStudioLogin').onclick=async()=>{
+      const idea=rrEl('fPitch').textContent;
+      await linkGoogleAccount();
+      if(isGoogleSignedIn()&&document.body.dataset.rrPage==='studio'&&!aiCustomPrompt.value){
+        aiCustomPrompt.value=idea;
+      }
+    };
     rrNavigate('reader',false);
 
 

@@ -31,7 +31,7 @@ with sync_playwright() as p:
   page.locator('#startUsingReadRevealBtn').evaluate('(e)=>e.click()')
   # Editorial route and layout smoke, using local CSS and a stubbed external CDN.
   assert page.evaluate("Array.from(document.styleSheets).some(s=>s.href?.endsWith('/assets/editorial.css'))")
-  assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f5f2e9'
+  assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--rr4-paper').trim()")=='#f3eee5'
   page.locator('#rrNavHome').click()
   assert page.locator('#rr4DailyHeading').is_visible()
   assert page.locator('#rr22Recommend').is_visible()
