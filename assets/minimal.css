@@ -195,3 +195,22 @@ html body #welcomeGuideOverlay .f-book .f-leaf{background:transparent!important;
 @media(max-width:480px){body:not(.guest-mode) #rrHeaderBrand{display:none}}
 @media(max-width:365px){#rrHeaderBrand{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+/* Neutralize high-specificity legacy effects in the reader and overlays. */
+html:root body[data-rr-page] :is(#rrMain,#rrHeaderTop,#rrNavigation,#vocabDrawer,#welcomeGuideOverlay,#guestSignupOverlay,#smartReviewOverlay,#learningProgressOverlay,#vocabDrawerOverlay),
+html:root body[data-rr-page] :is(#rrMain,#rrHeaderTop,#rrNavigation,#vocabDrawer,#welcomeGuideOverlay,#guestSignupOverlay,#smartReviewOverlay,#learningProgressOverlay) :is(div,section,article,nav,aside,button,span,select,input,p,details,summary,#articleContent),
+html:root body[data-rr-page] header.sticky{box-shadow:none!important;background-image:none!important;backdrop-filter:none!important}
+#rrMain #readerCard #articleTitle{text-wrap:balance!important}
+#rrMain #readerCard[data-paper=auto].highlight-mode #articleContent .word-token.key-vocab:not(.active-word){background:none!important}
+#rrMain #wordInspectorCard #pronounceWordBtn,#rrMain #wordInspectorCard #pronounceSentenceBtn,#rrMain #wordInspectorCard #rrBackToWord{background:var(--soft)!important;color:var(--blue)!important}
+#rrMain #wordInspectorCard #inspectorResultState>div:not(:first-child){background:var(--soft)!important;border-color:var(--line)!important}
+#rrMain #inspectorResultState>div>div.text-amber-700,#rrMain #wordInspectorCard #inspectedMeaning{color:var(--ink)!important}
+@media(min-width:1024px){#rrMain #rr31InspectorAside #rrBackToWord{font-size:12px;min-height:32px;padding:4px 8px}}
+#rrMain #rr31InspectorAside #wordInspectorCard>div:first-child{margin-bottom:4px}
+#rrMain #rr31InspectorAside #inspectorResultState>div{padding:10px!important}
+#rrMain #rr31InspectorAside #inspectorResultState>*{margin-top:6px}
+body.rr-focus #rrHeaderTop #menuToggle{display:flex!important}
+html body #guestSignupOverlay>div>div:first-child{justify-content:flex-end}
+#rrMain #rrTypeSettings .reading-options{width:100%}
+#rrMain #rrHeaderFont{align-items:center}
+html body #rrHeaderTop #rrHeaderControls #googleLoginBtn:not(:disabled){background:var(--blue)!important;color:var(--rr4-green-on)!important}
+html body #rrHeaderTop #rrHeaderControls #themeToggleBtn:not(:disabled){background:transparent!important;border:0!important;color:var(--muted)!important}

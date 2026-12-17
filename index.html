@@ -1083,7 +1083,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
             <div class="flex items-center gap-3">
               <span id="aiProgressSpinner" class="hidden w-5 h-5 shrink-0 rounded-full border-2 border-indigo-300 border-t-indigo-600 dark:border-indigo-800 dark:border-t-indigo-300 animate-spin" aria-hidden="true"></span>
               <span id="aiProgressIcon" class="w-5 h-5 shrink-0 flex items-center justify-center text-lg text-indigo-600 dark:text-indigo-300" aria-hidden="true"></span>
-              <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">STORY GENERATION</span>
+              <span class="text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300">สถานะการสร้างเรื่อง</span>
             </div>
             <h4 id="aiProgressLabel" class="mt-5 text-sm font-bold text-slate-900 dark:text-white">พร้อมสร้าง Story</h4>
             <p id="aiProgressDescription" class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">เมื่อเริ่มสร้าง คุณปิดหน้าต่างนี้แล้วอ่านเรื่องอื่นได้ ระบบจะแจ้งเมื่อพร้อมอ่าน (ต้องเปิดหน้าเว็บไว้)</p>
@@ -1184,7 +1184,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
         </button>
 </div>          <details class="rr-settings" id="rrTypeSettings"><summary>ตั้งค่าตัวอักษรและการอ่าน</summary><div class="rr-controls"><button id="rrFocus" type="button" aria-pressed="false">โหมดอ่านแบบมีสมาธิ</button></div><div class="rr-tiles mt-3">
 <div class="reading-options">        <!-- Font size controls -->
-        <div id="rrHeaderFont" class="hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
+        <div id="rrHeaderFont" class="rr-private hidden md:flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
           <button id="fontDecreaseBtn" title="ลดขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A-</button>
           <span id="fontSizeLabel" class="px-1.5 text-xs text-slate-400">100%</span>
           <button id="fontIncreaseBtn" title="เพิ่มขนาดตัวอักษร" class="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">A+</button>
@@ -1344,11 +1344,11 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <div id="guestSignupOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="guestSignupTitle" aria-hidden="true">
     <div class="w-full max-w-md my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-2xl"></div>
+        
         <button id="closeGuestSignupBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="ปิด">ปิด</button>
       </div>
       <div class="space-y-2">
-        <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">YOUR FREE LEARNING SPACE</p>
+        <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-indigo-500">ทดลองอ่าน</p>
         <h2 id="guestSignupTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">ลองแตะคำศัพท์ครบ 3 คำแล้ว </h2>
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">เข้าสู่ระบบด้วย Google ฟรี เพื่อปลดล็อก Read & Reveal เต็มระบบ ทั้งแปลคำศัพท์ บันทึกคลังส่วนตัว ทบทวนคำศัพท์ ทำแบบทดสอบ และสร้างเรื่องอ่านด้วย AI</p>
       </div>
@@ -1442,7 +1442,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
     ข้อความแจ้งเตือน
   </div>
 
-  <!-- First-visit Welcome Guide -->
+  <!-- On-demand reading guide -->
   <div id="welcomeGuideOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeGuideTitle">
     <div class="f-book">
       <div class="f-leaf">
@@ -1453,7 +1453,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           <div lang="en">There was a <button id="folioExample" aria-expanded="false" aria-controls="folioAnswer" type="button">subtle</button> change in her voice.</div>
           <p id="folioAnswer" aria-live="polite">ลองแตะคำที่ขีดเส้นใต้เพื่อดูคำแปล</p>
         </div>
-        <button id="startUsingReadRevealBtn" type="button">เริ่มอ่าน <span aria-hidden="true"></span></button>
+        <button id="startUsingReadRevealBtn" type="button">กลับไปอ่าน</button>
         <button id="welcomeGuideLoginBtn" type="button">เข้าสู่ระบบด้วย Google</button>
         <p class="f-small">ลองแปลได้ฟรี 3 คำ · เข้าสู่ระบบเพื่อเก็บคำศัพท์ ทบทวน และสร้างเรื่องของคุณ</p>
       </div>
@@ -1471,7 +1471,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   <div id="smartReviewOverlay" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[70] hidden items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-lg my-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-bold tracking-[0.16em] uppercase text-violet-500">SMART REVIEW</p><h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">ทบทวนคำศัพท์</h2><p id="reviewProgressLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เตรียมคำศัพท์ของคุณ...</p></div><button id="closeSmartReviewBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="ปิดการทบทวน">ปิด</button></div>
-      <div id="reviewEmptyState" class="hidden py-10 text-center space-y-3"><div class="text-4xl"></div><p id="reviewEmptyText" class="text-sm font-semibold text-slate-800 dark:text-white">ยังไม่มีคำศัพท์ที่ถึงเวลาทบทวน</p><p class="text-xs text-slate-500 dark:text-slate-400">บันทึกคำศัพท์จากบทอ่าน แล้วกลับมาทบทวนได้ที่นี่</p><button id="reviewAllWordsBtn" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">ฝึกคำศัพท์ทั้งหมดตอนนี้</button></div>
+      <div id="reviewEmptyState" class="hidden py-10 text-center space-y-3"><p id="reviewEmptyText" class="text-sm font-semibold text-slate-800 dark:text-white">ยังไม่มีคำศัพท์ที่ถึงเวลาทบทวน</p><p class="text-xs text-slate-500 dark:text-slate-400">บันทึกคำศัพท์จากบทอ่าน แล้วกลับมาทบทวนได้ที่นี่</p><button id="reviewAllWordsBtn" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">ฝึกคำศัพท์ทั้งหมดตอนนี้</button></div>
       <div id="reviewCardPanel" class="space-y-4"><div class="rounded-3xl border border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-violet-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/70 p-6 sm:p-8 text-center min-h-56 flex flex-col items-center justify-center gap-3"><span class="text-[10px] font-bold tracking-wider uppercase text-violet-500">คำศัพท์ภาษาอังกฤษ</span><div id="reviewWord" class="font-sans text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">word</div><div class="flex items-center gap-2"><span id="reviewPhonetic" class="text-xs font-sans text-slate-500 dark:text-slate-400"></span><button id="reviewSpeakBtn" type="button" class="text-sm" title="ฟังเสียงอ่าน">ฟังเสียง</button></div><div id="reviewAnswerPanel" class="hidden w-full border-t border-violet-200 dark:border-slate-700 pt-4 mt-2 space-y-2"><div id="reviewMeaning" class="text-lg font-bold text-emerald-700 dark:text-emerald-300"></div><p id="reviewExplanation" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p><p id="reviewSentence" class="text-[11px] italic text-slate-500 dark:text-slate-400"></p></div></div><button id="reviewRevealBtn" type="button" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">แสดงความหมาย</button><div id="reviewRatings" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"><button type="button" data-rating="again" class="review-rating-btn px-2 py-3 rounded-xl bg-rose-100 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-xs font-bold">อีกครั้ง<br><span class="text-[10px] font-normal">10 นาที</span></button><button type="button" data-rating="hard" class="review-rating-btn px-2 py-3 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold">ยาก<br><span class="text-[10px] font-normal">ประมาณ 1 วัน</span></button><button type="button" data-rating="good" class="review-rating-btn px-2 py-3 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">จำได้<br><span class="text-[10px] font-normal">ตามรอบที่คำนวณ</span></button><button type="button" data-rating="easy" class="review-rating-btn px-2 py-3 rounded-xl bg-sky-100 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200 text-xs font-bold">ง่ายมาก<br><span class="text-[10px] font-normal">เว้นช่วงนานขึ้น</span></button></div></div>
     </div>
   </div>
@@ -2814,15 +2814,12 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       inspectorResultState.classList.remove('hidden');
 
       rr31OpenInspector();
-      maybePromptGuestSignupAfterLookup();
     }
 
     const GUEST_WORD_TRIAL_LIMIT = 3;
     const GUEST_WORD_TRIAL_KEY = 'readReveal.guestWordTrial.v1';
-    const GUEST_WORD_TRIAL_PROMPT_KEY = 'readReveal.guestWordTrialPrompted.v1';
 
     let guestTrialSessionWords = [];
-    let guestTrialSessionPrompted = false;
     function readGuestWordTrialWords() {
       try {
         const parsed = JSON.parse(localStorage.getItem(GUEST_WORD_TRIAL_KEY) || '[]');
@@ -2882,19 +2879,6 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       }
       updateGuestWordTrialCount();
       return true;
-    }
-
-    function maybePromptGuestSignupAfterLookup() {
-      if (isGoogleSignedIn()) return;
-      if (readGuestWordTrialWords().length < GUEST_WORD_TRIAL_LIMIT || guestTrialSessionPrompted) return;
-      guestTrialSessionPrompted = true;
-      try {
-        if (localStorage.getItem(GUEST_WORD_TRIAL_PROMPT_KEY) === '1') return;
-        localStorage.setItem(GUEST_WORD_TRIAL_PROMPT_KEY, '1');
-      } catch (error) {
-        // The prompt still appears even when browser storage is unavailable.
-      }
-      window.setTimeout(openGuestSignupPrompt, 250);
     }
 
     async function handleWordClick(spanEl, rawWord, sentence, article) {
@@ -3512,7 +3496,7 @@ Return JSON with:
         vocabListView.classList.remove('hidden');
         vocabFlashcardView.classList.add('hidden');
         if (savedVocab.length === 0) {
-          vocabListView.innerHTML = '<div class="py-16 text-center space-y-2"><div class="text-3xl"></div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p><p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกดบันทึกเข้าคลัง คำศัพท์จะถูกเก็บไว้ในบัญชีของคุณ</p></div>';
+          vocabListView.innerHTML = '<div class="py-16 text-center space-y-2"><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ยังไม่มีคำศัพท์ที่บันทึกไว้</p><p class="text-xs text-slate-500">คลิกคำศัพท์ในบทความแล้วกดบันทึกเข้าคลัง คำศัพท์จะถูกเก็บไว้ในบัญชีของคุณ</p></div>';
           return;
         }
         const term = String(vocabSearchTerm || '').trim().toLowerCase();
@@ -3524,7 +3508,7 @@ Return JSON with:
         });
         filteredVocab.sort((a, b) => getVocabDueAt(a) - getVocabDueAt(b));
         if (!filteredVocab.length) {
-          vocabListView.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl"></div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ไม่พบคำศัพท์ที่ตรงกับตัวกรอง</p><p class="text-xs text-slate-500">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูนะ</p></div>';
+          vocabListView.innerHTML = '<div class="py-12 text-center space-y-2"><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">ไม่พบคำศัพท์ที่ตรงกับตัวกรอง</p><p class="text-xs text-slate-500">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูนะ</p></div>';
           return;
         }
         vocabListView.innerHTML = '';
@@ -3548,7 +3532,7 @@ Return JSON with:
         vocabListView.classList.add('hidden');
         vocabFlashcardView.classList.remove('hidden');
         if (savedVocab.length === 0) {
-          flashcardContainer.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl"></div><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p></div>';
+          flashcardContainer.innerHTML = '<div class="py-12 text-center space-y-2"><p class="text-sm font-semibold text-slate-700 dark:text-slate-300">บันทึกคำศัพท์อย่างน้อย 1 คำเพื่อเล่นแฟลชการ์ด</p></div>';
           return;
         }
         if (flashcardIndex >= savedVocab.length) flashcardIndex = 0;
@@ -3963,7 +3947,7 @@ Return JSON with:
       if (event.target.id === 'guestSignupOverlay') closeGuestSignupPrompt();
     });
     document.getElementById('closeWelcomeGuideBtn').addEventListener('click', closeWelcomeGuide);
-    document.getElementById('startUsingReadRevealBtn').addEventListener('click', closeWelcomeGuide);
+    document.getElementById('startUsingReadRevealBtn').addEventListener('click',()=>{closeWelcomeGuide();rrNavigate('reader');});
     document.getElementById('welcomeGuideLoginBtn').addEventListener('click', () => {
       closeWelcomeGuide();
       linkGoogleAccount();
@@ -4128,6 +4112,10 @@ Return JSON with:
     function rrSetFocus(on) {
       document.body.classList.toggle('rr-focus',on);
       document.body.dataset.focus=on?'yes':'no';
+      if(on){
+        rrEl('menuToggle').textContent='ออกจากโหมดสมาธิ';
+        rrEl('menuToggle').setAttribute('aria-expanded','false');
+      }else if(document.body.dataset.menu)menuState();
       rrEl('rrFocus').setAttribute('aria-pressed',String(on));
       rrEl('rrFocus').textContent=on?'ออกจากโหมดสมาธิ':'โหมดสมาธิ';
     }
@@ -4271,7 +4259,7 @@ Return JSON with:
     rrApplyTheme(rrTheme==="dark" || (rrTheme!=="light" && typeof window.matchMedia==="function" && window.matchMedia("(prefers-color-scheme: dark)").matches));
     const rrRoutes = ['home','reader','library','vocabulary','progress','studio'];
     const rrNavIds = ['rrNavHome','rrNavReader','rrNavLibrary','rrNavVocabulary','rrNavProgress','rrNavStudio'];
-    const narrowMenu=()=>window.innerWidth<=900;
+    function narrowMenu(){return window.innerWidth<=900;}
     let folded=rrRead('rr7.navFolded',false)===true;
     function menuState(open=false){
       const narrow=narrowMenu();
@@ -4289,6 +4277,10 @@ Return JSON with:
       rrEl('menuToggle').focus?.({preventScroll:true});
     }
     function toggleMenu(){
+      if(document.body.classList.contains('rr-focus')){
+        rrSetFocus(false);
+        return;
+      }
       if(narrowMenu()){menuState(document.body.dataset.menu!=='open');return;}
       folded=!folded;
       rrWrite('rr7.navFolded',folded);
@@ -4462,7 +4454,11 @@ Return JSON with:
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rrEl('rr31InspectorAside').dataset.open==='true')rr31CloseInspector(true);});
     function positionTranslation(){
       const sheet=rrEl('rr31InspectorAside');
-      if(window.innerWidth<1024 || sheet.dataset.open!=='true')return;
+      if(window.innerWidth<1024){
+        for(const key of ['top','left','bottom','max-height'])sheet.style.removeProperty?.(key);
+        return;
+      }
+      if(sheet.dataset.open!=='true')return;
       const rect=activeWordEl?.getBoundingClientRect?.();
       if(!rect)return;
       const height=window.innerHeight;
