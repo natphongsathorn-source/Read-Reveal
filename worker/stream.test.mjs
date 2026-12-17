@@ -110,3 +110,14 @@ test("stalled stream with sent text times out, aborts reader, never retries",asy
  await assert.rejects(p,{code:"AI_WORKER_TIMEOUT"});
  assert.equal(n,1);assert(signal.aborted);assert(upstream.cancelled);
 });
+
+test("manual redirect mode is compatible and refuses all redirect destinations with no credential forwarding",async()=>{
+ let calls=[];
+ const e=router(async(url,opts)=>{
+   calls.push(url);assert.equal(opts.redirect,"manual");
+   return new Response(null,{status:307,headers:{Location:"https://untrusted.invalid/collect"}});
+ });
+ await assert.rejects(e.stream(env,"A",input,()=>{}),{code:"AI_PROVIDER"});
+ assert.equal(calls.length,3);
+ assert(calls.every(url=>url.startsWith("https://generativelanguage.googleapis.com/")));
+});
