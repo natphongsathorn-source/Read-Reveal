@@ -2656,7 +2656,7 @@ body.guest-mode #rr31Toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
           if(credential&&(!rrEl('rr41Consent').checked||rrEl('rr41Key').value.trim()!==credential.key||rrEl('rr41Provider').value!==credential.provider||rrEl('rr41Model').value.trim()!==credential.model))throw aiFailure('BYOK_REQUIRED');
           let response;
           try {
-            response = await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev'+(credential?'/byok':'/generate'), {
+            response = await fetch('https://read-reveal-41-staging.natphongsathorn.workers.dev'+(credential?'/byok':'/generate'), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken, ...(streaming?{Accept:'application/x-ndjson'}:{}) },
               body: JSON.stringify({ prompt, schema, maxOutputTokens, ...(credential?{credential}:{}), ...(streaming?{stream:true}:{}) }),
@@ -5042,7 +5042,7 @@ Return JSON with:
     function rr3OfflineHTML(article){
       const words=new Set(article.paragraphs.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]);
       const glossary=Object.entries(article.vocab||{}).filter(([word,v])=>words.has(word)&&v&&typeof v.meaning==='string').slice(0,40).map(([word,v])=>'<details><summary>'+escapeHtml(word)+'</summary><p lang="th">'+escapeHtml(v.meaning)+'</p></details>').join('');
-      return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+escapeHtml(article.title)+'</title><style>body{max-width:740px;margin:32px auto;padding:0 20px;background:#f5f2e9;color:#293a37;font:18px/1.85 Georgia,serif}h1{line-height:1.25}details{border-bottom:1px solid #b9c8bf;padding:8px}small{font:13px system-ui}summary{cursor:pointer}@media(prefers-color-scheme:dark){body{background:#182421;color:#e8eee9}}</style></head><body><small>Read &amp; Reveal · Offline reading copy</small><h1>'+escapeHtml(article.title)+'</h1><small>'+escapeHtml(article.level)+'</small>'+article.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+(glossary?'<h2>Vocabulary / คลังคำศัพท์ในเรื่อง</h2>'+glossary:'')+'<p lang="th"><small>สำเนาอ่านออฟไลน์ · ไม่มีการแปล AI หรือซิงค์ข้อมูล</small></p></body></html>';
+      return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+escapeHtml(article.title)+'</title><style>body{max-width:740px;margin:32px auto;padding:0 20px;background:#f5f2e9;color:#293a37;font:18px/1.85 Georgia,serif}h1{line-height:1.25}details{border-bottom:1px solid #b9c8bf;padding:8px}small{font:13px system-ui}summary{cursor:pointer}@media(prefers-color-scheme:dark){body{background:#182421;color:#e8eee9}}</style></head><body><small>Read &amp; Reveal · Offline reading copy</small><h1>'+escapeHtml(article.title)+'</h1><small>'+escapeHtml(article.level)+'</small>'+article.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+(glossary?'<h2>Vocabulary / คลังคำศัพท์ในเรื่อง</h2>'+glossary:'')+'<p lang="th"><small>สำเนาอ่านออฟไลน์ · ไม่มีการแปล AI หรือซิงค์ข้อมูล</small></p><div role="status" style="position:fixed;bottom:8px;left:8px;padding:5px 10px;border-radius:6px;background:#7c2d12;color:#fff;font:600 11px sans-serif;z-index:2147483647;pointer-events:none">STAGING — ข้อมูลจำลองเท่านั้น</div></body></html>';
     }
     function rr3Download(text,type,name){
       const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -5099,7 +5099,7 @@ Return JSON with:
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);pendingAiControllers.add(controller);
       const unchanged=()=>sessionIsCurrent(session)&&rrEl('rr41Key').value.trim()===credential.key&&rrEl('rr41Model').value.trim()===credential.model&&rrEl('rr41Provider').value===credential.provider&&rrEl('rr41Consent').checked;
       try{const token=await session.user.getIdToken();assertSession(session);if(!unchanged())return;
-        const res=await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev/byok/test',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({credential}),signal:controller.signal});
+        const res=await fetch('https://read-reveal-41-staging.natphongsathorn.workers.dev/byok/test',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({credential}),signal:controller.signal});
         const data=await res.json();if(!res.ok||data.success!==true)throw aiFailure(classifyAiFailure(res.status,data.error));if(unchanged())status.textContent='เชื่อมต่อโมเดลสำเร็จ · ยังไม่ยืนยันโควตาสร้างเรื่อง';
       }catch(e){if(unchanged())status.textContent=aiErrorMessage(e).message;}finally{clearTimeout(timer);pendingAiControllers.delete(controller);btn.disabled=false;}
     };
@@ -5115,7 +5115,7 @@ Return JSON with:
     async function rr41LoadDaily(){
       const panel=rrEl('rr41DailyPanel'),status=rrEl('rr41DailyStatus'),list=rrEl('rr41DailyList');
       const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
-      try{const response=await fetch('https://httpsread-reveal-ai.natphongsathorn.workers.dev/daily',{signal:c.signal});if(!response.ok)return;
+      try{const response=await fetch('https://read-reveal-41-staging.natphongsathorn.workers.dev/daily',{signal:c.signal});if(!response.ok)return;
         const data=await response.json();if(data.enabled!==true)return;
         rr41PublicStories=rr41AcceptDaily(data.stories);articles=rr3Library();panel.hidden=false;list.textContent='';
         status.textContent=rr41PublicStories.length?'เรื่องล่าสุดจากคลังสาธารณะ':'ยังไม่มีเรื่องใหม่ที่ผ่านการตรวจสอบ';
