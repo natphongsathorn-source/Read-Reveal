@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://read-reveal.pages.dev/sitemap.xml
