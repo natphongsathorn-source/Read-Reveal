@@ -1,0 +1,33 @@
+/* Learning UX update — static backgrounds, short purposeful feedback. */
+#rrMotionControl,#rrMotionToggle{display:none!important}
+#rrWorkspace .rr-motion-visual,#rrScene *,#rrWorkspace .rr22-window:before,#rrWorkspace .rr22-window:after{animation:none!important;transform:none!important;will-change:auto!important}
+#rrQuickQuiz{margin:18px 0;padding:clamp(16px,3vw,28px);border:1px solid var(--rr-line);border-radius:16px;background:var(--rr-surface);color:var(--rr-ink)}
+#rrQuickQuiz [hidden]{display:none!important}
+.rr-quick-head,.rr-quick-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.rr-quick-filters label{display:grid;gap:6px;flex:1;min-width:125px}
+.rr-quick-filters select,.rr-quick-answer{border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-surface);color:inherit;padding:12px;min-height:44px}
+#rrQuickProgress{width:100%;height:8px;accent-color:#2856bd;margin:18px 0}
+#rrQuickWord{font-size:clamp(25px,5vw,40px);font-weight:650;text-align:center;overflow-wrap:anywhere}
+.rr-quick-options{display:grid;gap:10px;margin:18px 0}
+.rr-quick-answer{text-align:left;font-size:16px;transition:border-color .15s,background-color .15s,transform .15s}
+.rr-quick-answer:not(:disabled):hover{border-color:#2856bd}
+.rr-quick-answer:not(:disabled):active{transform:scale(.99)}
+.rr-quick-answer[data-result=correct]{border-color:#15803d;color:#166534;background:#dcfce7}
+.rr-quick-answer[data-result=wrong]{border-color:#b91c1c;color:#991b1b;background:#fee2e2}
+#rrQuickFeedback{min-height:1.5em}
+.rr-quick-in{animation:rrQuickIn .18s ease-out both}
+@keyframes rrQuickIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#rrTypeSettings .rr-ux-setting-intro{margin-bottom:14px}
+#rrTypeSettings .rr-ux-setting-intro h3{font-size:1.1rem;font-weight:650}
+#rrTypeSettings .rr-ux-motion{display:flex;align-items:center;gap:10px;flex-direction:row;margin-top:12px}
+#rrTypeSettings .rr-ux-motion input{width:18px;height:18px;accent-color:#2856bd}
+#rrTypeSettings #rrHeaderFont{display:flex!important}
+#deleteCustomArticleBtn svg,.delete-saved-btn svg{width:16px;height:16px;flex-shrink:0}
+.delete-saved-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px}
+#saveWordIcon{display:inline!important;font-weight:700}
+.rr-reduce-motion *, .rr-reduce-motion *::before,.rr-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.rr-quick-in{animation:none}.rr-quick-answer{transition:none}}
+
+#rrQuickNav{--rr-motion-icon:var(--rr-motion-review)}
+#rrQuickQuiz{scroll-margin-top:85px}
+#rrQuickQuiz button:focus-visible,#rrQuickQuiz select:focus-visible{outline:2px solid #2856bd;outline-offset:3px}
